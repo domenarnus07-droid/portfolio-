@@ -54,7 +54,7 @@ export function ChatPanel({ open, onClose }: { open: boolean; onClose: () => voi
     <div className="chat-panel" role="dialog" aria-label={t.chatbot.name}>
       <div className="flex items-center justify-between gap-3 border-b border-border py-3 pl-4 pr-2">
         <div>
-          <p className="font-mono font-semibold">{t.chatbot.name}</p>
+          <p className="font-semibold">{t.chatbot.name}</p>
           <p className="text-sm text-muted">{t.chatbot.sub}</p>
         </div>
         <button type="button" onClick={onClose} aria-label={t.chatbot.close} className="icon-btn border-transparent"><Close /></button>

@@ -18,10 +18,13 @@ export const siteConfig = {
   cvPath: "",
 } as const;
 
-// Navigacija: sidro na prvi strani, ključ v slovarju (t.nav) in končnica zavihka.
+// Navigacija: sidro na prvi strani, ključ v slovarju (t.nav) in končnica
+// datoteke v drevesu na levi. "projects" je mapa, v njej so strani projektov.
 export const navLinks = [
-  { id: "projects", key: "projects", ext: "tsx" },
-  { id: "services", key: "services", ext: "ts" },
-  { id: "about", key: "about", ext: "md" },
-  { id: "contact", key: "contact", ext: "sh" },
+  { id: "home", key: "home", ext: ".tsx" },
+  { id: "projects", key: "projects", ext: "/" },
+  { id: "services", key: "services", ext: ".ts" },
+  { id: "about", key: "about", ext: ".md" },
+  { id: "changes", key: "changes", ext: ".log" },
+  { id: "contact", key: "contact", ext: ".ts" },
 ] as const;

@@ -6,20 +6,18 @@ export function Section({
   id,
   title,
   desc,
-  tone = "plain",
   children,
 }: {
   id: string;
   title?: string;
   desc?: ReactNode;
-  tone?: "plain" | "raised";
   children: ReactNode;
 }) {
   return (
     <section
       id={id}
       aria-labelledby={title ? `${id}-title` : undefined}
-      className={`scroll-mt-16 py-16 sm:py-24 ${tone === "raised" ? "bg-raised" : ""}`}
+      className="band"
     >
       <div className="container-px" data-reveal>
         {title && (

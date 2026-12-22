@@ -2,13 +2,15 @@
 
 Osebna developer portfolio stran (vizitka) z predstavitvijo projektov.
 
-Zgrajeno z **Next.js (App Router)**, **TypeScript**, **Tailwind CSS** in **next-themes** (temni/svetli način). Animacije so v CSS, brez dodatne knjižnice. Pisava **Poppins**. Kontaktni obrazec pošilja e-pošto prek **Resend**.
+Zgrajeno z **Next.js (App Router)**, **TypeScript**, **Tailwind CSS** in **next-themes** (temni/svetli način). Animacije so v CSS, brez dodatne knjižnice. Pisavi **IBM Plex Sans** in **IBM Plex Mono**. Kontaktni obrazec pošilja e-pošto prek **Resend**.
 
 ## Funkcije
 - Računalnik in telefon na vrhu, na katerih se menjajo posnetki pravih projektov
 - Elektro Novateh kot glavni projekt z drsnikom prej/zdaj
 - Stran za vsak projekt (`/projekti/<id>`): izhodišče, izziv, rešitev, posnetki
-- Terminal z ukazi, klepet s samodejnimi odgovori, kontaktni obrazec (Resend)
+- Navigacija kot drevo datotek, iskalnik ukazov (Ctrl + K), terminal
+- Klepet s samodejnimi odgovori, kontaktni obrazec (Resend), ki pokaže pravi odgovor strežnika
+- Zadnji commiti iz javnih repozitorijev (`lib/github.ts`, osvežijo se vsako uro)
 - Slovenščina, angleščina, hrvaščina; temni in svetli način
 - Spoštuje nastavitev za omejeno gibanje in deluje na telefonu
 - SEO: opisi, sitemap, strukturirani podatki, slike za deljenje

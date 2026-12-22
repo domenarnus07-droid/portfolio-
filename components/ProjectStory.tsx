@@ -5,7 +5,6 @@ import Image from "next/image";
 import { projects, type ProjectId } from "@/data/projects";
 import { useI18n } from "@/lib/i18n";
 import { BeforeAfter } from "./BeforeAfter";
-import { CodeList } from "./Code";
 import { Gallery } from "./Gallery";
 import { TransitionLink } from "./TransitionLink";
 import { External, GitHub, Left, Right } from "./icons";
@@ -18,12 +17,12 @@ export function ProjectStory({ id }: { id: ProjectId }) {
   const text = t.items[id];
 
   return (
-    <article className="container-px pb-20 pt-24 sm:pt-28">
+    <article className="container-px pb-20 pt-10 sm:pt-14">
       <TransitionLink href="/#projects" className="link text-sm"><Left /> {t.projects.back}</TransitionLink>
 
       <header className="mt-6 grid gap-6 lg:grid-cols-[1fr_auto] lg:items-end">
         <div className="max-w-2xl">
-          <h1 className="font-mono text-h1 font-semibold">{p.title}</h1>
+          <h1 className="text-h1 font-semibold">{p.title}</h1>
           <p className="mt-4 text-lg text-muted">{text.short}</p>
         </div>
         <div className="flex flex-wrap gap-3">
@@ -46,7 +45,7 @@ export function ProjectStory({ id }: { id: ProjectId }) {
         <h2 className="heading">{t.projects.did}</h2>
         <div>
           <ul className="story-list">{text.did.map((d) => <li key={d}>{d}</li>)}</ul>
-          <p className="mt-6 text-sm text-muted">{t.projects.tech} <CodeList items={p.tech} /></p>
+          <p className="mt-6 text-sm text-muted">{t.projects.tech}: <span className="font-mono">{p.tech.join(", ")}</span></p>
         </div>
 
         <h2 className="heading">{t.projects.result}</h2>
@@ -56,7 +55,7 @@ export function ProjectStory({ id }: { id: ProjectId }) {
             {text.facts.map((f) => (
               <div key={f.label} className="flex flex-col-reverse justify-end gap-1">
                 <dt className="text-sm text-muted">{f.label}</dt>
-                <dd className="font-mono text-2xl font-semibold">{f.value}</dd>
+                <dd className="text-2xl font-semibold">{f.value}</dd>
               </div>
             ))}
           </dl>
@@ -73,7 +72,7 @@ export function ProjectStory({ id }: { id: ProjectId }) {
       <TransitionLink href={`/projekti/${next.id}`} className="next-project">
         <span>
           <span className="block text-sm text-muted">{t.projects.next}</span>
-          <span className="mt-1 block font-mono text-h2 font-semibold">{next.title}</span>
+          <span className="mt-1 block text-h2 font-semibold">{next.title}</span>
         </span>
         <Right />
       </TransitionLink>

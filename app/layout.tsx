@@ -1,24 +1,32 @@
 import type { Metadata, Viewport } from "next";
-import { JetBrains_Mono, Poppins } from "next/font/google";
+import { IBM_Plex_Mono, IBM_Plex_Sans } from "next/font/google";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
-import { Gutter } from "@/components/Gutter";
+import { ChatBot } from "@/components/ChatBot";
+import { CommandPalette } from "@/components/CommandPalette";
+import { Sidebar } from "@/components/Sidebar";
 import { PageEffects } from "@/components/PageEffects";
 import { SkipLink } from "@/components/SkipLink";
 import { I18nProvider } from "@/lib/i18n";
 import { siteConfig } from "@/lib/siteConfig";
 import "./globals.css";
 
-const poppins = Poppins({
+const sans = IBM_Plex_Sans({
   subsets: ["latin", "latin-ext"], // latin-ext: č, š, ž
-  weight: ["400", "500"],
-  variable: "--font-poppins",
+  weight: ["400", "500", "600"],
+  variable: "--font-sans",
   display: "swap",
 });
 
-// Naslovi, meni, gumbi in koda.
-const mono = JetBrains_Mono({ subsets: ["latin", "latin-ext"], variable: "--font-mono", display: "swap" });
+// Samo za kodo, imena datotek in terminal, zato se ne nalaga vnaprej.
+const mono = IBM_Plex_Mono({
+  subsets: ["latin", "latin-ext"],
+  weight: ["400"],
+  variable: "--font-mono",
+  display: "swap",
+  preload: false,
+});
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
@@ -37,8 +45,8 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: dark)", color: "#080d1e" },
-    { media: "(prefers-color-scheme: light)", color: "#f6f8fc" },
+    { media: "(prefers-color-scheme: dark)", color: "#0b0e16" },
+    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
   ],
 };
 
@@ -48,18 +56,20 @@ const boot = `(function(){var c=document.documentElement.classList;c.add('js');t
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="sl" className={`${poppins.variable} ${mono.variable}`} suppressHydrationWarning>
+    <html lang="sl" className={`${sans.variable} ${mono.variable}`} suppressHydrationWarning>
       <body id="top">
         <script dangerouslySetInnerHTML={{ __html: boot }} />
         <ThemeProvider>
           <I18nProvider>
             <SkipLink />
             <Navbar />
-            <main id="main" className="relative">
-              <Gutter />
-              {children}
-            </main>
-            <Footer />
+            <Sidebar />
+            <div className="shell">
+              <main id="main">{children}</main>
+              <Footer />
+            </div>
+            <CommandPalette />
+            <ChatBot />
             <PageEffects />
           </I18nProvider>
         </ThemeProvider>

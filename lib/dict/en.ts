@@ -1,12 +1,12 @@
 import type { Dict } from "./sl";
 
 export const en: Dict = {
-  nav: { home: "Home", projects: "Projects", services: "Services", about: "About", contact: "Contact", main: "Main navigation", open: "Open menu", close: "Close menu", skip: "Skip to content", language: "Language", toLight: "Switch to light theme", toDark: "Switch to dark theme" },
+  nav: { changes: "Changes", search: "Search or run a command", home: "Home", projects: "Projects", services: "Services", about: "About", contact: "Contact", main: "Main navigation", open: "Open menu", close: "Close menu", skip: "Skip to content", language: "Language", toLight: "Switch to light theme", toDark: "Switch to dark theme" },
   hero: {
     badge: "Available for projects",
     greeting: "Hi, I'm",
     role: "I build websites and apps, from the design to the server.",
-    code: { hint: "Click an underlined value and the page changes.", name: "page", author: "author", project: "project", theme: "theme", color: "color", dark: "dark", light: "light", colors: { blue: "blue", green: "green", violet: "violet", orange: "orange" } },
+    code: { hint: "You can change the values", name: "page", author: "author", project: "project", theme: "theme", color: "color", dark: "dark", light: "light", colors: { blue: "blue", green: "green", violet: "violet", orange: "orange" } },
     ctaProjects: "See the projects",
     ctaContact: "Write to me",
     pick: "Choose the project on screen",
@@ -49,9 +49,9 @@ export const en: Dict = {
     ask: "Ask about this",
     prefill: "Hi Domen, I'm interested in",
     items: [
-      { id: "stran", fn: "website", title: "Website", text: "A site for a company, a trade or a club, made for phones and computers.", project: "elektro-novateh" },
-      { id: "trgovina", fn: "onlineStore", title: "Online store", text: "Products, cart and orders in one place, with an admin panel for you.", project: "domen-core" },
-      { id: "vzdrzevanje", fn: "maintenance", title: "Maintenance", text: "I update, repair and speed up the site you already have.", project: "" },
+      { id: "stran", title: "Website", text: "A site for a company, a trade or a club, made for phones and computers.", project: "elektro-novateh" },
+      { id: "trgovina", title: "Online store", text: "Products, cart and orders in one place, with an admin panel for you.", project: "domen-core" },
+      { id: "vzdrzevanje", title: "Maintenance", text: "I update, repair and speed up the site you already have.", project: "" },
     ],
   },
   about: {
@@ -82,11 +82,19 @@ export const en: Dict = {
     emailLabel: "Email", phoneLabel: "Phone",
     name: "Name", email: "Email", message: "Message",
     namePh: "Your name", emailPh: "your@email.com", messagePh: "What do you need?",
+    noAnswer: "no response",
     send: "Send message", sending: "Sending …", ok: "Your message is sent. Thank you!",
     errName: "Enter your name.", errEmail: "Enter a valid email address.", errMsg: "Write at least a short sentence.",
     errLimit: "Too many attempts. Wait 10 minutes or call me.",
     errSend: "The message could not be sent. Write directly to",
   },
+  palette: {
+    title: "Command search", placeholder: "Where to, or what to change?", empty: "No results.",
+    groups: { go: "Go to", projects: "Projects", settings: "Settings", links: "Links" },
+    theme: "Switch theme", color: "Color", language: "Language", copy: "Copy email address", copied: "Address copied", github: "Open GitHub",
+  },
+  changes: { title: "Latest changes", desc: "The latest commits from my public GitHub repositories." },
+  build: { loaded: "Loaded in" },
   footer: { source: "Source of this site", top: "To top" },
   chatbot: { greeting: "Hi! Ask me about Domen's projects, skills or contact.", name: "Domen's assistant", sub: "Automatic replies", placeholder: "Type a message", open: "Open chat", close: "Close chat", send: "Send", error: "No reply came back. Try again." },
   notFound: { title: "This page doesn't exist", text: "The link is wrong or the page was removed.", back: "Go to the home page" },

@@ -1,24 +1,19 @@
 "use client";
 
-// Noga kot vrstica stanja v urejevalniku: zadnja sprememba kode in pot na vrh.
 import { siteConfig } from "@/lib/siteConfig";
 import { useI18n } from "@/lib/i18n";
-import { GitHub, Up } from "./icons";
-
-const commit = process.env.NEXT_PUBLIC_COMMIT ?? "";
+import { BuildInfo } from "./BuildInfo";
+import { Up } from "./icons";
 
 export function Footer() {
   const { t } = useI18n();
   return (
-    <footer className="status">
-      <div className="container-px flex flex-wrap items-center justify-between gap-x-8">
-        <a href={siteConfig.repo} target="_blank" rel="noopener noreferrer">
-          <GitHub /> {t.footer.source}{commit && ` @ ${commit.slice(0, 7)}`}
-        </a>
-        <div className="flex flex-wrap items-center gap-x-8">
-          <span>© {new Date().getFullYear()} {siteConfig.name}</span>
-          <a href="#top">{t.footer.top} <Up /></a>
-        </div>
+    <footer className="border-t border-border">
+      <div className="container-px flex flex-wrap items-center justify-between gap-x-8 gap-y-4 py-5 text-sm text-muted">
+        <p>© {new Date().getFullYear()} {siteConfig.name}</p>
+        {/* Na širokem zaslonu je to že v stranskem stolpcu. */}
+        <div className="order-last w-full sm:order-none sm:w-auto xl:hidden"><BuildInfo /></div>
+        <a href="#top" className="inline-flex min-h-11 items-center gap-1.5 hover:text-fg">{t.footer.top} <Up /></a>
       </div>
     </footer>
   );

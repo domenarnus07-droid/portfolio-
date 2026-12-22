@@ -10,6 +10,8 @@ import { GitHub, LinkedIn, Mail, Phone, WhatsApp } from "./icons";
 
 type Status = "idle" | "sending" | "ok" | "limit" | "failed";
 type Field = "name" | "email" | "message";
+// Kratek opis kode HTTP; HTTP/2 ga ne pošilja več.
+const REASON: Record<number, string> = { 200: "OK", 400: "Bad Request", 429: "Too Many Requests", 500: "Internal Server Error", 502: "Bad Gateway" };
 const EMPTY = { name: "", email: "", message: "", company: "" };
 
 export function Contact() {
@@ -18,6 +20,7 @@ export function Contact() {
   const [form, setForm] = useState(EMPTY);
   const [errors, setErrors] = useState<Partial<Record<Field, string>>>({});
   const [status, setStatus] = useState<Status>("idle");
+  const [reply, setReply] = useState<{ code: number; ms: number } | null>(null);
   const formRef = useRef<HTMLFormElement>(null);
 
   // Gumb "Povprašaj" v ponudbi pripravi začetek sporočila,
@@ -49,16 +52,20 @@ export function Contact() {
       return;
     }
     setStatus("sending");
+    setReply(null);
+    const start = performance.now();
     try {
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(form),
       });
+      setReply({ code: res.status, ms: Math.round(performance.now() - start) });
       if (!res.ok) return setStatus(res.status === 429 ? "limit" : "failed");
       setStatus("ok");
       setForm(EMPTY);
     } catch {
+      setReply({ code: 0, ms: 0 });
       setStatus("failed");
     }
   }
@@ -84,7 +91,7 @@ export function Contact() {
     errors[name] && <p id={`c-${name}-err`} className="mt-1.5 text-sm text-danger">{errors[name]}</p>;
 
   return (
-    <Section id="contact" tone="raised" title={c.title} desc={c.desc}>
+    <Section id="contact" title={c.title} desc={c.desc}>
       <div className="grid grid-cols-[minmax(0,1fr)] gap-10 md:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)] lg:gap-16">
         <ul className="divide-y divide-border self-start border-y border-border">
           {direct.map((d) => (
@@ -119,9 +126,18 @@ export function Contact() {
             <textarea rows={5} maxLength={5000} placeholder={c.messagePh} {...field("message")} />
             {error("message")}
           </div>
-          <button type="submit" disabled={status === "sending"} className="btn btn-primary w-full sm:w-auto">
-            {status === "sending" ? c.sending : c.send}
-          </button>
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
+            <button type="submit" disabled={status === "sending"} className="btn btn-primary w-full sm:w-auto">
+              {status === "sending" ? c.sending : c.send}
+            </button>
+            {/* Prava zahteva: koda in čas prideta iz odgovora strežnika. */}
+            <p className="font-mono text-[0.8125rem] text-muted">
+              <span className="tok-key">POST</span> /api/contact{" "}
+              {reply && (reply.code
+                ? <><span className={reply.code === 200 ? "text-ok" : "text-danger"}>{reply.code} {REASON[reply.code]}</span> {reply.ms} ms</>
+                : <span className="text-danger">{c.noAnswer}</span>)}
+            </p>
+          </div>
           <div role="status" className="text-sm font-medium">
             {status === "ok" && <p className="text-ok">{c.ok}</p>}
             {status === "limit" && <p className="text-danger">{c.errLimit}</p>}

@@ -3,11 +3,11 @@
 // Mali terminal: obiskovalec vpiše ukaz (ali ga izbere) in dobi odgovor.
 // Ukazi so v slovarju (t.terminal.cmds); razume tudi ukaze ostalih jezikov.
 import { useEffect, useRef, useState, type FormEvent, type KeyboardEvent, type ReactNode } from "react";
-import { useRouter } from "next/navigation";
 import { projects, skillGroups } from "@/data/projects";
 import { siteConfig } from "@/lib/siteConfig";
 import { useI18n } from "@/lib/i18n";
-import { waitForRoute, withTransition } from "@/lib/viewTransition";
+import { plain } from "@/lib/text";
+import { useGo } from "@/lib/useGo";
 import { useThemeSwitch } from "./ThemeToggle";
 
 type Cmd = "help" | "projects" | "skills" | "services" | "about" | "contact" | "open" | "theme" | "clear";
@@ -25,12 +25,9 @@ const ALIASES: Record<string, Cmd> = {
   pocisti: "clear", ocisti: "clear", clear: "clear", cls: "clear",
 };
 
-// "Veščine" → "vescine", da šumniki in velike črke niso pomembni.
-const plain = (s: string) => s.trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
-
 export function Terminal() {
   const { t } = useI18n();
-  const router = useRouter();
+  const go = useGo();
   const switchTheme = useThemeSwitch();
   const [log, setLog] = useState<Entry[]>([]);
   const [value, setValue] = useState("");
@@ -84,11 +81,7 @@ export function Terminal() {
         const name = plain(arg).replace(/[\s-]/g, "");
         const p = name && projects.find((x) => plain(x.title).replace(/[\s-]/g, "").includes(name));
         if (!p) return t.terminal.which;
-        setTimeout(() => withTransition(() => {
-          const ready = waitForRoute();
-          router.push(`/projekti/${p.id}`);
-          return ready;
-        }), 450);
+        setTimeout(() => go(`/projekti/${p.id}`), 450);
         return `${t.terminal.opening} ${p.title} …`;
       }
       case "theme":

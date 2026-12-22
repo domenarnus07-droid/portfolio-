@@ -23,9 +23,9 @@ export function BeforeAfter({ wide = false }: { wide?: boolean }) {
           onChange={(e) => setPos(Number(e.target.value))} />
       </div>
       <figcaption className="mt-3 flex justify-between gap-4 font-mono text-sm">
-        <span className="text-danger">- {t.featured.before}</span>
+        <span><span className="text-danger" aria-hidden="true">-</span> {t.featured.before}</span>
         <span className="hidden text-muted sm:inline">{t.featured.hint}</span>
-        <span className="text-ok">+ {t.featured.after}</span>
+        <span><span className="text-ok" aria-hidden="true">+</span> {t.featured.after}</span>
       </figcaption>
     </figure>
   );

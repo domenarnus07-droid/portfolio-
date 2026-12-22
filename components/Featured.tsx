@@ -12,7 +12,7 @@ export function Featured() {
   const p = projects[0];
 
   return (
-    <section id="projects" aria-labelledby="featured-title" className="scroll-mt-16 bg-raised py-16 sm:py-24">
+    <section id="projects" aria-labelledby="featured-title" className="band">
       <div className="container-px grid grid-cols-[minmax(0,1fr)] gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,2.1fr)] lg:items-center lg:gap-[4vw]" data-reveal>
         <div>
           <h2 id="featured-title" className="heading text-h2">{t.featured.title}</h2>

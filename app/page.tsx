@@ -5,13 +5,18 @@ import { Featured } from "@/components/Featured";
 import { Projects } from "@/components/Projects";
 import { Services } from "@/components/Services";
 import { About } from "@/components/About";
+import { Changes } from "@/components/Changes";
 import { Contact } from "@/components/Contact";
-import { ChatBot } from "@/components/ChatBot";
+import { latestCommits } from "@/lib/github";
 import { JsonLd, homeLd } from "@/lib/jsonLd";
 
 export const metadata: Metadata = { alternates: { canonical: "/" } };
 
-export default function Home() {
+// Commiti z GitHuba se osvežijo največ enkrat na uro.
+export const revalidate = 3600;
+
+export default async function Home() {
+  const commits = await latestCommits();
   return (
     <>
       <JsonLd data={homeLd} />
@@ -21,8 +26,8 @@ export default function Home() {
       <Projects />
       <Services />
       <About />
+      <Changes commits={commits} />
       <Contact />
-      <ChatBot />
     </>
   );
 }

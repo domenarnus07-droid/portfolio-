@@ -1,12 +1,12 @@
 import type { Dict } from "./sl";
 
 export const hr: Dict = {
-  nav: { home: "Početna", projects: "Projekti", services: "Ponuda", about: "O meni", contact: "Kontakt", main: "Glavna navigacija", open: "Otvori izbornik", close: "Zatvori izbornik", skip: "Preskoči na sadržaj", language: "Jezik", toLight: "Prebaci na svijetlu temu", toDark: "Prebaci na tamnu temu" },
+  nav: { changes: "Promjene", search: "Traži ili pokreni naredbu", home: "Početna", projects: "Projekti", services: "Ponuda", about: "O meni", contact: "Kontakt", main: "Glavna navigacija", open: "Otvori izbornik", close: "Zatvori izbornik", skip: "Preskoči na sadržaj", language: "Jezik", toLight: "Prebaci na svijetlu temu", toDark: "Prebaci na tamnu temu" },
   hero: {
     badge: "Dostupan za projekte",
     greeting: "Bok, ja sam",
     role: "Izrađujem web stranice i aplikacije, od izgleda do poslužitelja.",
-    code: { hint: "Klikni podcrtanu vrijednost i stranica se mijenja.", name: "stranica", author: "autor", project: "projekt", theme: "tema", color: "boja", dark: "tamna", light: "svijetla", colors: { blue: "plava", green: "zelena", violet: "ljubičasta", orange: "narančasta" } },
+    code: { hint: "Vrijednosti možeš promijeniti", name: "stranica", author: "autor", project: "projekt", theme: "tema", color: "boja", dark: "tamna", light: "svijetla", colors: { blue: "plava", green: "zelena", violet: "ljubičasta", orange: "narančasta" } },
     ctaProjects: "Pogledaj projekte",
     ctaContact: "Piši mi",
     pick: "Odaberi projekt na zaslonu",
@@ -49,9 +49,9 @@ export const hr: Dict = {
     ask: "Pošalji upit",
     prefill: "Bok Domen, zanima me",
     items: [
-      { id: "stran", fn: "webStranica", title: "Web stranica", text: "Predstavljanje tvrtke, obrta ili udruge, napravljeno za mobitel i računalo.", project: "elektro-novateh" },
-      { id: "trgovina", fn: "webTrgovina", title: "Web trgovina", text: "Proizvodi, košarica i narudžbe na jednom mjestu, s administracijom za tebe.", project: "domen-core" },
-      { id: "vzdrzevanje", fn: "održavanje", title: "Održavanje", text: "Stranicu koju već imaš ažuriram, popravim i ubrzam.", project: "" },
+      { id: "stran", title: "Web stranica", text: "Predstavljanje tvrtke, obrta ili udruge, napravljeno za mobitel i računalo.", project: "elektro-novateh" },
+      { id: "trgovina", title: "Web trgovina", text: "Proizvodi, košarica i narudžbe na jednom mjestu, s administracijom za tebe.", project: "domen-core" },
+      { id: "vzdrzevanje", title: "Održavanje", text: "Stranicu koju već imaš ažuriram, popravim i ubrzam.", project: "" },
     ],
   },
   about: {
@@ -82,11 +82,19 @@ export const hr: Dict = {
     emailLabel: "E-pošta", phoneLabel: "Telefon",
     name: "Ime", email: "E-pošta", message: "Poruka",
     namePh: "Tvoje ime", emailPh: "tvoj@email.com", messagePh: "Što ti treba?",
+    noAnswer: "nema odgovora",
     send: "Pošalji poruku", sending: "Šaljem …", ok: "Poruka je poslana. Hvala!",
     errName: "Upiši svoje ime.", errEmail: "Upiši valjanu e-mail adresu.", errMsg: "Napiši barem kratku rečenicu.",
     errLimit: "Previše pokušaja. Pričekaj 10 minuta ili nazovi.",
     errSend: "Poruku nije bilo moguće poslati. Piši izravno na",
   },
+  palette: {
+    title: "Tražilica naredbi", placeholder: "Kamo ideš ili što mijenjaš?", empty: "Nema rezultata.",
+    groups: { go: "Idi na", projects: "Projekti", settings: "Postavke", links: "Poveznice" },
+    theme: "Promijeni temu", color: "Boja", language: "Jezik", copy: "Kopiraj e-adresu", copied: "Adresa je kopirana", github: "Otvori GitHub",
+  },
+  changes: { title: "Zadnje promjene", desc: "Zadnji commiti iz mojih javnih repozitorija na GitHubu." },
+  build: { loaded: "Učitano za" },
   footer: { source: "Kod ove stranice", top: "Na vrh" },
   chatbot: { greeting: "Bok! Pitaj me o Domenovim projektima, znanju ili kontaktu.", name: "Domenov pomoćnik", sub: "Automatski odgovori", placeholder: "Napiši poruku", open: "Otvori chat", close: "Zatvori chat", send: "Pošalji", error: "Odgovor nije stigao. Pokušaj ponovno." },
   notFound: { title: "Ova stranica ne postoji", text: "Poveznica je pogrešna ili je stranica uklonjena.", back: "Na početnu stranicu" },

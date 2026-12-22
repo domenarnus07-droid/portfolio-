@@ -51,22 +51,22 @@ export function Hero() {
   const shown = projects.filter((_, i) => i === 0 || ready || i === active);
 
   return (
-    <section id="home" ref={ref} className="scroll-mt-16 pt-16">
+    <section id="home" ref={ref} className="scroll-mt-16">
       <div className="container-px grid items-center gap-12 py-12 sm:py-16 lg:py-8 lg:min-h-[calc(100svh-4rem)] lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-[5vw]">
         <div>
-          <p className="flex items-center gap-2 font-mono text-sm text-muted">
+          <p className="flex items-center gap-2 text-sm text-muted">
             <span className="h-2 w-2 rounded-full bg-ok" />
             {t.hero.badge}
           </p>
-          <h1 className="mt-4 font-mono text-h1 font-semibold">
+          <h1 className="mt-4 text-h1 font-semibold">
             {t.hero.greeting} <span className="whitespace-nowrap">{siteConfig.name}</span>
           </h1>
           <p className="mt-4 max-w-md text-lg text-muted">{t.hero.role}</p>
-          <HeroCode project={current.title} onProject={() => choose((active + 1) % projects.length)} />
           <div className="mt-6 flex flex-wrap gap-3">
             <a href="#projects" className="btn btn-primary">{t.hero.ctaProjects}</a>
             <a href="#contact" className="btn btn-ghost">{t.hero.ctaContact}</a>
           </div>
+          <HeroCode project={current.title} onProject={() => choose((active + 1) % projects.length)} />
         </div>
 
         <div onPointerEnter={() => setPaused(true)} onPointerLeave={() => setPaused(false)}>
@@ -75,7 +75,7 @@ export function Hero() {
               <div className="laptop-screen">
                 {shown.map((p) => (
                   <Image key={p.id} src={p.cover} alt="" fill priority={p.id === projects[0].id}
-                    sizes="(max-width: 1024px) 78vw, 46vw"
+                    sizes="(max-width: 1024px) 78vw, 42vw"
                     className={`device-shot ${p.id === current.id ? "is-on" : ""}`} />
                 ))}
               </div>

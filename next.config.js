@@ -16,7 +16,8 @@ const nextConfig = {
   poweredByHeader: false,
   env: { NEXT_PUBLIC_COMMIT: commit() },
   images: {
-    formats: ["image/avif", "image/webp"],
+    // Samo WebP: AVIF je le malo manjši, prva obdelava slike pa traja desetkrat dlje.
+    formats: ["image/webp"],
     minimumCacheTTL: 60 * 60 * 24 * 30,
   },
   async headers() {

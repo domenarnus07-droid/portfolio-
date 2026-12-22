@@ -1,11 +1,11 @@
 // Slovenska besedila (privzeti jezik). Oblika te datoteke določa tip za ostale jezike.
 export const sl = {
-  nav: { home: "Domov", projects: "Projekti", services: "Ponudba", about: "O meni", contact: "Kontakt", main: "Glavna navigacija", open: "Odpri meni", close: "Zapri meni", skip: "Preskoči na vsebino", language: "Jezik", toLight: "Preklopi na svetlo temo", toDark: "Preklopi na temno temo" },
+  nav: { changes: "Spremembe", search: "Išči ali zaženi ukaz", home: "Domov", projects: "Projekti", services: "Ponudba", about: "O meni", contact: "Kontakt", main: "Glavna navigacija", open: "Odpri meni", close: "Zapri meni", skip: "Preskoči na vsebino", language: "Jezik", toLight: "Preklopi na svetlo temo", toDark: "Preklopi na temno temo" },
   hero: {
     badge: "Na voljo za projekte",
     greeting: "Živjo, sem",
     role: "Izdelujem spletne strani in aplikacije, od videza do strežnika.",
-    code: { hint: "Klikni podčrtano vrednost in stran se spremeni.", name: "stran", author: "avtor", project: "projekt", theme: "tema", color: "barva", dark: "temna", light: "svetla", colors: { blue: "modra", green: "zelena", violet: "vijolična", orange: "oranžna" } },
+    code: { hint: "Vrednosti lahko spremeniš", name: "stran", author: "avtor", project: "projekt", theme: "tema", color: "barva", dark: "temna", light: "svetla", colors: { blue: "modra", green: "zelena", violet: "vijolična", orange: "oranžna" } },
     ctaProjects: "Poglej projekte",
     ctaContact: "Piši mi",
     pick: "Izberi projekt na zaslonu",
@@ -48,9 +48,9 @@ export const sl = {
     ask: "Povprašaj",
     prefill: "Živjo Domen, zanima me",
     items: [
-      { id: "stran", fn: "spletnaStran", title: "Spletna stran", text: "Predstavitev podjetja, obrti ali društva, narejena za telefon in računalnik.", project: "elektro-novateh" },
-      { id: "trgovina", fn: "spletnaTrgovina", title: "Spletna trgovina", text: "Izdelki, košarica in naročila na enem mestu, s skrbniško ploščo zate.", project: "domen-core" },
-      { id: "vzdrzevanje", fn: "vzdrževanje", title: "Vzdrževanje", text: "Stran, ki jo že imaš, posodobim, popravim in pospešim.", project: "" },
+      { id: "stran", title: "Spletna stran", text: "Predstavitev podjetja, obrti ali društva, narejena za telefon in računalnik.", project: "elektro-novateh" },
+      { id: "trgovina", title: "Spletna trgovina", text: "Izdelki, košarica in naročila na enem mestu, s skrbniško ploščo zate.", project: "domen-core" },
+      { id: "vzdrzevanje", title: "Vzdrževanje", text: "Stran, ki jo že imaš, posodobim, popravim in pospešim.", project: "" },
     ],
   },
   about: {
@@ -81,11 +81,19 @@ export const sl = {
     emailLabel: "E-pošta", phoneLabel: "Telefon",
     name: "Ime", email: "E-pošta", message: "Sporočilo",
     namePh: "Tvoje ime", emailPh: "tvoj@email.com", messagePh: "Kaj potrebuješ?",
+    noAnswer: "ni odgovora",
     send: "Pošlji sporočilo", sending: "Pošiljam …", ok: "Sporočilo je poslano. Hvala!",
     errName: "Vpiši svoje ime.", errEmail: "Vpiši veljaven e-poštni naslov.", errMsg: "Napiši vsaj kratek stavek.",
     errLimit: "Preveč poskusov. Počakaj 10 minut ali pokliči.",
     errSend: "Sporočila ni bilo mogoče poslati. Piši neposredno na",
   },
+  palette: {
+    title: "Iskalnik ukazov", placeholder: "Kam greš ali kaj spremeniš?", empty: "Ni zadetkov.",
+    groups: { go: "Pojdi na", projects: "Projekti", settings: "Nastavitve", links: "Povezave" },
+    theme: "Zamenjaj temo", color: "Barva", language: "Jezik", copy: "Kopiraj e-poštni naslov", copied: "Naslov je kopiran", github: "Odpri GitHub",
+  },
+  changes: { title: "Zadnje spremembe", desc: "Zadnji commiti iz mojih javnih repozitorijev na GitHubu." },
+  build: { loaded: "Naloženo v" },
   footer: { source: "Koda te strani", top: "Na vrh" },
   chatbot: { greeting: "Živjo! Vprašaj me o Domnovih projektih, znanju ali kontaktu.", name: "Domnov pomočnik", sub: "Samodejni odgovori", placeholder: "Napiši sporočilo", open: "Odpri klepet", close: "Zapri klepet", send: "Pošlji", error: "Odgovora ni bilo mogoče dobiti. Poskusi še enkrat." },
   notFound: { title: "Te strani ni", text: "Povezava je napačna ali pa je stran umaknjena.", back: "Na prvo stran" },

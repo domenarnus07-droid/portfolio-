@@ -21,12 +21,12 @@ const config: Config = {
         border: color("border"),
       },
       fontFamily: {
-        sans: ["var(--font-poppins)", "system-ui", "sans-serif"],
+        sans: ["var(--font-sans)", "system-ui", "sans-serif"],
         mono: ["var(--font-mono)", "ui-monospace", "SFMono-Regular", "Menlo", "Consolas", "monospace"],
       },
       fontSize: {
-        h1: ["clamp(2rem, 1.35rem + 2.4vw, 3.5rem)", { lineHeight: "1.15", letterSpacing: "-0.045em" }],
-        h2: ["clamp(1.375rem, 1.15rem + 0.9vw, 2rem)", { lineHeight: "1.25", letterSpacing: "-0.035em" }],
+        h1: ["clamp(2.25rem, 1.6rem + 2.2vw, 3.75rem)", { lineHeight: "1.15", letterSpacing: "-0.03em" }],
+        h2: ["clamp(1.5rem, 1.3rem + 0.8vw, 2.125rem)", { lineHeight: "1.25", letterSpacing: "-0.02em" }],
       },
     },
   },
