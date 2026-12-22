@@ -2,14 +2,15 @@
 
 Osebna developer portfolio stran (vizitka) z predstavitvijo projektov.
 
-Zgrajeno z **Next.js (App Router)**, **TypeScript**, **Tailwind CSS** in **next-themes** (temni/svetli način). Animacije so v CSS, brez dodatne knjižnice. Pisavi **IBM Plex Sans** in **IBM Plex Mono**. Kontaktni obrazec pošilja e-pošto prek **Resend**.
+Zgrajeno z **Next.js (App Router)**, **TypeScript**, **Tailwind CSS** in **next-themes** (temni/svetli način). Animacije so v CSS, brez dodatne knjižnice. Pisavi **Mona Sans** (`app/fonts`, licenca OFL) in **IBM Plex Mono**. Kontaktni obrazec pošilja e-pošto prek **Resend**.
 
 ## Funkcije
 - Računalnik in telefon na vrhu, na katerih se menjajo posnetki pravih projektov
 - Elektro Novateh kot glavni projekt z drsnikom prej/zdaj
 - Stran za vsak projekt (`/projekti/<id>`): izhodišče, izziv, rešitev, posnetki
-- Navigacija kot drevo datotek, iskalnik ukazov (Ctrl + K), terminal
-- Klepet s samodejnimi odgovori, kontaktni obrazec (Resend), ki pokaže pravi odgovor strežnika
+- Navigacija kot drevo datotek, terminal
+- Prava koda strani v ozadju vrha (`components/CodeField.tsx`), tema se zamenja vrstico za vrstico (`lib/viewTransition.ts`)
+- Kontaktni obrazec (Resend), ki pokaže pravi odgovor strežnika
 - Zadnji commiti iz javnih repozitorijev (`lib/github.ts`, osvežijo se vsako uro)
 - Slovenščina, angleščina, hrvaščina; temni in svetli način
 - Spoštuje nastavitev za omejeno gibanje in deluje na telefonu
@@ -29,7 +30,6 @@ Kopiraj `.env.example` v `.env.local` in izpolni:
 ```
 RESEND_API_KEY=re_...
 CONTACT_TO=domen.arnus07@gmail.com
-GROQ_API_KEY=   # neobvezno, pametnejši odgovori v klepetu
 ```
 Brez `RESEND_API_KEY` stran deluje, le kontaktni obrazec javi napako.
 
@@ -72,7 +72,7 @@ Odpri http://localhost:3000.
 
 ## Struktura
 ```
-app/              # strani, api/contact, api/chat, sitemap
+app/              # strani, api/contact, koda.txt, sitemap
 components/       # deli strani
 data/projects.ts  # projekti
 lib/dict/         # besedila SL, EN, HR

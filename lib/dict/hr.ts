@@ -1,12 +1,12 @@
 import type { Dict } from "./sl";
 
 export const hr: Dict = {
-  nav: { changes: "Promjene", search: "Traži ili pokreni naredbu", home: "Početna", projects: "Projekti", services: "Ponuda", about: "O meni", contact: "Kontakt", main: "Glavna navigacija", open: "Otvori izbornik", close: "Zatvori izbornik", skip: "Preskoči na sadržaj", language: "Jezik", toLight: "Prebaci na svijetlu temu", toDark: "Prebaci na tamnu temu" },
+  nav: { changes: "Promjene", home: "Početna", projects: "Projekti", services: "Ponuda", about: "O meni", contact: "Kontakt", main: "Glavna navigacija", open: "Otvori izbornik", close: "Zatvori izbornik", skip: "Preskoči na sadržaj", language: "Jezik", toLight: "Prebaci na svijetlu temu", toDark: "Prebaci na tamnu temu" },
   hero: {
     badge: "Dostupan za projekte",
     greeting: "Bok, ja sam",
     role: "Izrađujem web stranice i aplikacije, od izgleda do poslužitelja.",
-    code: { hint: "Vrijednosti možeš promijeniti", name: "stranica", author: "autor", project: "projekt", theme: "tema", color: "boja", dark: "tamna", light: "svijetla", colors: { blue: "plava", green: "zelena", violet: "ljubičasta", orange: "narančasta" } },
+    code: { hint: "Vrijednosti možeš promijeniti", name: "stranica", projects: "projekti", theme: "tema", color: "boja", dark: "tamna", light: "svijetla", colors: { blue: "plava", green: "zelena", violet: "ljubičasta", orange: "narančasta" } },
     ctaProjects: "Pogledaj projekte",
     ctaContact: "Piši mi",
     pick: "Odaberi projekt na zaslonu",
@@ -88,15 +88,9 @@ export const hr: Dict = {
     errLimit: "Previše pokušaja. Pričekaj 10 minuta ili nazovi.",
     errSend: "Poruku nije bilo moguće poslati. Piši izravno na",
   },
-  palette: {
-    title: "Tražilica naredbi", placeholder: "Kamo ideš ili što mijenjaš?", empty: "Nema rezultata.",
-    groups: { go: "Idi na", projects: "Projekti", settings: "Postavke", links: "Poveznice" },
-    theme: "Promijeni temu", color: "Boja", language: "Jezik", copy: "Kopiraj e-adresu", copied: "Adresa je kopirana", github: "Otvori GitHub",
-  },
   changes: { title: "Zadnje promjene", desc: "Zadnji commiti iz mojih javnih repozitorija na GitHubu." },
   build: { loaded: "Učitano za" },
   footer: { source: "Kod ove stranice", top: "Na vrh" },
-  chatbot: { greeting: "Bok! Pitaj me o Domenovim projektima, znanju ili kontaktu.", name: "Domenov pomoćnik", sub: "Automatski odgovori", placeholder: "Napiši poruku", open: "Otvori chat", close: "Zatvori chat", send: "Pošalji", error: "Odgovor nije stigao. Pokušaj ponovno." },
   notFound: { title: "Ova stranica ne postoji", text: "Poveznica je pogrešna ili je stranica uklonjena.", back: "Na početnu stranicu" },
   items: {
     "elektro-novateh": {

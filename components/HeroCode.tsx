@@ -1,16 +1,16 @@
 "use client";
 
-// Koda na vrhu strani, ki res deluje: vrednosti so gumbi in spremenijo
-// projekt na zaslonu, temo in poudarjeno barvo strani.
-import { useEffect, useState, type ReactNode } from "react";
+// Koda na vrhu strani, ki res deluje: klik na projekt ga pokaže na zaslonu,
+// tema in barva pa spremenita celo stran.
+import { useEffect, useState } from "react";
 import { useTheme } from "next-themes";
+import { projects } from "@/data/projects";
 import { ACCENTS, setAccent, useAccent } from "@/lib/accent";
-import { siteConfig } from "@/lib/siteConfig";
 import { useI18n } from "@/lib/i18n";
 import { useThemeSwitch } from "./ThemeToggle";
 import { UpDown } from "./icons";
 
-export function HeroCode({ project, onProject }: { project: string; onProject: () => void }) {
+export function HeroCode({ active, running, onPick }: { active: number; running: boolean; onPick: (i: number) => void }) {
   const { t } = useI18n();
   const c = t.hero.code;
   const { resolvedTheme } = useTheme();
@@ -19,27 +19,36 @@ export function HeroCode({ project, onProject }: { project: string; onProject: (
   const [mounted, setMounted] = useState(false);
   useEffect(() => setMounted(true), []);
 
-  const theme = mounted && resolvedTheme === "light" ? c.light : c.dark;
-  const edit = (name: string, value: string, onClick: () => void, extra?: ReactNode) => (
-    <button type="button" onClick={onClick} aria-label={`${name}: ${value}`} className="code-edit">
-      &quot;{value}&quot; {extra}<UpDown />
-    </button>
-  );
-
-  const rows: [string, ReactNode][] = [
-    [c.author, <span key="author" className="tok-str">&quot;{siteConfig.name}&quot;</span>],
-    [c.project, edit(c.project, project, onProject)],
-    [c.theme, edit(c.theme, theme, switchTheme)],
-    [c.color, edit(c.color, c.colors[accent], () => setAccent(ACCENTS[(ACCENTS.indexOf(accent) + 1) % ACCENTS.length]), <span className="code-swatch" />)],
+  const key = (name: string) => <><span className="tok-key">const</span> <span className="tok-var">{name}</span> = </>;
+  const values = [
+    { name: c.theme, value: mounted && resolvedTheme === "light" ? c.light : c.dark, change: switchTheme },
+    { name: c.color, value: c.colors[accent], change: () => setAccent(ACCENTS[(ACCENTS.indexOf(accent) + 1) % ACCENTS.length]) },
   ];
 
   return (
-    <div className="panel mt-8 max-w-md">
+    <div className="panel mt-9 max-w-lg">
       <p className="panel-bar"><span>{c.name}.ts</span><span className="font-sans">{c.hint}</span></p>
       <div className="code code-lines">
-        <div><span><span className="tok-key">const</span> <span className="tok-var">{c.name}</span> = {"{"}</span></div>
-        {rows.map(([key, value]) => <div key={key}><span className="pl-[2ch]">{key}: {value},</span></div>)}
-        <div>{"};"}</div>
+        <div><span>{key(c.projects)}[</span></div>
+        <div role="group" aria-label={t.hero.pick} className="contents">
+          {projects.map((p, i) => (
+            <button key={p.id} type="button" onClick={() => onPick(i)} aria-pressed={i === active} className="code-pick">
+              <span className="pl-[2ch]"><span className="tok-str">&quot;{p.title}&quot;</span>,</span>
+              {i === active && <span key={`${active}-${running}`} className={`code-run ${running ? "is-running" : ""}`} />}
+            </button>
+          ))}
+        </div>
+        <div><span>];</span></div>
+        {values.map((v) => (
+          <div key={v.name}>
+            <span>
+              {key(v.name)}
+              <button type="button" onClick={v.change} aria-label={`${v.name}: ${v.value}`} className="code-edit">
+                &quot;{v.value}&quot; <UpDown />
+              </button>;
+            </span>
+          </div>
+        ))}
       </div>
     </div>
   );

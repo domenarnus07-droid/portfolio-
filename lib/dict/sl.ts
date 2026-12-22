@@ -1,11 +1,11 @@
 // Slovenska besedila (privzeti jezik). Oblika te datoteke določa tip za ostale jezike.
 export const sl = {
-  nav: { changes: "Spremembe", search: "Išči ali zaženi ukaz", home: "Domov", projects: "Projekti", services: "Ponudba", about: "O meni", contact: "Kontakt", main: "Glavna navigacija", open: "Odpri meni", close: "Zapri meni", skip: "Preskoči na vsebino", language: "Jezik", toLight: "Preklopi na svetlo temo", toDark: "Preklopi na temno temo" },
+  nav: { changes: "Spremembe", home: "Domov", projects: "Projekti", services: "Ponudba", about: "O meni", contact: "Kontakt", main: "Glavna navigacija", open: "Odpri meni", close: "Zapri meni", skip: "Preskoči na vsebino", language: "Jezik", toLight: "Preklopi na svetlo temo", toDark: "Preklopi na temno temo" },
   hero: {
     badge: "Na voljo za projekte",
     greeting: "Živjo, sem",
     role: "Izdelujem spletne strani in aplikacije, od videza do strežnika.",
-    code: { hint: "Vrednosti lahko spremeniš", name: "stran", author: "avtor", project: "projekt", theme: "tema", color: "barva", dark: "temna", light: "svetla", colors: { blue: "modra", green: "zelena", violet: "vijolična", orange: "oranžna" } },
+    code: { hint: "Vrednosti lahko spremeniš", name: "stran", projects: "projekti", theme: "tema", color: "barva", dark: "temna", light: "svetla", colors: { blue: "modra", green: "zelena", violet: "vijolična", orange: "oranžna" } },
     ctaProjects: "Poglej projekte",
     ctaContact: "Piši mi",
     pick: "Izberi projekt na zaslonu",
@@ -87,15 +87,9 @@ export const sl = {
     errLimit: "Preveč poskusov. Počakaj 10 minut ali pokliči.",
     errSend: "Sporočila ni bilo mogoče poslati. Piši neposredno na",
   },
-  palette: {
-    title: "Iskalnik ukazov", placeholder: "Kam greš ali kaj spremeniš?", empty: "Ni zadetkov.",
-    groups: { go: "Pojdi na", projects: "Projekti", settings: "Nastavitve", links: "Povezave" },
-    theme: "Zamenjaj temo", color: "Barva", language: "Jezik", copy: "Kopiraj e-poštni naslov", copied: "Naslov je kopiran", github: "Odpri GitHub",
-  },
   changes: { title: "Zadnje spremembe", desc: "Zadnji commiti iz mojih javnih repozitorijev na GitHubu." },
   build: { loaded: "Naloženo v" },
   footer: { source: "Koda te strani", top: "Na vrh" },
-  chatbot: { greeting: "Živjo! Vprašaj me o Domnovih projektih, znanju ali kontaktu.", name: "Domnov pomočnik", sub: "Samodejni odgovori", placeholder: "Napiši sporočilo", open: "Odpri klepet", close: "Zapri klepet", send: "Pošlji", error: "Odgovora ni bilo mogoče dobiti. Poskusi še enkrat." },
   notFound: { title: "Te strani ni", text: "Povezava je napačna ali pa je stran umaknjena.", back: "Na prvo stran" },
   items: {
     "elektro-novateh": {

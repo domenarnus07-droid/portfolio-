@@ -13,10 +13,10 @@ export function Featured() {
 
   return (
     <section id="projects" aria-labelledby="featured-title" className="band">
-      <div className="container-px grid grid-cols-[minmax(0,1fr)] gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,2.1fr)] lg:items-center lg:gap-[4vw]" data-reveal>
+      <div className="container-px grid grid-cols-[minmax(0,1fr)] gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:items-center lg:gap-[4vw]" data-reveal>
         <div>
           <h2 id="featured-title" className="heading text-h2">{t.featured.title}</h2>
-          <p className="mt-3 max-w-2xl text-muted">{t.featured.lead}</p>
+          <p className="mt-5 max-w-2xl text-lg text-muted">{t.featured.lead}</p>
           <div className="mt-7 flex flex-wrap gap-3">
             <TransitionLink href={`/projekti/${p.id}`} className="btn btn-primary">{t.featured.story}</TransitionLink>
             <a href={p.live} target="_blank" rel="noopener noreferrer" className="btn btn-ghost">

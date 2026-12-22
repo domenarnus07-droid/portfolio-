@@ -8,6 +8,7 @@ import Image from "next/image";
 import { projects } from "@/data/projects";
 import { siteConfig } from "@/lib/siteConfig";
 import { useI18n } from "@/lib/i18n";
+import { CodeField } from "./CodeField";
 import { HeroCode } from "./HeroCode";
 import { reducedMotion } from "@/lib/viewTransition";
 
@@ -51,63 +52,44 @@ export function Hero() {
   const shown = projects.filter((_, i) => i === 0 || ready || i === active);
 
   return (
-    <section id="home" ref={ref} className="scroll-mt-16">
-      <div className="container-px grid items-center gap-12 py-12 sm:py-16 lg:py-8 lg:min-h-[calc(100svh-4rem)] lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-[5vw]">
-        <div>
-          <p className="flex items-center gap-2 text-sm text-muted">
-            <span className="h-2 w-2 rounded-full bg-ok" />
-            {t.hero.badge}
-          </p>
-          <h1 className="mt-4 text-h1 font-semibold">
-            {t.hero.greeting} <span className="whitespace-nowrap">{siteConfig.name}</span>
-          </h1>
-          <p className="mt-4 max-w-md text-lg text-muted">{t.hero.role}</p>
-          <div className="mt-6 flex flex-wrap gap-3">
-            <a href="#projects" className="btn btn-primary">{t.hero.ctaProjects}</a>
-            <a href="#contact" className="btn btn-ghost">{t.hero.ctaContact}</a>
-          </div>
-          <HeroCode project={current.title} onProject={() => choose((active + 1) % projects.length)} />
+    <section id="home" ref={ref} className="hero">
+      <div className="hero-text">
+        <p className="flex items-center gap-2 text-sm text-muted">
+          <span className="h-2 w-2 rounded-full bg-ok" />
+          {t.hero.badge}
+        </p>
+        <h1 className="mt-4 text-h1 font-semibold">
+          {t.hero.greeting} <span className="block whitespace-nowrap">{siteConfig.name}</span>
+        </h1>
+        <p className="mt-5 max-w-lg text-lg text-muted">{t.hero.role}</p>
+        <div className="mt-7 flex flex-wrap gap-3">
+          <a href="#projects" className="btn btn-primary">{t.hero.ctaProjects}</a>
+          <a href="#contact" className="btn btn-ghost">{t.hero.ctaContact}</a>
         </div>
+        <HeroCode active={active} running={running} onPick={choose} />
+      </div>
 
-        <div onPointerEnter={() => setPaused(true)} onPointerLeave={() => setPaused(false)}>
+      <div className="hero-screen" onPointerEnter={() => setPaused(true)} onPointerLeave={() => setPaused(false)}>
+        <CodeField />
+        <div className="devices-fit">
           <div className="devices" role="img" aria-label={`${current.title}, ${t.hero.onScreen}`}>
             <div className="laptop">
-              <div className="laptop-screen">
-                {shown.map((p) => (
-                  <Image key={p.id} src={p.cover} alt="" fill priority={p.id === projects[0].id}
-                    sizes="(max-width: 1024px) 78vw, 42vw"
-                    className={`device-shot ${p.id === current.id ? "is-on" : ""}`} />
-                ))}
-              </div>
-              <div className="laptop-base" />
+              {shown.map((p) => (
+                <Image key={p.id} src={p.cover} alt="" fill priority={p.id === projects[0].id}
+                  sizes="(max-width: 1024px) 76vw, 44vw"
+                  className={`device-shot ${p.id === current.id ? "is-on" : ""}`} />
+              ))}
             </div>
             <div className="phone">
-              <div className="phone-screen">
-                {shown.map((p) => (
-                  <Image key={p.id} src={p.phone} alt="" fill priority={p.id === projects[0].id}
-                    sizes="(max-width: 1024px) 18vw, 9vw"
-                    className={`device-shot ${p.id === current.id ? "is-on" : ""}`} />
-                ))}
-              </div>
+              {shown.map((p) => (
+                <Image key={p.id} src={p.phone} alt="" fill priority={p.id === projects[0].id}
+                  sizes="(max-width: 1024px) 18vw, 10vw"
+                  className={`device-shot ${p.id === current.id ? "is-on" : ""}`} />
+              ))}
             </div>
-          </div>
-
-          <div role="group" aria-label={t.hero.pick} className="mt-7 grid grid-cols-2 gap-x-4 gap-y-1 sm:grid-cols-4">
-            {projects.map((p, i) => (
-              <button key={p.id} type="button" onClick={() => choose(i)} aria-pressed={i === active}
-                className={`device-tab ${i === active ? "is-on" : ""}`}>
-                <span className="device-tab-line">
-                  {i === active && (
-                    <span key={`${active}-${running}`} className={running ? "device-tab-run" : "device-tab-full"} />
-                  )}
-                </span>
-                {p.title}
-              </button>
-            ))}
           </div>
         </div>
       </div>
-
     </section>
   );
 }

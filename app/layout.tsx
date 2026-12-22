@@ -1,10 +1,9 @@
 import type { Metadata, Viewport } from "next";
-import { IBM_Plex_Mono, IBM_Plex_Sans } from "next/font/google";
+import { IBM_Plex_Mono } from "next/font/google";
+import localFont from "next/font/local";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
-import { ChatBot } from "@/components/ChatBot";
-import { CommandPalette } from "@/components/CommandPalette";
 import { Sidebar } from "@/components/Sidebar";
 import { PageEffects } from "@/components/PageEffects";
 import { SkipLink } from "@/components/SkipLink";
@@ -12,11 +11,19 @@ import { I18nProvider } from "@/lib/i18n";
 import { siteConfig } from "@/lib/siteConfig";
 import "./globals.css";
 
-const sans = IBM_Plex_Sans({
-  subsets: ["latin", "latin-ext"], // latin-ext: č, š, ž
-  weight: ["400", "500", "600"],
+// Mona Sans (GitHub), skrajšana na znake in debeline, ki jih stran rabi.
+const sans = localFont({
+  src: "./fonts/sans.woff2",
+  weight: "400 700",
   variable: "--font-sans",
-  display: "swap",
+  adjustFontFallback: false, // nadomestna pisava pride za šumniki
+  declarations: [{ prop: "font-stretch", value: "100% 118%" }],
+});
+const sansExt = localFont({
+  src: "./fonts/sans-ext.woff2", // č, š, ž, ć, đ
+  weight: "400 700",
+  variable: "--font-sans-ext",
+  declarations: [{ prop: "font-stretch", value: "100% 118%" }],
 });
 
 // Samo za kodo, imena datotek in terminal, zato se ne nalaga vnaprej.
@@ -56,7 +63,7 @@ const boot = `(function(){var c=document.documentElement.classList;c.add('js');t
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="sl" className={`${sans.variable} ${mono.variable}`} suppressHydrationWarning>
+    <html lang="sl" className={`${sans.variable} ${sansExt.variable} ${mono.variable}`} suppressHydrationWarning>
       <body id="top">
         <script dangerouslySetInnerHTML={{ __html: boot }} />
         <ThemeProvider>
@@ -68,8 +75,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               <main id="main">{children}</main>
               <Footer />
             </div>
-            <CommandPalette />
-            <ChatBot />
             <PageEffects />
           </I18nProvider>
         </ThemeProvider>

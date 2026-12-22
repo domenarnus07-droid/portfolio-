@@ -1,18 +1,18 @@
 "use client";
 
-// Preklop med temno in svetlo temo z mehkim prehodom.
+// Preklop med temno in svetlo temo s prehodom, ki novo temo izpiše po vrsticah.
 import { useEffect, useState } from "react";
 import { flushSync } from "react-dom";
 import { useTheme } from "next-themes";
 import { useI18n } from "@/lib/i18n";
-import { withTransition } from "@/lib/viewTransition";
+import { typedTransition } from "@/lib/viewTransition";
 import { Moon, Sun } from "./icons";
 
 export function useThemeSwitch() {
   const { resolvedTheme, setTheme } = useTheme();
   return () => {
     const next = resolvedTheme === "dark" ? "light" : "dark";
-    withTransition(() => {
+    typedTransition(() => {
       // Razred zamenjamo takoj, da ga prehod ujame; next-themes ga nato potrdi.
       document.documentElement.classList.toggle("dark", next === "dark");
       flushSync(() => setTheme(next));

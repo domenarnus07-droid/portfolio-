@@ -92,7 +92,7 @@ export function Contact() {
 
   return (
     <Section id="contact" title={c.title} desc={c.desc}>
-      <div className="grid grid-cols-[minmax(0,1fr)] gap-10 md:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)] lg:gap-16">
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-12 md:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)] lg:gap-[5vw]">
         <ul className="divide-y divide-border self-start border-y border-border">
           {direct.map((d) => (
             <li key={d.label}>

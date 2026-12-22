@@ -8,19 +8,19 @@ import { Section } from "./Section";
 export function Services() {
   const { t } = useI18n();
   return (
-    <Section id="services" title={t.services.title} desc={t.services.desc}>
-      <div className="grid gap-x-12 gap-y-10 md:grid-cols-3">
+    <Section id="services" title={t.services.title} desc={t.services.desc} split>
+      <ul className="border-b border-border">
         {t.services.items.map((s) => (
-          <article key={s.id} className="offer">
-            <h3 className="text-xl font-semibold">{s.title}</h3>
-            <p className="mb-5 mt-2 flex-1 text-muted">{s.text}</p>
+          <li key={s.id} className="offer">
+            <h3 className="text-h3 font-semibold">{s.title}</h3>
+            <p className="text-muted">{s.text}</p>
             <a href="#contact" className="btn btn-ghost" aria-label={`${t.services.ask}: ${s.title}`}
               onClick={() => prefillMessage(`${t.services.prefill}: ${s.title.toLowerCase()}. `)}>
               {t.services.ask}
             </a>
-          </article>
+          </li>
         ))}
-      </div>
+      </ul>
     </Section>
   );
 }
