@@ -1,91 +1,121 @@
 "use client";
 
-// Hero sekcija: ime, slogan, CTA gumba in prostor za maskota (placeholder).
-import { motion } from "framer-motion";
+// Vrh strani: predstavitev + računalnik in telefon, na katerih se menjajo
+// pravi projekti. Menjava se ustavi, ko je miška na njej, ko vrh ni viden,
+// ko obiskovalec sam izbere projekt ali ima vklopljeno omejeno gibanje.
+import { useEffect, useRef, useState } from "react";
+import Image from "next/image";
+import { projects } from "@/data/projects";
 import { siteConfig } from "@/lib/siteConfig";
 import { useI18n } from "@/lib/i18n";
-import { Typewriter } from "./ui/Typewriter";
-import { Mascot } from "./Mascot";
+import { reducedMotion } from "@/lib/viewTransition";
+
+const STEP = 5000;
 
 export function Hero() {
   const { t } = useI18n();
-  return (
-    <section
-      id="home"
-      className="relative flex min-h-[88vh] items-center overflow-hidden pt-16 lg:items-start lg:pt-28"
-    >
-      {/* Subtilni animirani gradient v ozadju */}
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
-        {/* Subtilna mreža */}
-        <div
-          className="absolute inset-0 opacity-[0.15]"
-          style={{
-            backgroundImage:
-              "linear-gradient(rgb(var(--color-border)) 1px, transparent 1px), linear-gradient(90deg, rgb(var(--color-border)) 1px, transparent 1px)",
-            backgroundSize: "44px 44px",
-            maskImage: "radial-gradient(70% 60% at 50% 35%, black, transparent)",
-            WebkitMaskImage: "radial-gradient(70% 60% at 50% 35%, black, transparent)",
-          }}
-        />
-        <div className="absolute -left-24 top-10 h-72 w-72 rounded-full bg-primary/20 blur-3xl animate-blob" />
-        <div className="absolute right-0 top-40 h-80 w-80 rounded-full bg-accent/20 blur-3xl animate-blob [animation-delay:3s]" />
-      </div>
+  const ref = useRef<HTMLElement>(null);
+  const [active, setActive] = useState(0);
+  const [auto, setAuto] = useState(false);
+  const [paused, setPaused] = useState(false);
+  const [visible, setVisible] = useState(true);
+  // Ostale slike se naložijo šele po prvi, da ne upočasnijo odpiranja.
+  const [ready, setReady] = useState(false);
 
-      <div className="container-px grid items-center gap-12 md:grid-cols-2">
-        {/* Besedilo */}
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, ease: "easeOut" }}
-        >
-          <p className="mb-4 mt-8 inline-flex items-center gap-2 rounded-full border border-border bg-surface px-4 py-1.5 text-sm text-muted sm:mt-0">
-            <span className="relative flex h-2 w-2">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-primary opacity-75" />
-              <span className="relative inline-flex h-2 w-2 rounded-full bg-primary" />
-            </span>
+  useEffect(() => {
+    setAuto(!reducedMotion());
+    const timer = setTimeout(() => setReady(true), 3500);
+    const observer = new IntersectionObserver(([e]) => setVisible(e.isIntersecting), { threshold: 0.3 });
+    if (ref.current) observer.observe(ref.current);
+    return () => {
+      clearTimeout(timer);
+      observer.disconnect();
+    };
+  }, []);
+
+  const running = auto && visible && !paused;
+  useEffect(() => {
+    if (!running) return;
+    const timer = setTimeout(() => setActive((i) => (i + 1) % projects.length), STEP);
+    return () => clearTimeout(timer);
+  }, [running, active]);
+
+  function choose(i: number) {
+    setAuto(false);
+    setReady(true);
+    setActive(i);
+  }
+
+  const current = projects[active];
+  const shown = projects.filter((_, i) => i === 0 || ready || i === active);
+
+  return (
+    <section id="home" ref={ref} className="hero-glow scroll-mt-16 pt-16">
+      <div className="container-px grid items-center gap-12 py-12 sm:py-16 lg:min-h-[calc(100svh-4rem)] lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-14">
+        <div>
+          <p className="flex items-center gap-2 text-sm font-medium text-muted">
+            <span className="h-2 w-2 rounded-full bg-ok" />
             {t.hero.badge}
           </p>
-
-          <h1 className="text-4xl font-bold leading-tight tracking-tight sm:text-5xl lg:text-6xl">
-            {t.hero.greeting}{" "}
-            <span className="text-gradient">{siteConfig.name}</span>
+          <h1 className="mt-5 text-h1 font-semibold">
+            {t.hero.greeting} <span className="whitespace-nowrap">{siteConfig.name}</span>
           </h1>
-
-          <p className="mt-4 text-lg font-medium text-accent">
-            <Typewriter words={[...t.hero.roles]} />
-          </p>
-
-          <p className="mt-5 max-w-md text-base leading-relaxed text-muted">
-            {t.hero.slogan}
-          </p>
-
-          <div className="mt-8 flex flex-wrap gap-4">
-            <a
-              href="#projects"
-              className="rounded-full bg-primary px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-primary/20 transition-transform hover:-translate-y-0.5"
-            >
-              {t.hero.ctaProjects}
-            </a>
-            <a
-              href="#contact"
-              className="rounded-full border border-border bg-surface px-6 py-3 text-sm font-semibold text-fg transition-colors hover:border-accent hover:text-accent"
-            >
-              {t.hero.ctaContact}
-            </a>
+          <p className="mt-5 max-w-md text-lg font-medium sm:text-xl">{t.hero.role}</p>
+          <p className="mt-4 max-w-md text-muted">{t.hero.slogan}</p>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <a href="#projects" className="btn btn-primary">{t.hero.ctaProjects}</a>
+            <a href="#contact" className="btn btn-ghost">{t.hero.ctaContact}</a>
           </div>
-        </motion.div>
+        </div>
 
-        {/* Prostor za maskota — placeholder, kasneje zamenjaš s svojim SVG */}
-        <motion.div
-          className="relative mx-auto flex h-64 w-64 items-center justify-center sm:h-80 sm:w-80"
-          initial={{ opacity: 0, scale: 0.9 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.8, ease: "easeOut", delay: 0.2 }}
-        >
-          {/* Maskot (komponenta Mascot) — zamenjaj v components/Mascot.tsx */}
-          <div className="absolute inset-0 rounded-[2.5rem] bg-gradient-to-br from-primary/30 to-accent/30 blur-2xl animate-float" />
-          <Mascot className="relative h-full w-full animate-float drop-shadow-2xl" />
-        </motion.div>
+        <div onPointerEnter={() => setPaused(true)} onPointerLeave={() => setPaused(false)}>
+          <div className="devices" role="img" aria-label={`${current.title}, ${t.hero.onScreen}`}>
+            <div className="laptop">
+              <div className="laptop-screen">
+                {shown.map((p) => (
+                  <Image key={p.id} src={p.cover} alt="" fill priority={p.id === projects[0].id}
+                    sizes="(max-width: 1024px) 78vw, 560px"
+                    className={`device-shot ${p.id === current.id ? "is-on" : ""}`} />
+                ))}
+              </div>
+              <div className="laptop-base" />
+            </div>
+            <div className="phone">
+              <div className="phone-screen">
+                {shown.map((p) => (
+                  <Image key={p.id} src={p.phone} alt="" fill priority={p.id === projects[0].id}
+                    sizes="(max-width: 1024px) 18vw, 130px"
+                    className={`device-shot ${p.id === current.id ? "is-on" : ""}`} />
+                ))}
+              </div>
+            </div>
+          </div>
+
+          <div role="group" aria-label={t.hero.pick} className="mt-7 grid grid-cols-2 gap-x-4 gap-y-1 sm:grid-cols-4">
+            {projects.map((p, i) => (
+              <button key={p.id} type="button" onClick={() => choose(i)} aria-pressed={i === active}
+                className={`device-tab ${i === active ? "is-on" : ""}`}>
+                <span className="device-tab-line">
+                  {i === active && (
+                    <span key={`${active}-${running}`} className={running ? "device-tab-run" : "device-tab-full"} />
+                  )}
+                </span>
+                {p.title}
+              </button>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      <div className="container-px">
+        <dl className="grid grid-cols-2 gap-x-6 gap-y-7 border-t border-border py-9 md:grid-cols-4">
+          {t.facts.map((f) => (
+            <div key={f.label} className="flex flex-col-reverse justify-end gap-1">
+              <dt className="max-w-[15rem] text-sm text-muted">{f.label}</dt>
+              <dd className="text-2xl font-semibold tabular-nums">{f.value}</dd>
+            </div>
+          ))}
+        </dl>
       </div>
     </section>
   );

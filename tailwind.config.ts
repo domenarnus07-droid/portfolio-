@@ -1,46 +1,32 @@
 import type { Config } from "tailwindcss";
 
 // Barve so vezane na CSS spremenljivke (glej globals.css),
-// zato jih lahko enostavno spremeniš na enem mestu.
+// zato jih spremeniš na enem mestu za obe temi.
+const color = (name: string) => `rgb(var(--color-${name}) / <alpha-value>)`;
+
 const config: Config = {
   darkMode: "class",
-  content: [
-    "./app/**/*.{ts,tsx}",
-    "./components/**/*.{ts,tsx}",
-    "./data/**/*.{ts,tsx}",
-    "./lib/**/*.{ts,tsx}",
-  ],
+  content: ["./app/**/*.{ts,tsx}", "./components/**/*.{ts,tsx}"],
   theme: {
     extend: {
       colors: {
-        // Primarna (zelena) in poudarek (oranžna)
-        primary: {
-          DEFAULT: "rgb(var(--color-primary) / <alpha-value>)",
-          soft: "rgb(var(--color-primary-soft) / <alpha-value>)",
-        },
-        accent: {
-          DEFAULT: "rgb(var(--color-accent) / <alpha-value>)",
-        },
-        // Površine in besedilo (prilagodljive temni/svetli temi)
-        bg: "rgb(var(--color-bg) / <alpha-value>)",
-        surface: "rgb(var(--color-surface) / <alpha-value>)",
-        fg: "rgb(var(--color-fg) / <alpha-value>)",
-        muted: "rgb(var(--color-muted) / <alpha-value>)",
-        border: "rgb(var(--color-border) / <alpha-value>)",
+        primary: { DEFAULT: color("primary"), on: color("on-primary") },
+        ok: color("ok"),
+        danger: color("danger"),
+        bg: color("bg"),
+        raised: color("raised"),
+        surface: color("surface"),
+        fg: color("fg"),
+        muted: color("muted"),
+        border: color("border"),
       },
       fontFamily: {
-        // Poppins se naloži v layout.tsx prek next/font
         sans: ["var(--font-poppins)", "system-ui", "sans-serif"],
+        mono: ["ui-monospace", "SFMono-Regular", "Menlo", "Consolas", "monospace"],
       },
-      keyframes: {
-        blob: {
-          "0%, 100%": { transform: "translate(0px, 0px) scale(1)" },
-          "33%": { transform: "translate(30px, -40px) scale(1.1)" },
-          "66%": { transform: "translate(-20px, 20px) scale(0.95)" },
-        },
-      },
-      animation: {
-        blob: "blob 12s ease-in-out infinite",
+      fontSize: {
+        h1: ["clamp(2.25rem, 1.6rem + 2.6vw, 3.75rem)", { lineHeight: "1.1", letterSpacing: "-0.025em" }],
+        h2: ["clamp(1.625rem, 1.35rem + 1.1vw, 2.25rem)", { lineHeight: "1.2", letterSpacing: "-0.02em" }],
       },
     },
   },

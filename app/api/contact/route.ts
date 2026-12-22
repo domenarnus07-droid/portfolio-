@@ -1,69 +1,55 @@
-// API route za kontaktni obrazec — pošlje e-pošto prek Resend.
-// Nastavi okoljski spremenljivki RESEND_API_KEY in CONTACT_TO (prejemnik).
+// Kontaktni obrazec: pošlje e-pošto prek Resend.
+// Okoljski spremenljivki: RESEND_API_KEY in CONTACT_TO (prejemnik).
 import { NextResponse } from "next/server";
 import { Resend } from "resend";
+import { createRateLimit } from "@/lib/rateLimit";
 import { siteConfig } from "@/lib/siteConfig";
 
-// Preprost rate-limit v pomnilniku (na instanco): max 5 zahtev / 10 min na IP.
-const hits = new Map<string, number[]>();
-function rateLimited(ip: string): boolean {
-  const now = Date.now();
-  const windowMs = 10 * 60 * 1000;
-  const arr = (hits.get(ip) || []).filter((t) => now - t < windowMs);
-  arr.push(now);
-  hits.set(ip, arr);
-  return arr.length > 5;
-}
+const limited = createRateLimit(5, 10 * 60 * 1000);
+
+const text = (value: unknown, min: number, max: number) =>
+  typeof value === "string" && value.trim().length >= min && value.length <= max;
 
 export async function POST(request: Request) {
-  try {
-    const ip =
-      request.headers.get("x-forwarded-for")?.split(",")[0].trim() ||
-      request.headers.get("x-real-ip") ||
-      "neznano";
-    if (rateLimited(ip)) {
-      return NextResponse.json({ error: "Preveč poskusov. Poskusi kasneje." }, { status: 429 });
-    }
+  if (limited(request)) {
+    return NextResponse.json({ error: "Preveč poskusov. Poskusi kasneje." }, { status: 429 });
+  }
 
+  try {
     const { name, email, message, company } = await request.json();
 
-    // Honeypot — boti pogosto izpolnijo skrito polje. Tiho "uspeh".
-    if (company) {
-      return NextResponse.json({ ok: true });
-    }
+    // Skrito polje izpolnijo samo roboti. Dobijo tih "uspeh".
+    if (company) return NextResponse.json({ ok: true });
 
-    // Strežniška validacija
-    if (
-      !name || typeof name !== "string" || name.trim().length < 2 ||
-      !email || typeof email !== "string" || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email) ||
-      !message || typeof message !== "string" || message.trim().length < 5
-    ) {
+    const valid =
+      text(name, 2, 100) &&
+      text(email, 5, 200) &&
+      /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email) &&
+      text(message, 5, 5000);
+    if (!valid) {
       return NextResponse.json({ error: "Neveljavni podatki obrazca." }, { status: 400 });
     }
 
     const apiKey = process.env.RESEND_API_KEY;
     if (!apiKey) {
-      // Brez ključa ne moremo poslati — jasna napaka za razvoj.
-      return NextResponse.json(
-        { error: "Pošiljanje ni nastavljeno (manjka RESEND_API_KEY)." },
-        { status: 500 }
-      );
+      return NextResponse.json({ error: "Manjka RESEND_API_KEY." }, { status: 500 });
     }
 
-    const resend = new Resend(apiKey);
-    const to = process.env.CONTACT_TO || siteConfig.email;
-
-    await resend.emails.send({
-      // Privzeti pošiljatelj Resend; za lastno domeno nastavi CONTACT_FROM.
+    // Resend napake ne vrže, ampak jo vrne, zato jo je treba preveriti.
+    const { error } = await new Resend(apiKey).emails.send({
       from: process.env.CONTACT_FROM || "Portfolio <onboarding@resend.dev>",
-      to: [to],
+      to: [process.env.CONTACT_TO || siteConfig.email],
       reply_to: email,
-      subject: `Novo sporočilo s portfolia — ${name}`,
+      subject: `Novo sporočilo s portfolia: ${name.replace(/[\r\n]+/g, " ")}`,
       text: `Ime: ${name}\nE-pošta: ${email}\n\nSporočilo:\n${message}`,
     });
-
+    if (error) {
+      console.error("Resend:", error);
+      return NextResponse.json({ error: "Napaka pri pošiljanju sporočila." }, { status: 502 });
+    }
     return NextResponse.json({ ok: true });
   } catch (err) {
+    console.error("Kontakt:", err);
     return NextResponse.json({ error: "Napaka pri pošiljanju sporočila." }, { status: 500 });
   }
 }

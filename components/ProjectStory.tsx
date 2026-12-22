@@ -1,0 +1,81 @@
+"use client";
+
+// Stran projekta kot zgodba: izhodišče, kaj sem naredil, rezultat.
+import Image from "next/image";
+import { projects, type ProjectId } from "@/data/projects";
+import { useI18n } from "@/lib/i18n";
+import { BeforeAfter } from "./BeforeAfter";
+import { Gallery } from "./Gallery";
+import { TransitionLink } from "./TransitionLink";
+import { External, GitHub, Left, Right } from "./icons";
+
+export function ProjectStory({ id }: { id: ProjectId }) {
+  const { t } = useI18n();
+  const index = projects.findIndex((p) => p.id === id);
+  const p = projects[index];
+  const next = projects[(index + 1) % projects.length];
+  const text = t.items[id];
+
+  return (
+    <article className="container-px pb-20 pt-24 sm:pt-28">
+      <TransitionLink href="/#projects" className="link text-sm"><Left /> {t.projects.back}</TransitionLink>
+
+      <header className="mt-6 grid gap-6 lg:grid-cols-[1fr_auto] lg:items-end">
+        <div className="max-w-2xl">
+          <h1 className="text-h1 font-semibold">{p.title}</h1>
+          <p className="mt-4 text-lg text-muted">{text.short}</p>
+        </div>
+        <div className="flex flex-wrap gap-3">
+          <a href={p.live} target="_blank" rel="noopener noreferrer" className="btn btn-primary">{t.projects.live} <External /></a>
+          {p.github && (
+            <a href={p.github} target="_blank" rel="noopener noreferrer" className="btn btn-ghost"><GitHub /> {t.projects.code}</a>
+          )}
+        </div>
+      </header>
+      <p className="mt-4 text-sm text-muted">{t.projects.slow}{!p.github && ` ${t.projects.closed}`}</p>
+
+      <div className="shot mt-8" style={{ viewTransitionName: "project-cover" } as React.CSSProperties}>
+        <Image src={p.cover} alt={p.title} fill priority sizes="(max-width: 1152px) 100vw, 1088px" />
+      </div>
+
+      <div className="story mt-14">
+        <h2>{t.projects.problem}</h2>
+        <p className="text-lg">{text.problem}</p>
+
+        <h2>{t.projects.did}</h2>
+        <div>
+          <ul className="story-list">{text.did.map((d) => <li key={d}>{d}</li>)}</ul>
+          <p className="mt-6 text-sm text-muted">{t.projects.tech}: {p.tech.join(", ")}.</p>
+        </div>
+
+        <h2>{t.projects.result}</h2>
+        <div>
+          <p className="text-lg">{text.result}</p>
+          <dl className="mt-7 grid gap-6 sm:grid-cols-3">
+            {text.facts.map((f) => (
+              <div key={f.label} className="flex flex-col-reverse justify-end gap-1">
+                <dt className="text-sm text-muted">{f.label}</dt>
+                <dd className="text-2xl font-semibold">{f.value}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </div>
+
+      {id === "elektro-novateh" && <div className="mt-16" data-reveal><BeforeAfter /></div>}
+
+      <section className="mt-16" aria-labelledby="gallery-title">
+        <h2 id="gallery-title" className="mb-6 text-h2 font-semibold">{t.projects.gallery}</h2>
+        <Gallery images={p.gallery} captions={text.captions} />
+      </section>
+
+      <TransitionLink href={`/projekti/${next.id}`} className="next-project">
+        <span>
+          <span className="block text-sm text-muted">{t.projects.next}</span>
+          <span className="mt-1 block text-h2 font-semibold">{next.title}</span>
+        </span>
+        <Right />
+      </TransitionLink>
+    </article>
+  );
+}

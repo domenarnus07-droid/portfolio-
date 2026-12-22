@@ -1,0 +1,34 @@
+"use client";
+
+// Skupni učinki strani: javi, da je nova stran izrisana (za mehki prehod),
+// in razkrije razdelke, ko pridejo v vidno polje. En opazovalec za vse.
+import { useEffect, useLayoutEffect } from "react";
+import { usePathname } from "next/navigation";
+import { routeRendered } from "@/lib/viewTransition";
+
+const useIsoLayoutEffect = typeof window === "undefined" ? useEffect : useLayoutEffect;
+
+export function PageEffects() {
+  const path = usePathname();
+
+  useIsoLayoutEffect(() => {
+    routeRendered();
+  }, [path]);
+
+  useEffect(() => {
+    const items = document.querySelectorAll<HTMLElement>("[data-reveal]:not(.in)");
+    const observer = new IntersectionObserver(
+      (entries) =>
+        entries.forEach((e) => {
+          if (!e.isIntersecting) return;
+          e.target.classList.add("in");
+          observer.unobserve(e.target);
+        }),
+      { rootMargin: "0px 0px -8% 0px" }
+    );
+    items.forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
+  }, [path]);
+
+  return null;
+}

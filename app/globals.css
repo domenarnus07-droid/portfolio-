@@ -2,118 +2,301 @@
 @tailwind components;
 @tailwind utilities;
 
-/*
-  Barvni sistem kot CSS spremenljivke (RGB kanali, brez "rgb(...)" ovoja,
-  da deluje s Tailwind <alpha-value>). Spremeni vrednosti tukaj za rebrand.
-  Primarna = modra, accent = oranžna. Temni način = temno modra (navy).
-*/
+/* Barve kot RGB kanali (brez "rgb()"), da delujejo s Tailwind <alpha-value>. */
 @layer base {
   :root {
-    --color-primary: 59 130 246; /* modra */
-    --color-primary-soft: 147 197 253;
-    --color-accent: 249 115 22; /* oranžna */
-
-    /* Svetla tema */
-    --color-bg: 233 238 246;       /* bolj izrazito ozadje, da bele kartice izstopajo */
+    --color-primary: 29 92 214;
+    --color-on-primary: 255 255 255;
+    --color-ok: 21 128 61;
+    --color-danger: 185 28 28;
+    --color-bg: 246 248 252;
+    --color-raised: 233 238 247;
     --color-surface: 255 255 255;
     --color-fg: 15 23 42;
     --color-muted: 71 85 105;
-    --color-border: 209 218 232;
+    --color-border: 205 214 229;
+    --ease: cubic-bezier(0.22, 0.8, 0.3, 1);
+    color-scheme: light;
   }
 
   .dark {
-    /* Temni način — temno modra (navy) */
-    --color-primary: 96 165 250; /* svetlejša modra za kontrast na navy */
-    --color-primary-soft: 147 197 253;
-    --color-accent: 251 146 60;
-
+    --color-primary: 110 172 252;
+    --color-on-primary: 8 13 30;
+    --color-ok: 74 222 128;
+    --color-danger: 252 165 165;
     --color-bg: 8 13 30;
-    --color-surface: 16 24 46;
-    --color-fg: 226 232 240;
-    --color-muted: 148 163 184;
-    --color-border: 30 41 66;
+    --color-raised: 12 19 40;
+    --color-surface: 17 26 51;
+    --color-fg: 229 235 245;
+    --color-muted: 156 170 192;
+    --color-border: 36 49 80;
+    color-scheme: dark;
   }
 
   html {
     scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
   }
 
   body {
     @apply bg-bg text-fg antialiased;
-    /* Subtilno modro žarenje v ozadju temne teme */
-    background-image:
-      radial-gradient(60rem 40rem at 12% -10%, rgb(var(--color-primary) / 0.10), transparent 60%),
-      radial-gradient(50rem 36rem at 100% 0%, rgb(var(--color-accent) / 0.07), transparent 55%);
-    background-attachment: fixed;
+    line-height: 1.65;
+    overflow-x: clip;
   }
 
-  /* Mehki prehodi ob menjavi teme */
-  body, .border, [class*="bg-"], [class*="text-"] {
-    transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease;
-  }
+  h1, h2, h3 { text-wrap: balance; }
+  p { text-wrap: pretty; }
 
-  /* Izbira besedila */
-  ::selection {
-    background: rgb(var(--color-primary) / 0.3);
-    color: rgb(var(--color-fg));
-  }
+  ::selection { background: rgb(var(--color-primary) / 0.3); }
 
-  /* Lepši drsnik */
-  ::-webkit-scrollbar { width: 11px; height: 11px; }
-  ::-webkit-scrollbar-track { background: rgb(var(--color-bg)); }
-  ::-webkit-scrollbar-thumb {
-    background: rgb(var(--color-border));
-    border-radius: 999px;
-    border: 3px solid rgb(var(--color-bg));
-  }
-  ::-webkit-scrollbar-thumb:hover { background: rgb(var(--color-primary) / 0.6); }
-
-  /* Boljši fokus za dostopnost (navigacija s tipkovnico) */
   :focus-visible {
-    @apply outline-none ring-2 ring-primary ring-offset-2 ring-offset-bg;
+    outline: 2px solid rgb(var(--color-primary));
+    outline-offset: 3px;
   }
 
-  /* Prepreči samodejno povečavo na telefonu ob fokusu v polje
-     (mobilni brskalniki zoomajo, če je pisava < 16px). */
-  @media (max-width: 640px) {
-    input, textarea, select {
-      font-size: 16px !important;
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, ::before, ::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
     }
   }
 }
 
 @layer components {
-  /* Skupni odmik vsebine */
-  .container-px {
-    @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
+  .container-px { @apply mx-auto w-full max-w-6xl px-5 sm:px-8; }
+
+  .btn {
+    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-lg px-5 text-sm font-semibold;
+    transition: background-color 0.2s, border-color 0.2s, transform 0.15s var(--ease);
   }
+  .btn:active { transform: scale(0.98); }
+  .btn:disabled { opacity: 0.6; }
+  .btn-primary { @apply bg-primary text-primary-on; }
+  .btn-ghost { @apply border border-border bg-surface; }
 
-  /* Gradientno besedilo (modra → oranžna) */
-  .text-gradient {
-    @apply bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent;
+  .icon-btn {
+    @apply inline-flex h-11 w-11 items-center justify-center rounded-lg border border-border bg-surface text-fg;
+    transition: border-color 0.2s, color 0.2s;
   }
+  .link {
+    @apply inline-flex items-center gap-1.5 font-medium text-primary underline decoration-transparent underline-offset-4;
+    transition: text-decoration-color 0.2s;
+  }
+  .chip {
+    @apply min-h-10 rounded-lg border border-border bg-surface px-3.5 text-sm font-medium text-muted;
+    transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+  }
+  .chip[aria-pressed="true"] { @apply border-primary bg-primary text-primary-on; }
+  .card { @apply rounded-xl border border-border bg-surface; }
 
-  /* Steklen videz kartic */
-  .glass {
-    background: rgb(var(--color-surface) / 0.7);
-    backdrop-filter: blur(12px);
+  .label { @apply mb-1.5 block text-sm font-medium; }
+  /* 16px pisava prepreči, da bi telefon ob vnosu povečal stran. */
+  .field {
+    @apply min-h-12 w-full rounded-lg border border-border bg-surface px-3.5 py-2.5 text-base text-fg;
+    transition: border-color 0.2s;
+  }
+  .field::placeholder { @apply text-muted opacity-80; }
+  .field:focus { @apply border-primary outline-none; box-shadow: 0 0 0 1px rgb(var(--color-primary)); }
+  .field[aria-invalid="true"] { @apply border-danger; }
+
+  .contact-row { @apply flex min-h-14 items-center gap-3 py-2.5 sm:gap-4; transition: color 0.2s; }
+
+  @media (hover: hover) {
+    .btn-primary:hover { background: rgb(var(--color-primary) / 0.88); }
+    .btn-ghost:hover, .icon-btn:hover { @apply border-primary text-primary; }
+    .link:hover { text-decoration-color: currentColor; }
+    .chip:not([aria-pressed="true"]):hover { @apply border-primary text-fg; }
+    .contact-row:hover { @apply text-primary; }
   }
 }
 
-/* Dodatne animacije */
-@keyframes float {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-10px); }
+.only-touch { display: none; }
+@media (hover: none) {
+  .only-hover { display: none; }
+  .only-touch { display: inline; }
 }
-.animate-float { animation: float 6s ease-in-out infinite; }
 
-/* Drseči trak (marquee) za logotipe tehnologij */
-@keyframes marquee {
-  from { transform: translateX(0); }
-  to { transform: translateX(-50%); }
+/* ---------- Glava ---------- */
+.site-header {
+  @apply fixed inset-x-0 top-0 z-50 border-b border-border;
+  /* Brez zameglitve ozadja: ta med drsenjem obremenjuje grafiko. */
+  background: rgb(var(--color-bg) / 0.97);
+  view-transition-name: site-header;
 }
-.animate-marquee { animation: marquee 22s linear infinite; }
-.marquee-mask {
-  -webkit-mask-image: linear-gradient(90deg, transparent, black 8%, black 92%, transparent);
-  mask-image: linear-gradient(90deg, transparent, black 8%, black 92%, transparent);
+.nav-link { @apply relative block py-2 text-sm font-medium text-muted; transition: color 0.2s; }
+.nav-link:hover, .nav-link.is-on { @apply text-fg; }
+.nav-link::after {
+  content: "";
+  @apply absolute inset-x-0 bottom-0.5 h-0.5 rounded-full bg-primary;
+  transform: scaleX(0);
+  transition: transform 0.25s var(--ease);
 }
+.nav-link.is-on::after { transform: scaleX(1); }
+.mobile-menu { @apply border-t border-border bg-bg; animation: drop 0.22s var(--ease); }
+.mobile-menu .nav-link { @apply py-3.5 text-base; }
+.mobile-menu .nav-link::after { display: none; }
+.mobile-menu .nav-link.is-on { @apply text-primary; }
+@keyframes drop { from { opacity: 0; transform: translateY(-8px); } }
+
+/* ---------- Uvod ---------- */
+.intro { @apply pointer-events-none fixed inset-0 z-[100] flex items-center justify-center; animation: gone 0s 1.95s forwards; }
+.no-intro .intro { display: none; }
+.intro-half { @apply absolute inset-x-0 h-[50.5%]; background: #0a1024; animation: open-top 0.6s cubic-bezier(0.7, 0, 0.2, 1) 1.35s forwards; }
+.intro-top { top: 0; }
+.intro-bottom { bottom: 0; animation-name: open-bottom; }
+.intro-line {
+  @apply relative overflow-hidden whitespace-pre font-mono;
+  color: #c9d4ea;
+  font-size: clamp(0.95rem, 4.1vw, 1.7rem);
+  /* 33 znakov, vsak širok 1ch */
+  width: 33ch;
+  clip-path: inset(0 100% 0 0);
+  animation: type 0.95s steps(33, end) 0.12s forwards, fade-out 0.2s linear 1.3s forwards;
+}
+@keyframes type { to { clip-path: inset(0); } }
+@keyframes fade-out { to { opacity: 0; } }
+@keyframes open-top { to { transform: translateY(-100%); } }
+@keyframes open-bottom { to { transform: translateY(100%); } }
+@keyframes gone { to { visibility: hidden; } }
+
+.tok-key { color: #7fb4ff; }
+.tok-var { color: #e8eefb; }
+.tok-str { color: #ffb37a; }
+
+/* ---------- Vrh strani ---------- */
+.hero-glow { background: radial-gradient(60rem 34rem at 78% 18%, rgb(var(--color-primary) / 0.13), transparent 70%); }
+
+.devices { display: grid; grid-template-columns: 1fr 17.5%; align-items: end; gap: 4%; }
+.laptop-screen, .phone-screen { position: relative; overflow: hidden; background: #0b1226; }
+.laptop-screen { aspect-ratio: 16 / 10; border: clamp(5px, 0.9vw, 10px) solid #1b2333; border-radius: clamp(8px, 1.2vw, 16px) clamp(8px, 1.2vw, 16px) 0 0; }
+.laptop-base { height: clamp(8px, 1.1vw, 14px); margin-inline: -3.5%; border-radius: 2px 2px 12px 12px; background: linear-gradient(#aab4c6, #75809a); }
+.dark .laptop-base { background: linear-gradient(#5b6782, #364059); }
+.dark .laptop-screen, .dark .phone { box-shadow: 0 0 0 1px #35415e; }
+.phone { padding: clamp(3px, 0.5vw, 6px); border-radius: clamp(10px, 1.5vw, 20px); background: #1b2333; }
+.phone-screen { aspect-ratio: 390 / 844; border-radius: clamp(7px, 1.1vw, 15px); }
+.device-shot { object-fit: cover; object-position: top; opacity: 0; transition: opacity 0.7s ease; }
+.device-shot.is-on { opacity: 1; }
+
+.device-tab { @apply min-h-11 pb-1 text-left text-sm font-medium text-muted; transition: color 0.2s; }
+.device-tab:hover, .device-tab.is-on { @apply text-fg; }
+.device-tab-line { @apply mb-2 block h-0.5 overflow-hidden rounded-full bg-border; }
+.device-tab-run, .device-tab-full { @apply block h-full bg-primary; }
+.device-tab-run { transform-origin: left; animation: fill 5s linear; }
+@keyframes fill { from { transform: scaleX(0); } }
+
+/* ---------- Slike ---------- */
+.shot { @apply relative block w-full overflow-hidden rounded-xl border border-border bg-surface; aspect-ratio: 16 / 10; }
+.shot img { object-fit: cover; object-position: top; }
+/* Na telefonu se posnetki listajo vstran, na računalniku so v treh stolpcih. */
+.shot-row { @apply -mx-5 mt-10 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-2 sm:mx-0 sm:grid sm:grid-cols-3 sm:gap-6 sm:overflow-visible sm:px-0 sm:pb-0; scroll-padding-inline: 1.25rem; }
+.shot-row > li { @apply w-[80%] shrink-0 snap-start sm:w-auto; }
+.shot-zoom { cursor: zoom-in; transition: border-color 0.2s; }
+.shot-icon { @apply absolute bottom-3 right-3 flex h-9 w-9 items-center justify-center rounded-lg; background: rgb(8 13 30 / 0.78); color: #fff; }
+@media (hover: hover) {
+  .shot-icon { opacity: 0; transition: opacity 0.2s; }
+  .shot-zoom:hover, .shot-zoom:focus-visible { @apply border-primary; }
+  .shot-zoom:hover .shot-icon, .shot-zoom:focus-visible .shot-icon { opacity: 1; }
+}
+
+/* Dolg posnetek v kartici: 100cqh je višina okna, zato se pot izračuna sama. */
+.pan, .pan-window { display: block; }
+.pan-window { @apply overflow-hidden border-b border-border bg-surface; aspect-ratio: 16 / 10; container-type: size; }
+.pan img { width: 100%; height: auto; transition: transform 0.7s var(--ease); }
+.pan.is-pan img { transform: translateY(calc(-100% + 100cqh)); transition: transform var(--pan) linear 0.15s; }
+@media (hover: hover) {
+  .card:hover .pan img { transform: translateY(calc(-100% + 100cqh)); transition: transform var(--pan) linear 0.15s; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pan img { transform: none !important; }
+}
+
+/* ---------- Prej/potem ---------- */
+.ba { @apply relative w-full select-none overflow-hidden rounded-xl border border-border; aspect-ratio: 16 / 10; }
+.ba img { object-fit: cover; object-position: top; }
+.ba-before { clip-path: inset(0 calc(100% - var(--pos)) 0 0); }
+.ba-line { @apply pointer-events-none absolute inset-y-0 flex w-0.5 items-center justify-center bg-white; left: var(--pos); margin-left: -1px; }
+.ba-handle { @apply flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-white; color: #0f172a; }
+.ba input { @apply absolute inset-0 m-0 h-full w-full opacity-0; cursor: ew-resize; touch-action: pan-y; }
+.ba:has(input:focus-visible) .ba-handle { outline: 3px solid rgb(var(--color-primary)); outline-offset: 2px; }
+
+/* ---------- Veščine, pot, vprašanja ---------- */
+.skill { @apply flex items-baseline justify-between gap-5 border-t border-border py-2.5; transition: opacity 0.25s; }
+.skill > :first-child { flex-shrink: 0; }
+.skill > :last-child { text-align: right; }
+.skill.is-off { opacity: 0.32; }
+
+.path li { @apply grid gap-x-5 border-t border-border py-3.5; grid-template-columns: 4.75rem 1fr; }
+.path li > span { padding-top: 0.15rem; }
+
+.faq { interpolate-size: allow-keywords; }
+.faq summary { @apply flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 py-3 font-medium; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary svg { @apply shrink-0 text-primary; transition: transform 0.25s var(--ease); }
+.faq[open] summary svg { transform: rotate(45deg); }
+.faq p { @apply pb-5 pr-10 text-muted; }
+.faq::details-content { height: 0; overflow: clip; transition: height 0.25s var(--ease), content-visibility 0.25s allow-discrete; }
+.faq[open]::details-content { height: auto; }
+
+/* ---------- Terminal ---------- */
+.term { @apply overflow-hidden rounded-xl font-mono text-sm; background: #0a1024; color: #b7c4dd; border: 1px solid #2a3858; color-scheme: dark; }
+.term-screen { @apply h-80 overflow-y-auto overscroll-contain break-words p-4; }
+.term-input { color: #e8eefb; }
+.term-grid { display: grid; grid-template-columns: auto 1fr; gap: 0.25rem 1.25rem; }
+.term-link { color: #ffb37a; text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; }
+.term-form { @apply flex items-center gap-2.5 pl-4; border-top: 1px solid #2a3858; }
+.term-form input { @apply min-h-12 min-w-0 flex-1 bg-transparent text-base; color: #e8eefb; caret-color: #ffb37a; outline: none; }
+.term-form:focus-within { box-shadow: inset 0 2px 0 #7fb4ff; }
+.term-form button { @apply min-h-12 px-4 text-sm font-semibold; color: #7fb4ff; }
+
+/* ---------- Stran projekta ---------- */
+.story { display: grid; gap: 0.75rem 3rem; }
+.story > h2 { @apply text-xl font-semibold; }
+.story > :not(h2) { @apply mb-8 max-w-[44rem]; }
+@media (min-width: 768px) {
+  .story { grid-template-columns: 13rem 1fr; }
+  .story > * { @apply border-t border-border pt-6; }
+  .story > :not(h2) { max-width: none; }
+  .story > p { padding-right: 15%; }
+}
+.story-list { @apply space-y-3.5; }
+.story-list li { @apply relative max-w-[44rem] pl-6; }
+.story-list li::before { content: ""; @apply absolute left-0 h-2 w-2 rounded-full bg-primary; top: 0.6em; }
+.next-project { @apply mt-16 flex items-center justify-between gap-6 border-y border-border py-8; transition: color 0.2s; }
+.next-project:hover { @apply text-primary; }
+
+.lightbox { width: min(94vw, 1400px); max-width: none; max-height: 94vh; margin: auto; padding: 0; background: transparent; color: #fff; }
+.lightbox::backdrop { background: rgb(4 7 18 / 0.92); }
+.lightbox[open] { animation: pop 0.22s var(--ease); }
+.lightbox img { max-height: calc(94vh - 5rem); object-fit: contain; }
+@keyframes pop { from { opacity: 0; transform: scale(0.98); } }
+
+/* ---------- Klepet ---------- */
+.chat-fab {
+  @apply fixed right-4 z-40 flex h-14 w-14 items-center justify-center rounded-full bg-primary text-primary-on sm:right-6;
+  bottom: calc(1rem + env(safe-area-inset-bottom));
+  opacity: 0; visibility: hidden; transform: translateY(12px);
+  transition: opacity 0.2s, transform 0.25s var(--ease), visibility 0.2s;
+}
+.chat-fab.is-on { opacity: 1; visibility: visible; transform: none; }
+.chat-panel {
+  @apply fixed inset-x-3 z-[60] flex flex-col overflow-hidden rounded-xl border border-border bg-surface sm:left-auto sm:right-6 sm:w-96;
+  bottom: calc(0.75rem + env(safe-area-inset-bottom));
+  height: min(32rem, calc(100dvh - 6rem));
+  box-shadow: 0 20px 50px rgb(4 7 18 / 0.35);
+  animation: rise 0.22s var(--ease);
+}
+.chat-msg { @apply w-fit max-w-[85%] whitespace-pre-line rounded-lg bg-raised px-3.5 py-2 text-sm; overflow-wrap: anywhere; }
+.chat-msg.is-user { @apply ml-auto bg-primary text-primary-on; }
+@keyframes rise { from { opacity: 0; transform: translateY(12px); } }
+
+/* ---------- Mehki prehodi ---------- */
+/* Razdelki so vidni tudi brez JavaScripta (.js doda skripta v layout.tsx). */
+@media (prefers-reduced-motion: no-preference) {
+  .js [data-reveal] { opacity: 0; transform: translateY(14px); }
+  .js [data-reveal].in { opacity: 1; transform: none; transition: opacity 0.6s ease, transform 0.6s var(--ease); }
+}
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.28s; }
+::view-transition-group(project-cover) { animation-duration: 0.42s; animation-timing-function: cubic-bezier(0.22, 0.8, 0.3, 1); }
+::view-transition-old(project-cover), ::view-transition-new(project-cover) { height: 100%; width: 100%; object-fit: cover; object-position: top; }

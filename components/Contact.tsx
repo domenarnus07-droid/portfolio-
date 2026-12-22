@@ -1,171 +1,134 @@
 "use client";
 
-// Sekcija "Kontakt" — obrazec z validacijo (pošlje na /api/contact prek Resend)
-// in povezave (GitHub, LinkedIn, e-pošta).
-import { useState } from "react";
-import { Section } from "./ui/Section";
-import { SectionHeading } from "./ui/SectionHeading";
+// Kontakt: neposredne povezave in obrazec (pošlje na /api/contact prek Resend).
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { siteConfig } from "@/lib/siteConfig";
 import { useI18n } from "@/lib/i18n";
+import { onPrefill } from "@/lib/prefill";
+import { Section } from "./Section";
+import { GitHub, LinkedIn, Mail, Phone, WhatsApp } from "./icons";
 
-type Status = "idle" | "sending" | "ok" | "error";
+type Status = "idle" | "sending" | "ok" | "limit" | "failed";
+type Field = "name" | "email" | "message";
+const EMPTY = { name: "", email: "", message: "", company: "" };
 
 export function Contact() {
   const { t } = useI18n();
-  const [form, setForm] = useState({ name: "", email: "", message: "", company: "" });
+  const c = t.contact;
+  const [form, setForm] = useState(EMPTY);
+  const [errors, setErrors] = useState<Partial<Record<Field, string>>>({});
   const [status, setStatus] = useState<Status>("idle");
-  const [errorMsg, setErrorMsg] = useState("");
+  const formRef = useRef<HTMLFormElement>(null);
 
-  // Preprosta validacija na strani odjemalca.
-  function validate() {
-    if (form.name.trim().length < 2) return t.contact.errName;
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(form.email)) return t.contact.errEmail;
-    if (form.message.trim().length < 5) return t.contact.errMsg;
-    return "";
+  // Gumb "Povprašaj" v ponudbi pripravi začetek sporočila,
+  // a nikoli ne prepiše tega, kar je obiskovalec že napisal.
+  const prefilled = useRef("");
+  useEffect(() => onPrefill((text) => {
+    setForm((f) => {
+      if (f.message && f.message !== prefilled.current) return f;
+      prefilled.current = text;
+      return { ...f, message: text };
+    });
+  }), []);
+
+  function set(field: keyof typeof EMPTY, value: string) {
+    setForm((f) => ({ ...f, [field]: value }));
+    if (field !== "company") setErrors((e) => ({ ...e, [field]: undefined }));
   }
 
-  async function handleSubmit(e: React.FormEvent) {
+  async function submit(e: FormEvent) {
     e.preventDefault();
-    const v = validate();
-    if (v) {
-      setStatus("error");
-      setErrorMsg(v);
+    const found: Partial<Record<Field, string>> = {};
+    if (form.name.trim().length < 2) found.name = c.errName;
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(form.email)) found.email = c.errEmail;
+    if (form.message.trim().length < 5) found.message = c.errMsg;
+    setErrors(found);
+    const first = (["name", "email", "message"] as const).find((f) => found[f]);
+    if (first) {
+      formRef.current?.querySelector<HTMLElement>(`#c-${first}`)?.focus();
       return;
     }
     setStatus("sending");
-    setErrorMsg("");
     try {
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(form),
       });
-      if (!res.ok) {
-        const data = await res.json().catch(() => ({}));
-        throw new Error(data.error || "Napaka pri pošiljanju.");
-      }
+      if (!res.ok) return setStatus(res.status === 429 ? "limit" : "failed");
       setStatus("ok");
-      setForm({ name: "", email: "", message: "", company: "" });
-    } catch (err) {
-      setStatus("error");
-      setErrorMsg(err instanceof Error ? err.message : "Napaka pri pošiljanju.");
+      setForm(EMPTY);
+    } catch {
+      setStatus("failed");
     }
   }
 
-  const inputClass =
-    "w-full rounded-xl border border-border bg-bg px-4 py-3 text-fg outline-none transition-colors focus:border-primary";
+  const direct = [
+    { href: `mailto:${siteConfig.email}`, label: c.emailLabel, value: siteConfig.email, icon: <Mail /> },
+    { href: siteConfig.phoneHref, label: c.phoneLabel, value: siteConfig.phone, icon: <Phone /> },
+    { href: siteConfig.whatsapp, label: "WhatsApp", value: siteConfig.phone, icon: <WhatsApp /> },
+    { href: siteConfig.social.linkedin, label: "LinkedIn", value: "Domen Arnuš", icon: <LinkedIn /> },
+    { href: siteConfig.social.github, label: "GitHub", value: "domenarnus07-droid", icon: <GitHub /> },
+  ];
+
+  const field = (name: Field) => ({
+    id: `c-${name}`,
+    name,
+    value: form[name],
+    className: "field",
+    "aria-invalid": Boolean(errors[name]),
+    "aria-describedby": errors[name] ? `c-${name}-err` : undefined,
+    onChange: (e: { target: { value: string } }) => set(name, e.target.value),
+  });
+  const error = (name: Field) =>
+    errors[name] && <p id={`c-${name}-err`} className="mt-1.5 text-sm text-danger">{errors[name]}</p>;
 
   return (
-    <Section id="contact">
-      <div className="container-px grid gap-12 md:grid-cols-2 md:items-start">
-        {/* Levo: opis + povezave */}
-        <div>
-          <SectionHeading
-            eyebrow={t.contact.eyebrow}
-            title={t.contact.title}
-            description={t.contact.desc}
-          />
-          <ul className="space-y-3">
-            <li>
-              <a
-                className="group flex items-center gap-3 rounded-xl border border-border bg-surface p-3.5 transition-colors hover:border-primary"
-                href={`mailto:${siteConfig.email}`}
-              >
-                <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary/10 text-primary">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="2" y="4" width="20" height="16" rx="2" /><path d="m22 7-10 5L2 7" /></svg>
-                </span>
-                <span>
-                  <span className="block text-xs text-muted">{t.contact.emailLabel}</span>
-                  <span className="text-sm font-medium text-fg group-hover:text-primary">{siteConfig.email}</span>
-                </span>
+    <Section id="contact" tone="raised" title={c.title} desc={c.desc}>
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-10 md:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)] lg:gap-16">
+        <ul className="divide-y divide-border self-start border-y border-border">
+          {direct.map((d) => (
+            <li key={d.label}>
+              <a href={d.href} className="contact-row" {...(d.href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
+                <span className="text-primary">{d.icon}</span>
+                <span className="w-[4.75rem] shrink-0 text-sm text-muted">{d.label}</span>
+                <span className="min-w-0 break-words font-medium">{d.value}</span>
               </a>
             </li>
-            <li>
-              <a
-                className="group flex items-center gap-3 rounded-xl border border-border bg-surface p-3.5 transition-colors hover:border-primary"
-                href={siteConfig.phoneHref}
-              >
-                <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary/10 text-primary">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z" /></svg>
-                </span>
-                <span>
-                  <span className="block text-xs text-muted">{t.contact.phoneLabel}</span>
-                  <span className="text-sm font-medium text-fg group-hover:text-primary">{siteConfig.phone}</span>
-                </span>
-              </a>
-            </li>
-            <li>
-              <a
-                className="group flex items-center gap-3 rounded-xl border border-border bg-surface p-3.5 transition-colors hover:border-primary"
-                href={siteConfig.social.github} target="_blank" rel="noopener noreferrer"
-              >
-                <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary/10 text-primary">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.7.5.5 5.7.5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.4-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17 4.5 18 4.8 18 4.8c.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6 4.6-1.5 7.9-5.8 7.9-10.9C23.5 5.7 18.3.5 12 .5z" /></svg>
-                </span>
-                <span>
-                  <span className="block text-xs text-muted">{t.contact.codeLabel}</span>
-                  <span className="text-sm font-medium text-fg group-hover:text-primary">GitHub</span>
-                </span>
-              </a>
-            </li>
-            <li>
-              <a
-                className="group flex items-center gap-3 rounded-xl border border-border bg-surface p-3.5 transition-colors hover:border-primary"
-                href={siteConfig.social.linkedin} target="_blank" rel="noopener noreferrer"
-              >
-                <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary/10 text-primary">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33 0-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.07 2.07 0 1 1 0-4.14 2.07 2.07 0 0 1 0 4.14zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.22.79 24 1.77 24h20.45c.98 0 1.78-.78 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z" /></svg>
-                </span>
-                <span>
-                  <span className="block text-xs text-muted">{t.contact.networkLabel}</span>
-                  <span className="text-sm font-medium text-fg group-hover:text-primary">LinkedIn</span>
-                </span>
-              </a>
-            </li>
-          </ul>
-        </div>
+          ))}
+        </ul>
 
-        {/* Desno: obrazec */}
-        <form onSubmit={handleSubmit} noValidate className="space-y-4 rounded-2xl border border-border glass p-6 shadow-xl shadow-primary/5">
-          {/* Honeypot — skrito polje za zaznavo botov (uporabnik ga ne vidi) */}
-          <input
-            type="text"
-            name="company"
-            tabIndex={-1}
-            autoComplete="off"
-            aria-hidden="true"
-            className="absolute -left-[9999px] h-0 w-0 opacity-0"
-            value={form.company}
-            onChange={(e) => setForm({ ...form, company: e.target.value })}
-          />
-          <div>
-            <label htmlFor="c-name" className="mb-1.5 block text-sm font-medium">{t.contact.name}</label>
-            <input id="c-name" type="text" className={inputClass} value={form.name}
-              onChange={(e) => setForm({ ...form, name: e.target.value })} placeholder={t.contact.namePh} />
+        <form ref={formRef} onSubmit={submit} noValidate className="relative space-y-5">
+          {/* Skrito polje: izpolnijo ga samo roboti. */}
+          <input type="text" name="company" tabIndex={-1} autoComplete="off" aria-hidden="true"
+            className="absolute -left-[9999px] h-0 w-0 opacity-0" value={form.company} onChange={(e) => set("company", e.target.value)} />
+          <div className="grid gap-5 lg:grid-cols-2">
+            <div>
+              <label htmlFor="c-name" className="label">{c.name}</label>
+              <input type="text" autoComplete="name" maxLength={100} placeholder={c.namePh} {...field("name")} />
+              {error("name")}
+            </div>
+            <div>
+              <label htmlFor="c-email" className="label">{c.email}</label>
+              <input type="email" autoComplete="email" maxLength={200} placeholder={c.emailPh} {...field("email")} />
+              {error("email")}
+            </div>
           </div>
           <div>
-            <label htmlFor="c-email" className="mb-1.5 block text-sm font-medium">{t.contact.email}</label>
-            <input id="c-email" type="email" className={inputClass} value={form.email}
-              onChange={(e) => setForm({ ...form, email: e.target.value })} placeholder={t.contact.emailPh} />
+            <label htmlFor="c-message" className="label">{c.message}</label>
+            <textarea rows={5} maxLength={5000} placeholder={c.messagePh} {...field("message")} />
+            {error("message")}
           </div>
-          <div>
-            <label htmlFor="c-message" className="mb-1.5 block text-sm font-medium">{t.contact.message}</label>
-            <textarea id="c-message" rows={5} className={inputClass} value={form.message}
-              onChange={(e) => setForm({ ...form, message: e.target.value })} placeholder={t.contact.messagePh} />
-          </div>
-
-          <button type="submit" disabled={status === "sending"}
-            className="w-full rounded-full bg-primary px-6 py-3 text-sm font-semibold text-white transition-transform hover:-translate-y-0.5 disabled:opacity-60">
-            {status === "sending" ? t.contact.sending : t.contact.send}
+          <button type="submit" disabled={status === "sending"} className="btn btn-primary w-full sm:w-auto">
+            {status === "sending" ? c.sending : c.send}
           </button>
-
-          {/* Povratne informacije */}
-          {status === "ok" && (
-            <p className="text-sm font-medium text-primary" role="status">{t.contact.ok}</p>
-          )}
-          {status === "error" && (
-            <p className="text-sm font-medium text-accent" role="alert">{errorMsg}</p>
-          )}
+          <div role="status" className="text-sm font-medium">
+            {status === "ok" && <p className="text-ok">{c.ok}</p>}
+            {status === "limit" && <p className="text-danger">{c.errLimit}</p>}
+            {status === "failed" && (
+              <p className="text-danger">{c.errSend} <a className="underline" href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a>.</p>
+            )}
+          </div>
         </form>
       </div>
     </Section>

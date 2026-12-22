@@ -1,96 +1,94 @@
-// AI klepetalni pomočnik za portfolio.
-// Če je nastavljen ANTHROPIC_API_KEY, uporabi Claude; sicer pameten
-// rezervni odgovor iz podatkov o Domnu (deluje brez ključa in stroškov).
+// Klepetalni pomočnik. Če je nastavljen GROQ_API_KEY, odgovarja model,
+// sicer odgovori iz podatkov na strani (brez ključa in stroškov).
 import { NextResponse } from "next/server";
-import { siteConfig, skills } from "@/lib/siteConfig";
-import { projects } from "@/data/projects";
+import { projects, skillGroups } from "@/data/projects";
+import { en } from "@/lib/dict/en";
+import { hr } from "@/lib/dict/hr";
+import { sl } from "@/lib/dict/sl";
+import type { Lang } from "@/lib/i18n";
+import { createRateLimit } from "@/lib/rateLimit";
+import { siteConfig } from "@/lib/siteConfig";
 
-// Kontekst o Domnu za model / rezervni odgovor.
-const projectList = projects
-  .map((p) => `- ${p.title}: ${p.description} [tehnologije: ${p.tech.join(", ")}]${p.live ? ` (live: ${p.live})` : ""}`)
-  .join("\n");
+const limited = createRateLimit(20, 5 * 60 * 1000);
+const dicts = { sl, en, hr };
+const languageName = { sl: "slovenščini", en: "angleščini", hr: "hrvaščini" };
+const skills = Object.values(skillGroups).flat().join(", ");
 
-const CONTEXT = `Ime: ${siteConfig.name}
-Vloga: ${siteConfig.role}
-O njem: ${siteConfig.about.join(" ")}
-Tehnologije: ${skills.join(", ")}
-E-pošta: ${siteConfig.email}
-Telefon: ${siteConfig.phone}
-GitHub: ${siteConfig.social.github}
-LinkedIn: ${siteConfig.social.linkedin}
-Projekti:
-${projectList}`;
+const projectList = (lang: Lang) =>
+  projects.map((p) => `${p.title}: ${dicts[lang].items[p.id].short}`).join("\n\n");
+const contact = `${siteConfig.email}\n${siteConfig.phone}`;
 
-const SYSTEM = `Si prijazen pomočnik na portfolio strani razvijalca ${siteConfig.name}.
-Odgovarjaj kratko in v slovenščini. Pomagaj obiskovalcu izvedeti o Domnu, njegovih
-projektih, znanjih in kako stopiti v stik. Če nečesa ne veš, predlagaj kontakt.
-Podatki:
-${CONTEXT}`;
-
-// Preprost rezervni odgovor (brez AI ključa) na podlagi ključnih besed.
-function fallbackReply(message: string): string {
+function fallbackReply(message: string, lang: Lang): string {
+  const t = dicts[lang];
   const m = message.toLowerCase();
-  if (/projekt|delo|aplikacij|stran|naredil/.test(m)) {
-    return `Domen je naredil več projektov:\n${projectList}\n\nVeč najdeš v sekciji Projekti.`;
+  if (/kontakt|contact|mail|po[sš]t|telefon|phone|pi[sš]i|write|call|pokli/.test(m)) return contact;
+  if (/cen[aeio]|price|cost|cijen|ponudb|ponud|service|storit|izdela|trgovin|store|shop/.test(m)) {
+    return `${t.services.desc}\n\n${t.services.items.map((s) => `${s.title}: ${s.text}`).join("\n\n")}`;
   }
-  if (/kontakt|email|e-?pošt|telefon|piš|stik|najem/.test(m)) {
-    return `Stopi v stik z Domnom:\n✉️ ${siteConfig.email}\n📞 ${siteConfig.phone}\n🔗 ${siteConfig.social.linkedin}`;
-  }
-  if (/tehnolog|znanj|skill|jezik|orodj/.test(m)) {
-    return `Domen dela z: ${skills.join(", ")}.`;
-  }
-  if (/kdo|o tebi|o njem|predstav|domen/.test(m)) {
-    return `${siteConfig.name} — ${siteConfig.role}. ${siteConfig.about[0]}`;
-  }
-  if (/pozdrav|zdravo|živjo|hej|hello|hi/.test(m)) {
-    return `Živjo! 👋 Sem pomočnik na Domnovi strani. Vprašaj me o njegovih projektih, znanjih ali kontaktu.`;
-  }
-  return `Lahko ti povem o Domnovih projektih, tehnologijah ali kontaktu. Kaj te zanima? (Lahko pa mu pišeš na ${siteConfig.email}.)`;
+  if (/projek|project|delo|work|rad|naredil/.test(m)) return projectList(lang);
+  if (/tehnolog|technolog|znanj|znaš|skill|vje[sš]tin|orodj|program/.test(m)) return `${skills}.`;
+  if (/kdo|who|tko|domen|o meni|about/.test(m)) return t.about.p.join("\n\n");
+  return `${t.chatbot.greeting}\n\n${contact}`;
 }
 
+const systemPrompt = (lang: Lang) => `Si pomočnik na strani razvijalca ${siteConfig.name}.
+Odgovarjaj kratko in v ${languageName[lang]}. Pomagaj obiskovalcu izvedeti o Domnu, njegovih
+projektih, znanju in ponudbi. Cen ne navajaj in si ničesar ne izmišljaj: če nečesa ni
+v podatkih, predlagaj, naj obiskovalec Domnu piše.
+Podatki:
+${dicts[lang].about.p.join(" ")}
+Znanje: ${skills}
+Ponudba: ${dicts[lang].services.items.map((s) => `${s.title}: ${s.text}`).join(" ")}
+Kontakt: ${contact}
+Projekti:
+${projectList(lang)}`;
+
+type Msg = { role: "user" | "assistant"; content: string };
+
 export async function POST(request: Request) {
+  if (limited(request)) return NextResponse.json({ error: "Preveč sporočil." }, { status: 429 });
+
+  let messages: Msg[];
+  let lang: Lang;
   try {
-    const { messages } = await request.json();
-    if (!Array.isArray(messages) || !messages.length) {
-      return NextResponse.json({ error: "Manjkajo sporočila." }, { status: 400 });
-    }
-    const lastUser = [...messages].reverse().find((m) => m.role === "user")?.content || "";
+    const body = await request.json();
+    lang = body.lang === "en" || body.lang === "hr" ? body.lang : "sl";
+    messages = (Array.isArray(body.messages) ? body.messages : [])
+      .slice(-8)
+      .map((m: Partial<Msg>) => ({
+        role: m?.role === "assistant" ? "assistant" : "user",
+        content: String(m?.content ?? "").slice(0, 1000),
+      }));
+  } catch {
+    return NextResponse.json({ error: "Neveljavna zahteva." }, { status: 400 });
+  }
+  const last = [...messages].reverse().find((m) => m.role === "user")?.content;
+  if (!last) return NextResponse.json({ error: "Manjkajo sporočila." }, { status: 400 });
 
-    const apiKey = process.env.GROQ_API_KEY;
-    if (!apiKey) {
-      // Brez ključa — rezervni odgovor.
-      return NextResponse.json({ reply: fallbackReply(String(lastUser)) });
-    }
+  const fallback = () => NextResponse.json({ reply: fallbackReply(last, lang) });
+  const apiKey = process.env.GROQ_API_KEY;
+  if (!apiKey) return fallback();
 
-    // Groq (OpenAI-združljiv API).
+  try {
     const res = await fetch("https://api.groq.com/openai/v1/chat/completions", {
       method: "POST",
-      headers: {
-        "content-type": "application/json",
-        authorization: `Bearer ${apiKey}`,
-      },
+      headers: { "content-type": "application/json", authorization: `Bearer ${apiKey}` },
+      signal: AbortSignal.timeout(12000),
       body: JSON.stringify({
-        model: "llama-3.3-70b-versatile",
+        model: process.env.GROQ_MODEL || "llama-3.3-70b-versatile",
         max_tokens: 400,
-        temperature: 0.6,
-        messages: [
-          { role: "system", content: SYSTEM },
-          ...messages.slice(-8).map((m: { role: string; content: string }) => ({
-            role: m.role === "assistant" ? "assistant" : "user",
-            content: String(m.content || ""),
-          })),
-        ],
+        temperature: 0.4,
+        messages: [{ role: "system", content: systemPrompt(lang) }, ...messages],
       }),
     });
-
     if (!res.ok) {
-      // Pri napaki API-ja uporabi rezervo.
-      return NextResponse.json({ reply: fallbackReply(String(lastUser)) });
+      console.error("Groq:", res.status);
+      return fallback();
     }
-    const data = await res.json();
-    const reply = data?.choices?.[0]?.message?.content || fallbackReply(String(lastUser));
-    return NextResponse.json({ reply });
-  } catch {
-    return NextResponse.json({ error: "Napaka pri klepetu." }, { status: 500 });
+    const reply = (await res.json())?.choices?.[0]?.message?.content;
+    return reply ? NextResponse.json({ reply }) : fallback();
+  } catch (err) {
+    console.error("Groq:", err);
+    return fallback();
   }
 }

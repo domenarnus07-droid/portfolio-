@@ -2,15 +2,16 @@
 
 Osebna developer portfolio stran (vizitka) z predstavitvijo projektov.
 
-Zgrajeno z **Next.js (App Router)**, **TypeScript**, **Tailwind CSS**, **Framer Motion** in **next-themes** (temni/svetli način). Pisava **Poppins**. Kontaktni obrazec pošilja e-pošto prek **Resend**.
+Zgrajeno z **Next.js (App Router)**, **TypeScript**, **Tailwind CSS** in **next-themes** (temni/svetli način). Animacije so v CSS, brez dodatne knjižnice. Pisava **Poppins**. Kontaktni obrazec pošilja e-pošto prek **Resend**.
 
 ## Funkcije
-- Single-page z navigacijo (Domov, Projekti, O meni, Kontakt)
-- Temno modri (navy) dark mode + svetli način, brez "flasha"
-- Subtilne animacije ob scrollanju (fade-in / slide-up)
-- Polno odziven (mobile-first)
-- SEO + Open Graph metapodatki
-- Kontaktni obrazec z validacijo (Resend)
+- Računalnik in telefon na vrhu, na katerih se menjajo posnetki pravih projektov
+- Elektro Novateh kot glavni projekt z drsnikom prej/zdaj
+- Stran za vsak projekt (`/projekti/<id>`): izhodišče, izziv, rešitev, posnetki
+- Terminal z ukazi, klepet s samodejnimi odgovori, kontaktni obrazec (Resend)
+- Slovenščina, angleščina, hrvaščina; temni in svetli način
+- Spoštuje nastavitev za omejeno gibanje in deluje na telefonu
+- SEO: opisi, sitemap, strukturirani podatki, slike za deljenje
 
 ## Zagon (razvoj)
 ```bash
@@ -26,15 +27,17 @@ Kopiraj `.env.example` v `.env.local` in izpolni:
 ```
 RESEND_API_KEY=re_...
 CONTACT_TO=domen.arnus07@gmail.com
+GROQ_API_KEY=   # neobvezno, pametnejši odgovori v klepetu
 ```
 Brez `RESEND_API_KEY` stran deluje, le kontaktni obrazec javi napako.
 
 ## Urejanje vsebine
-- **Projekti:** [data/projects.ts](data/projects.ts)
-- **Ime, slogan, povezave, "O meni", skills:** [lib/siteConfig.ts](lib/siteConfig.ts)
+- **Besedila (vsa, v treh jezikih):** [lib/dict/sl.ts](lib/dict/sl.ts), [en.ts](lib/dict/en.ts), [hr.ts](lib/dict/hr.ts)
+- **Projekti (slike, povezave, tehnologije):** [data/projects.ts](data/projects.ts)
+- **Ime, kontakti, povezave, CV:** [lib/siteConfig.ts](lib/siteConfig.ts). Gumb za CV se pokaže, ko dodaš `public/cv.pdf` in nastaviš `cvPath`.
 - **Barve / tema:** CSS spremenljivke v [app/globals.css](app/globals.css)
-- **Screenshoti projektov:** `public/projects/` (zamenjaj `.svg` placeholderje)
-- **Maskot:** prostor v [components/Hero.tsx](components/Hero.tsx); **CV:** `public/cv.pdf` + `cvPath` v siteConfig
+- **Posnetki projektov:** `public/projects/<id>/` (`cover`, `telefon`, `dolga` in ostali, `.webp`)
+- **Slike za deljenje:** `public/og/` (1200 × 630)
 
 ## Build (produkcija)
 ```bash
@@ -67,12 +70,13 @@ Odpri http://localhost:3000.
 
 ## Struktura
 ```
-app/            # App Router (layout, page, globals.css, api/contact)
-components/      # Navbar, Hero, Projects, About, Contact, Footer, ui/
-data/projects.ts# Podatki o projektih
-lib/siteConfig.ts# Konfiguracija strani
-public/projects/ # Screenshoti
-scripts/dev.js  # Dev zagon z banerjem
+app/              # strani, api/contact, api/chat, sitemap
+components/       # deli strani
+data/projects.ts  # projekti
+lib/dict/         # besedila SL, EN, HR
+lib/siteConfig.ts # kontakti in povezave
+public/projects/  # posnetki projektov
+scripts/dev.js    # razvojni zagon z banerjem
 ```
 
 ---
