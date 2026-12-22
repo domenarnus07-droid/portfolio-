@@ -34,7 +34,7 @@ export function ProjectCard({ project }: { project: Project }) {
       <TransitionLink href={href} morph={imageId} tabIndex={-1} aria-hidden="true"
         className={`pan ${pan ? "is-pan" : ""}`} style={{ "--pan": `${seconds}s` } as CSSProperties}>
         <span id={imageId} className="pan-window">
-          <Image src={long.src} alt="" width={long.w} height={long.h} sizes="(max-width: 640px) 100vw, 370px" />
+          <Image src={long.src} alt="" width={long.w} height={long.h} sizes="(max-width: 640px) 100vw, 31vw" />
         </span>
       </TransitionLink>
       <div className="flex flex-1 flex-col p-5">

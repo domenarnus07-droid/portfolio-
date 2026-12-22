@@ -51,7 +51,7 @@ export function Hero() {
 
   return (
     <section id="home" ref={ref} className="hero-glow scroll-mt-16 pt-16">
-      <div className="container-px grid items-center gap-12 py-12 sm:py-16 lg:min-h-[calc(100svh-4rem)] lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-14">
+      <div className="container-px grid items-center gap-12 py-12 sm:py-16 lg:min-h-[calc(100svh-4rem)] lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-[5vw]">
         <div>
           <p className="flex items-center gap-2 text-sm font-medium text-muted">
             <span className="h-2 w-2 rounded-full bg-ok" />
@@ -74,7 +74,7 @@ export function Hero() {
               <div className="laptop-screen">
                 {shown.map((p) => (
                   <Image key={p.id} src={p.cover} alt="" fill priority={p.id === projects[0].id}
-                    sizes="(max-width: 1024px) 78vw, 560px"
+                    sizes="(max-width: 1024px) 78vw, 46vw"
                     className={`device-shot ${p.id === current.id ? "is-on" : ""}`} />
                 ))}
               </div>
@@ -84,7 +84,7 @@ export function Hero() {
               <div className="phone-screen">
                 {shown.map((p) => (
                   <Image key={p.id} src={p.phone} alt="" fill priority={p.id === projects[0].id}
-                    sizes="(max-width: 1024px) 18vw, 130px"
+                    sizes="(max-width: 1024px) 18vw, 9vw"
                     className={`device-shot ${p.id === current.id ? "is-on" : ""}`} />
                 ))}
               </div>
@@ -107,16 +107,6 @@ export function Hero() {
         </div>
       </div>
 
-      <div className="container-px">
-        <dl className="grid grid-cols-2 gap-x-6 gap-y-7 border-t border-border py-9 md:grid-cols-4">
-          {t.facts.map((f) => (
-            <div key={f.label} className="flex flex-col-reverse justify-end gap-1">
-              <dt className="max-w-[15rem] text-sm text-muted">{f.label}</dt>
-              <dd className="text-2xl font-semibold tabular-nums">{f.value}</dd>
-            </div>
-          ))}
-        </dl>
-      </div>
     </section>
   );
 }

@@ -8,15 +8,15 @@ import { beforeAfter } from "@/data/projects";
 import { useI18n } from "@/lib/i18n";
 import { Drag } from "./icons";
 
-export function BeforeAfter() {
+export function BeforeAfter({ wide = false }: { wide?: boolean }) {
   const { t } = useI18n();
   const [pos, setPos] = useState(50);
 
   return (
     <figure>
-      <div className="ba" style={{ "--pos": `${pos}%` } as CSSProperties}>
-        <Image src={beforeAfter.after} alt="" fill sizes="(max-width: 1152px) 100vw, 1088px" />
-        <Image src={beforeAfter.before} alt="" fill sizes="(max-width: 1152px) 100vw, 1088px" className="ba-before" />
+      <div className={`ba ${wide ? "is-wide" : ""}`} style={{ "--pos": `${pos}%` } as CSSProperties}>
+        <Image src={beforeAfter.after} alt="" fill sizes={wide ? "92vw" : "(max-width: 1024px) 92vw, 62vw"} />
+        <Image src={beforeAfter.before} alt="" fill sizes={wide ? "92vw" : "(max-width: 1024px) 92vw, 62vw"} className="ba-before" />
         <span className="ba-line" aria-hidden="true"><span className="ba-handle"><Drag /></span></span>
         <input type="range" min={0} max={100} value={pos} aria-label={t.featured.slider}
           aria-valuetext={`${t.featured.before} ${pos} %`}

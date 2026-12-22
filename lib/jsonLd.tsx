@@ -36,14 +36,6 @@ export const homeLd = {
       inLanguage: "sl",
       publisher: { "@id": personId },
     },
-    {
-      "@type": "FAQPage",
-      mainEntity: sl.faq.items.map((f) => ({
-        "@type": "Question",
-        name: f.q,
-        acceptedAnswer: { "@type": "Answer", text: f.a },
-      })),
-    },
   ],
 };
 

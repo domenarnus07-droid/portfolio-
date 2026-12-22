@@ -11,12 +11,6 @@ export const sl = {
     pick: "Izberi projekt na zaslonu",
     onScreen: "na računalniku in telefonu",
   },
-  facts: [
-    { value: "4", label: "projekti, ki delujejo na spletu" },
-    { value: "3", label: "jeziki na strani Elektro Novateh" },
-    { value: "16", label: "strani v aplikaciji StudyOS" },
-    { value: "2026", label: "maturitetna naloga: spletna trgovina" },
-  ],
   featured: {
     title: "Elektro Novateh",
     lead: "Največ dela sem vložil v to stran. Junija je imela besedilo in ikone. Zdaj ima hišo, ki jo obiskovalec odpre in v njej poišče težavo z elektriko.",
@@ -48,39 +42,26 @@ export const sl = {
     prevImg: "Prejšnja slika",
     nextImg: "Naslednja slika",
   },
-  skills: {
-    title: "Kaj znam in kje sem to uporabil",
-    desc: "Izberi projekt in poglej, s čim je narejen.",
-    all: "Vse",
-    this: "Ta stran",
-    groups: { front: "Kar vidi obiskovalec", back: "Strežnik in podatki", tools: "Orodja" },
-  },
   services: {
     title: "Kaj ti lahko naredim",
     desc: "Ceno povem, ko vem, kaj potrebuješ. Povpraševanje ne stane nič.",
     ask: "Povprašaj",
-    example: "Primer:",
     prefill: "Živjo Domen, zanima me",
     items: [
-      { id: "stran", title: "Spletna stran", text: "Predstavitev podjetja, obrti ali društva, narejena za telefon in računalnik.", points: ["obrazec za povpraševanja", "več jezikov, če jih potrebuješ", "priprava za Google"], project: "elektro-novateh" },
-      { id: "trgovina", title: "Spletna trgovina", text: "Izdelki, košarica in naročila na enem mestu, s skrbniško ploščo zate.", points: ["računi uporabnikov", "zaloga po velikostih", "kuponi in seznam želja"], project: "domen-core" },
-      { id: "vzdrzevanje", title: "Vzdrževanje", text: "Stran, ki jo že imaš, posodobim, popravim in pospešim.", points: ["menjava besedil in slik", "varnostne posodobitve", "pregled hitrosti"], project: "" },
+      { id: "stran", title: "Spletna stran", text: "Predstavitev podjetja, obrti ali društva, narejena za telefon in računalnik.", project: "elektro-novateh" },
+      { id: "trgovina", title: "Spletna trgovina", text: "Izdelki, košarica in naročila na enem mestu, s skrbniško ploščo zate.", project: "domen-core" },
+      { id: "vzdrzevanje", title: "Vzdrževanje", text: "Stran, ki jo že imaš, posodobim, popravim in pospešim.", project: "" },
     ],
   },
   about: {
     title: "O meni",
     p: [
       "Sem študent in spletni razvijalec iz Slovenije. Rad vzamem idejo in jo pripeljem do izdelka, ki deluje.",
-      "Naredim celotno aplikacijo: videz, strežnik, bazo, prijavo in skrbniško ploščo. Najraje imam čist videz in strani, pri katerih ni treba razmišljati, kam klikniti.",
+      "Naredim celotno aplikacijo: videz, strežnik, bazo, prijavo in skrbniško ploščo.",
     ],
+    skills: "Znanje",
+    groups: { front: "Kar vidi obiskovalec", back: "Strežnik in podatki", tools: "Orodja" },
     cv: "Prenesi življenjepis",
-    path: "Moja pot",
-    timeline: [
-      { year: "2025", title: "StudyOS", text: "Delovni prostor za študente v Reactu." },
-      { year: "2025–26", title: "Elektro Novateh", text: "Spletna stran s koledarjem, računi v PDF in QR orodji za podjetje." },
-      { year: "2026", title: "Maturitetna naloga Domen Core", text: "Spletna trgovina s čevlji, od registracije do naročila." },
-      { year: "Zdaj", title: "Nadgradnje in učenje", text: "Dopolnjujem Elektro Novateh in se učim zahtevnejših vzorcev v TypeScriptu in Next.js." },
-    ],
   },
   terminal: {
     title: "Raje tipkaš?",
@@ -93,15 +74,6 @@ export const sl = {
     opening: "Odpiram",
     which: "Kateri projekt? Vpiši npr. odpri studyos",
     themeDone: "Tema je zamenjana.",
-  },
-  faq: {
-    title: "Pogosta vprašanja",
-    items: [
-      { q: "Sprejemaš nove projekte?", a: "Da. Piši mi prek obrazca, po e-pošti ali na WhatsApp." },
-      { q: "S katerimi tehnologijami delaš?", a: "Node.js, Express, MongoDB, React, Next.js in Tailwind CSS." },
-      { q: "Koliko časa traja izdelava strani?", a: "Manjša stran nekaj dni, zahtevnejša aplikacija nekaj tednov." },
-      { q: "Ali ponujaš vzdrževanje?", a: "Da, po dogovoru poskrbim za posodobitve in popravke." },
-    ],
   },
   contact: {
     title: "Piši mi",

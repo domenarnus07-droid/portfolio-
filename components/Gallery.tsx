@@ -25,11 +25,11 @@ export function Gallery({ images, captions }: { images: string[]; captions: stri
 
   return (
     <>
-      <ul className="grid gap-8 sm:grid-cols-2">
+      <ul className={`grid gap-8 sm:grid-cols-2 ${images.length === 3 ? "lg:grid-cols-3" : ""}`}>
         {images.map((src, i) => (
           <li key={src}>
             <button type="button" onClick={() => show(i)} aria-label={`${t.projects.zoom}: ${captions[i]}`} className="shot shot-zoom">
-              <Image src={src} alt="" fill sizes="(max-width: 640px) 100vw, 530px" />
+              <Image src={src} alt="" fill sizes="(max-width: 640px) 100vw, 46vw" />
               <span className="shot-icon"><Zoom /></span>
             </button>
             <p className="mt-2.5 text-sm text-muted">{captions[i]}</p>

@@ -34,8 +34,8 @@ export function ProjectStory({ id }: { id: ProjectId }) {
       </header>
       <p className="mt-4 text-sm text-muted">{t.projects.slow}{!p.github && ` ${t.projects.closed}`}</p>
 
-      <div className="shot mt-8" style={{ viewTransitionName: "project-cover" } as React.CSSProperties}>
-        <Image src={p.cover} alt={p.title} fill priority sizes="(max-width: 1152px) 100vw, 1088px" />
+      <div className="shot mt-8 lg:aspect-[21/9]" style={{ viewTransitionName: "project-cover" } as React.CSSProperties}>
+        <Image src={p.cover} alt={p.title} fill priority sizes="92vw" />
       </div>
 
       <div className="story mt-14">
@@ -62,7 +62,7 @@ export function ProjectStory({ id }: { id: ProjectId }) {
         </div>
       </div>
 
-      {id === "elektro-novateh" && <div className="mt-16" data-reveal><BeforeAfter /></div>}
+      {id === "elektro-novateh" && <div className="mt-16" data-reveal><BeforeAfter wide /></div>}
 
       <section className="mt-16" aria-labelledby="gallery-title">
         <h2 id="gallery-title" className="mb-6 text-h2 font-semibold">{t.projects.gallery}</h2>

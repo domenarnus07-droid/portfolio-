@@ -12,12 +12,6 @@ export const en: Dict = {
     pick: "Choose the project on screen",
     onScreen: "on a laptop and a phone",
   },
-  facts: [
-    { value: "4", label: "projects running online" },
-    { value: "3", label: "languages on the Elektro Novateh site" },
-    { value: "16", label: "pages in the StudyOS app" },
-    { value: "2026", label: "final school project: an online store" },
-  ],
   featured: {
     title: "Elektro Novateh",
     lead: "This is the site I have put the most work into. In June it had text and icons. Now it has a house that visitors open to find their electrical problem.",
@@ -49,39 +43,26 @@ export const en: Dict = {
     prevImg: "Previous picture",
     nextImg: "Next picture",
   },
-  skills: {
-    title: "What I know and where I used it",
-    desc: "Choose a project to see what it is made with.",
-    all: "All",
-    this: "This site",
-    groups: { front: "What visitors see", back: "Server and data", tools: "Tools" },
-  },
   services: {
     title: "What I can make for you",
     desc: "I give a price once I know what you need. Asking costs nothing.",
     ask: "Ask about this",
-    example: "Example:",
     prefill: "Hi Domen, I'm interested in",
     items: [
-      { id: "stran", title: "Website", text: "A site for a company, a trade or a club, made for phones and computers.", points: ["enquiry form", "several languages if you need them", "ready for Google"], project: "elektro-novateh" },
-      { id: "trgovina", title: "Online store", text: "Products, cart and orders in one place, with an admin panel for you.", points: ["user accounts", "stock per size", "coupons and wishlist"], project: "domen-core" },
-      { id: "vzdrzevanje", title: "Maintenance", text: "I update, repair and speed up the site you already have.", points: ["new texts and pictures", "security updates", "speed check"], project: "" },
+      { id: "stran", title: "Website", text: "A site for a company, a trade or a club, made for phones and computers.", project: "elektro-novateh" },
+      { id: "trgovina", title: "Online store", text: "Products, cart and orders in one place, with an admin panel for you.", project: "domen-core" },
+      { id: "vzdrzevanje", title: "Maintenance", text: "I update, repair and speed up the site you already have.", project: "" },
     ],
   },
   about: {
     title: "About me",
     p: [
       "I'm a student and web developer from Slovenia. I like taking an idea and turning it into a product that works.",
-      "I build the whole application: design, server, database, login and admin panel. I like a clean look and pages where nobody has to wonder where to click.",
+      "I build the whole application: design, server, database, login and admin panel.",
     ],
+    skills: "Skills",
+    groups: { front: "What visitors see", back: "Server and data", tools: "Tools" },
     cv: "Download CV",
-    path: "My path",
-    timeline: [
-      { year: "2025", title: "StudyOS", text: "A workspace for students, built in React." },
-      { year: "2025–26", title: "Elektro Novateh", text: "A website with a calendar, PDF invoices and QR tools for the company." },
-      { year: "2026", title: "Final project Domen Core", text: "An online shoe store, from sign-up to order." },
-      { year: "Now", title: "Upgrades and learning", text: "I keep improving Elektro Novateh and study advanced TypeScript and Next.js patterns." },
-    ],
   },
   terminal: {
     title: "Prefer typing?",
@@ -94,15 +75,6 @@ export const en: Dict = {
     opening: "Opening",
     which: "Which project? Type e.g. open studyos",
     themeDone: "Theme switched.",
-  },
-  faq: {
-    title: "Frequent questions",
-    items: [
-      { q: "Are you taking on new projects?", a: "Yes. Write to me through the form, by email or on WhatsApp." },
-      { q: "Which technologies do you use?", a: "Node.js, Express, MongoDB, React, Next.js and Tailwind CSS." },
-      { q: "How long does a website take?", a: "A small site takes a few days, a complex app a few weeks." },
-      { q: "Do you offer maintenance?", a: "Yes, by agreement I take care of updates and fixes." },
-    ],
   },
   contact: {
     title: "Write to me",

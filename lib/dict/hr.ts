@@ -12,12 +12,6 @@ export const hr: Dict = {
     pick: "Odaberi projekt na zaslonu",
     onScreen: "na računalu i mobitelu",
   },
-  facts: [
-    { value: "4", label: "projekta koja rade na webu" },
-    { value: "3", label: "jezika na stranici Elektro Novateh" },
-    { value: "16", label: "stranica u aplikaciji StudyOS" },
-    { value: "2026", label: "maturalni rad: web trgovina" },
-  ],
   featured: {
     title: "Elektro Novateh",
     lead: "U ovu sam stranicu uložio najviše rada. U lipnju je imala tekst i ikone. Sada ima kuću koju posjetitelj otvori i u njoj pronađe problem sa strujom.",
@@ -49,39 +43,26 @@ export const hr: Dict = {
     prevImg: "Prethodna slika",
     nextImg: "Sljedeća slika",
   },
-  skills: {
-    title: "Što znam i gdje sam to koristio",
-    desc: "Odaberi projekt i pogledaj čime je napravljen.",
-    all: "Sve",
-    this: "Ova stranica",
-    groups: { front: "Ono što vidi posjetitelj", back: "Poslužitelj i podaci", tools: "Alati" },
-  },
   services: {
     title: "Što ti mogu napraviti",
     desc: "Cijenu kažem kad znam što ti treba. Upit ne košta ništa.",
     ask: "Pošalji upit",
-    example: "Primjer:",
     prefill: "Bok Domen, zanima me",
     items: [
-      { id: "stran", title: "Web stranica", text: "Predstavljanje tvrtke, obrta ili udruge, napravljeno za mobitel i računalo.", points: ["obrazac za upite", "više jezika ako ih trebaš", "priprema za Google"], project: "elektro-novateh" },
-      { id: "trgovina", title: "Web trgovina", text: "Proizvodi, košarica i narudžbe na jednom mjestu, s administracijom za tebe.", points: ["korisnički računi", "zaliha po veličinama", "kuponi i popis želja"], project: "domen-core" },
-      { id: "vzdrzevanje", title: "Održavanje", text: "Stranicu koju već imaš ažuriram, popravim i ubrzam.", points: ["izmjena tekstova i slika", "sigurnosna ažuriranja", "provjera brzine"], project: "" },
+      { id: "stran", title: "Web stranica", text: "Predstavljanje tvrtke, obrta ili udruge, napravljeno za mobitel i računalo.", project: "elektro-novateh" },
+      { id: "trgovina", title: "Web trgovina", text: "Proizvodi, košarica i narudžbe na jednom mjestu, s administracijom za tebe.", project: "domen-core" },
+      { id: "vzdrzevanje", title: "Održavanje", text: "Stranicu koju već imaš ažuriram, popravim i ubrzam.", project: "" },
     ],
   },
   about: {
     title: "O meni",
     p: [
       "Student sam i web developer iz Slovenije. Volim uzeti ideju i dovesti je do proizvoda koji radi.",
-      "Napravim cijelu aplikaciju: izgled, poslužitelj, bazu, prijavu i administraciju. Najviše volim čist izgled i stranice na kojima ne moraš razmišljati gdje kliknuti.",
+      "Napravim cijelu aplikaciju: izgled, poslužitelj, bazu, prijavu i administraciju.",
     ],
+    skills: "Znanje",
+    groups: { front: "Ono što vidi posjetitelj", back: "Poslužitelj i podaci", tools: "Alati" },
     cv: "Preuzmi životopis",
-    path: "Moj put",
-    timeline: [
-      { year: "2025.", title: "StudyOS", text: "Radni prostor za studente u Reactu." },
-      { year: "2025.–26.", title: "Elektro Novateh", text: "Web stranica s kalendarom, PDF računima i QR alatima za tvrtku." },
-      { year: "2026.", title: "Maturalni rad Domen Core", text: "Web trgovina obućom, od registracije do narudžbe." },
-      { year: "Sada", title: "Nadogradnje i učenje", text: "Dopunjujem Elektro Novateh i učim naprednije obrasce u TypeScriptu i Next.js-u." },
-    ],
   },
   terminal: {
     title: "Radije tipkaš?",
@@ -94,15 +75,6 @@ export const hr: Dict = {
     opening: "Otvaram",
     which: "Koji projekt? Upiši npr. otvori studyos",
     themeDone: "Tema je promijenjena.",
-  },
-  faq: {
-    title: "Česta pitanja",
-    items: [
-      { q: "Primaš li nove projekte?", a: "Da. Piši mi preko obrasca, e-poštom ili na WhatsApp." },
-      { q: "S kojim tehnologijama radiš?", a: "Node.js, Express, MongoDB, React, Next.js i Tailwind CSS." },
-      { q: "Koliko traje izrada stranice?", a: "Manja stranica nekoliko dana, složenija aplikacija nekoliko tjedana." },
-      { q: "Nudiš li održavanje?", a: "Da, po dogovoru se brinem za ažuriranja i popravke." },
-    ],
   },
   contact: {
     title: "Piši mi",

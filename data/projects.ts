@@ -71,8 +71,6 @@ export const beforeAfter = {
   after: img("elektro-novateh", "cover"),
 };
 
-// Tehnologije, ki jih uporablja ta portfolio.
-export const siteTech = ["TypeScript", "React", "Next.js", "Tailwind CSS"];
 
 // Veščine po skupinah. Kje so uporabljene, se izračuna iz polja "tech" zgoraj.
 export const skillGroups = {
