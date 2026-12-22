@@ -3,12 +3,22 @@
 import { projects } from "@/data/projects";
 import { siteConfig } from "./siteConfig";
 
-export type Commit = { sha: string; message: string; repo: string; date: string; url: string };
+export type Commit = { sha: string; title: string; message: string; repo: string; date: string; url: string };
 
 const ENTITIES: Record<string, string> = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'" };
 const decode = (s: string) =>
   s.replace(/&(?:#(\d+)|#x([\da-f]+)|(\w+));/gi, (all, dec, hex, name) =>
     dec ? String.fromCodePoint(Number(dec)) : hex ? String.fromCodePoint(parseInt(hex, 16)) : ENTITIES[name] ?? all);
+
+// Dolgo sporočilo skrajša na prvo misel: brez oklepajev in naštevanja za ločilom.
+// Cel zapis ostane na GitHubu in v namigu vrstice.
+function headline(message: string) {
+  const plain = message.replace(/\s*\([^)]*\)?/g, "").trim();
+  const first = plain.split(/[;,]\s| \+ /)[0].trim();
+  // »Večjezičnost SL/EN/HR: slovar, kontekst, …« je naslov s seznamom, zato ostane naslov.
+  const [title] = first.split(/:\s/);
+  return first !== plain && title.length > 12 ? title : first || message;
+}
 
 async function fromRepo(url: string): Promise<Commit[]> {
   const res = await fetch(`${url}/commits.atom`, { next: { revalidate: 3600 }, signal: AbortSignal.timeout(6000) });
@@ -22,7 +32,7 @@ async function fromRepo(url: string): Promise<Commit[]> {
     if (!sha || !text || !date) return [];
     const message = decode(text).trim();
     // Združitve vej obiskovalcu ne povedo ničesar.
-    return message.startsWith("Merge ") ? [] : [{ sha, message, repo, date, url: `${url}/commit/${sha}` }];
+    return message.startsWith("Merge ") ? [] : [{ sha, title: headline(message), message, repo, date, url: `${url}/commit/${sha}` }];
   });
 }
 
