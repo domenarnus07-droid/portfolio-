@@ -1,25 +1,24 @@
 "use client";
 
-import { usePathname } from "next/navigation";
-import { navLinks, siteConfig } from "@/lib/siteConfig";
+// Noga kot vrstica stanja v urejevalniku: zadnja sprememba kode in pot na vrh.
+import { siteConfig } from "@/lib/siteConfig";
 import { useI18n } from "@/lib/i18n";
-import { Up } from "./icons";
+import { GitHub, Up } from "./icons";
+
+const commit = process.env.NEXT_PUBLIC_COMMIT ?? "";
 
 export function Footer() {
   const { t } = useI18n();
-  const base = usePathname() === "/" ? "" : "/";
   return (
-    <footer className="border-t border-border">
-      <div className="container-px flex flex-col gap-5 py-8 text-sm sm:flex-row sm:items-center sm:justify-between">
-        <p className="text-muted">© {new Date().getFullYear()} {siteConfig.name}. {t.footer.rights}</p>
-        <nav aria-label={t.footer.nav}>
-          <ul className="flex flex-wrap gap-x-6 gap-y-2">
-            {navLinks.map((l) => (
-              <li key={l.id}><a href={`${base}#${l.id}`} className="text-muted hover:text-fg">{t.nav[l.key]}</a></li>
-            ))}
-            <li><a href="#top" className="inline-flex items-center gap-1.5 text-muted hover:text-fg">{t.footer.top} <Up /></a></li>
-          </ul>
-        </nav>
+    <footer className="status">
+      <div className="container-px flex flex-wrap items-center justify-between gap-x-8">
+        <a href={siteConfig.repo} target="_blank" rel="noopener noreferrer">
+          <GitHub /> {t.footer.source}{commit && ` @ ${commit.slice(0, 7)}`}
+        </a>
+        <div className="flex flex-wrap items-center gap-x-8">
+          <span>© {new Date().getFullYear()} {siteConfig.name}</span>
+          <a href="#top">{t.footer.top} <Up /></a>
+        </div>
       </div>
     </footer>
   );

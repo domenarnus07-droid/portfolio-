@@ -4,6 +4,7 @@
 // in razkrije razdelke, ko pridejo v vidno polje. En opazovalec za vse.
 import { useEffect, useLayoutEffect } from "react";
 import { usePathname } from "next/navigation";
+import { siteConfig } from "@/lib/siteConfig";
 import { routeRendered } from "@/lib/viewTransition";
 
 const useIsoLayoutEffect = typeof window === "undefined" ? useEffect : useLayoutEffect;
@@ -29,6 +30,11 @@ export function PageEffects() {
     items.forEach((el) => observer.observe(el));
     return () => observer.disconnect();
   }, [path]);
+
+  // Pozdrav za tiste, ki odprejo razvijalska orodja.
+  useEffect(() => {
+    console.log(`${siteConfig.name}: ${siteConfig.repo}`);
+  }, []);
 
   return null;
 }

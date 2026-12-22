@@ -6,7 +6,7 @@ export const en: Dict = {
     badge: "Available for projects",
     greeting: "Hi, I'm",
     role: "I build websites and apps, from the design to the server.",
-    slogan: "I'm a student and web developer from Slovenia. The screens show projects I made myself.",
+    code: { hint: "Click an underlined value and the page changes.", name: "page", author: "author", project: "project", theme: "theme", color: "color", dark: "dark", light: "light", colors: { blue: "blue", green: "green", violet: "violet", orange: "orange" } },
     ctaProjects: "See the projects",
     ctaContact: "Write to me",
     pick: "Choose the project on screen",
@@ -49,9 +49,9 @@ export const en: Dict = {
     ask: "Ask about this",
     prefill: "Hi Domen, I'm interested in",
     items: [
-      { id: "stran", title: "Website", text: "A site for a company, a trade or a club, made for phones and computers.", project: "elektro-novateh" },
-      { id: "trgovina", title: "Online store", text: "Products, cart and orders in one place, with an admin panel for you.", project: "domen-core" },
-      { id: "vzdrzevanje", title: "Maintenance", text: "I update, repair and speed up the site you already have.", project: "" },
+      { id: "stran", fn: "website", title: "Website", text: "A site for a company, a trade or a club, made for phones and computers.", project: "elektro-novateh" },
+      { id: "trgovina", fn: "onlineStore", title: "Online store", text: "Products, cart and orders in one place, with an admin panel for you.", project: "domen-core" },
+      { id: "vzdrzevanje", fn: "maintenance", title: "Maintenance", text: "I update, repair and speed up the site you already have.", project: "" },
     ],
   },
   about: {
@@ -60,8 +60,8 @@ export const en: Dict = {
       "I'm a student and web developer from Slovenia. I like taking an idea and turning it into a product that works.",
       "I build the whole application: design, server, database, login and admin panel.",
     ],
-    skills: "Skills",
-    groups: { front: "What visitors see", back: "Server and data", tools: "Tools" },
+    skills: "skills",
+    groups: { front: "frontend", back: "backend", tools: "tools" },
     cv: "Download CV",
   },
   terminal: {
@@ -87,7 +87,7 @@ export const en: Dict = {
     errLimit: "Too many attempts. Wait 10 minutes or call me.",
     errSend: "The message could not be sent. Write directly to",
   },
-  footer: { nav: "Navigation", contact: "Contact", rights: "All rights reserved.", top: "To top" },
+  footer: { source: "Source of this site", top: "To top" },
   chatbot: { greeting: "Hi! Ask me about Domen's projects, skills or contact.", name: "Domen's assistant", sub: "Automatic replies", placeholder: "Type a message", open: "Open chat", close: "Close chat", send: "Send", error: "No reply came back. Try again." },
   notFound: { title: "This page doesn't exist", text: "The link is wrong or the page was removed.", back: "Go to the home page" },
   items: {

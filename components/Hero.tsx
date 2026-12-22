@@ -1,6 +1,6 @@
 "use client";
 
-// Vrh strani: predstavitev + računalnik in telefon, na katerih se menjajo
+// Vrh strani: predstavitev s kodo (HeroCode) + računalnik in telefon, na katerih se menjajo
 // pravi projekti. Menjava se ustavi, ko je miška na njej, ko vrh ni viden,
 // ko obiskovalec sam izbere projekt ali ima vklopljeno omejeno gibanje.
 import { useEffect, useRef, useState } from "react";
@@ -8,6 +8,7 @@ import Image from "next/image";
 import { projects } from "@/data/projects";
 import { siteConfig } from "@/lib/siteConfig";
 import { useI18n } from "@/lib/i18n";
+import { HeroCode } from "./HeroCode";
 import { reducedMotion } from "@/lib/viewTransition";
 
 const STEP = 5000;
@@ -50,19 +51,19 @@ export function Hero() {
   const shown = projects.filter((_, i) => i === 0 || ready || i === active);
 
   return (
-    <section id="home" ref={ref} className="hero-glow scroll-mt-16 pt-16">
-      <div className="container-px grid items-center gap-12 py-12 sm:py-16 lg:min-h-[calc(100svh-4rem)] lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-[5vw]">
+    <section id="home" ref={ref} className="scroll-mt-16 pt-16">
+      <div className="container-px grid items-center gap-12 py-12 sm:py-16 lg:py-8 lg:min-h-[calc(100svh-4rem)] lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-[5vw]">
         <div>
-          <p className="flex items-center gap-2 text-sm font-medium text-muted">
+          <p className="flex items-center gap-2 font-mono text-sm text-muted">
             <span className="h-2 w-2 rounded-full bg-ok" />
             {t.hero.badge}
           </p>
-          <h1 className="mt-5 text-h1 font-semibold">
+          <h1 className="mt-4 font-mono text-h1 font-semibold">
             {t.hero.greeting} <span className="whitespace-nowrap">{siteConfig.name}</span>
           </h1>
-          <p className="mt-5 max-w-md text-lg font-medium sm:text-xl">{t.hero.role}</p>
-          <p className="mt-4 max-w-md text-muted">{t.hero.slogan}</p>
-          <div className="mt-8 flex flex-wrap gap-3">
+          <p className="mt-4 max-w-md text-lg text-muted">{t.hero.role}</p>
+          <HeroCode project={current.title} onProject={() => choose((active + 1) % projects.length)} />
+          <div className="mt-6 flex flex-wrap gap-3">
             <a href="#projects" className="btn btn-primary">{t.hero.ctaProjects}</a>
             <a href="#contact" className="btn btn-ghost">{t.hero.ctaContact}</a>
           </div>

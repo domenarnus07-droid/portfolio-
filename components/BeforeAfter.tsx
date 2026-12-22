@@ -1,6 +1,6 @@
 "use client";
 
-// Drsnik prej/potem. Osnova je <input type="range">, zato deluje z miško,
+// Drsnik prej/potem, podpisan kot sprememba v gitu (- staro, + novo). Osnova je <input type="range">, zato deluje z miško,
 // prstom in tipkovnico; slika "potem" se samo obreže (brez premikanja vsebine).
 import { useState, type CSSProperties } from "react";
 import Image from "next/image";
@@ -22,10 +22,10 @@ export function BeforeAfter({ wide = false }: { wide?: boolean }) {
           aria-valuetext={`${t.featured.before} ${pos} %`}
           onChange={(e) => setPos(Number(e.target.value))} />
       </div>
-      <figcaption className="mt-3 flex justify-between gap-4 text-sm">
-        <span className="font-medium">{t.featured.before}</span>
+      <figcaption className="mt-3 flex justify-between gap-4 font-mono text-sm">
+        <span className="text-danger">- {t.featured.before}</span>
         <span className="hidden text-muted sm:inline">{t.featured.hint}</span>
-        <span className="font-medium">{t.featured.after}</span>
+        <span className="text-ok">+ {t.featured.after}</span>
       </figcaption>
     </figure>
   );

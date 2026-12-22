@@ -13,14 +13,15 @@ export const siteConfig = {
     github: "https://github.com/domenarnus07-droid",
     linkedin: "https://www.linkedin.com/in/domen-arnu%C5%A1-836a11418/",
   },
+  repo: "https://github.com/domenarnus07-droid/portfolio-",
   // Življenjepis daj v /public (npr. /public/cv.pdf). Prazno = gumb se skrije.
   cvPath: "",
 } as const;
 
-// Navigacija: sidro na prvi strani + ključ v slovarju (t.nav).
+// Navigacija: sidro na prvi strani, ključ v slovarju (t.nav) in končnica zavihka.
 export const navLinks = [
-  { id: "projects", key: "projects" },
-  { id: "services", key: "services" },
-  { id: "about", key: "about" },
-  { id: "contact", key: "contact" },
+  { id: "projects", key: "projects", ext: "tsx" },
+  { id: "services", key: "services", ext: "ts" },
+  { id: "about", key: "about", ext: "md" },
+  { id: "contact", key: "contact", ext: "sh" },
 ] as const;

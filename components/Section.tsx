@@ -24,7 +24,7 @@ export function Section({
       <div className="container-px" data-reveal>
         {title && (
           <header className="mb-10 max-w-2xl">
-            <h2 id={`${id}-title`} className="text-h2 font-semibold">{title}</h2>
+            <h2 id={`${id}-title`} className="heading text-h2">{title}</h2>
             {desc && <p className="mt-3 text-muted">{desc}</p>}
           </header>
         )}

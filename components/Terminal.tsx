@@ -129,21 +129,21 @@ export function Terminal() {
   const quick = [t.terminal.cmds.projects, t.terminal.cmds.skills, t.terminal.cmds.contact, t.terminal.cmds.help];
 
   return (
-    <div className="lg:sticky lg:top-24 lg:self-start">
-      <h3 className="mb-4 text-xl font-semibold">{t.terminal.title}</h3>
+    <div className="lg:self-start">
       <div className="term">
+        <h3 className="panel-bar">{t.terminal.title}</h3>
         <div ref={screen} className="term-screen" role="log" aria-live="polite" tabIndex={0} aria-label={t.terminal.title}>
           <p>{t.terminal.welcome}</p>
           {log.length === 0 && <div className="mt-3">{help}</div>}
           {log.map((e) => (
             <div key={e.id} className="mt-3">
-              <p className="term-input"><span className="tok-key">&gt;</span> {e.input}</p>
+              <p className="term-input"><span className="tok-key">$</span> {e.input}</p>
               <div className="mt-1 space-y-1">{e.output}</div>
             </div>
           ))}
         </div>
         <form onSubmit={submit} className="term-form">
-          <span className="tok-key" aria-hidden="true">&gt;</span>
+          <span className="tok-key" aria-hidden="true">$</span>
           <input value={value} onChange={(e) => setValue(e.target.value)} onKeyDown={browse} aria-label={t.terminal.label}
             autoComplete="off" autoCapitalize="none" autoCorrect="off" spellCheck={false} enterKeyHint="go" />
           <button type="submit">{t.terminal.run}</button>

@@ -22,11 +22,11 @@ const config: Config = {
       },
       fontFamily: {
         sans: ["var(--font-poppins)", "system-ui", "sans-serif"],
-        mono: ["ui-monospace", "SFMono-Regular", "Menlo", "Consolas", "monospace"],
+        mono: ["var(--font-mono)", "ui-monospace", "SFMono-Regular", "Menlo", "Consolas", "monospace"],
       },
       fontSize: {
-        h1: ["clamp(2.25rem, 1.6rem + 2.6vw, 3.75rem)", { lineHeight: "1.1", letterSpacing: "-0.025em" }],
-        h2: ["clamp(1.625rem, 1.35rem + 1.1vw, 2.25rem)", { lineHeight: "1.2", letterSpacing: "-0.02em" }],
+        h1: ["clamp(2rem, 1.35rem + 2.4vw, 3.5rem)", { lineHeight: "1.15", letterSpacing: "-0.045em" }],
+        h2: ["clamp(1.375rem, 1.15rem + 0.9vw, 2rem)", { lineHeight: "1.25", letterSpacing: "-0.035em" }],
       },
     },
   },

@@ -6,7 +6,7 @@ export const hr: Dict = {
     badge: "Dostupan za projekte",
     greeting: "Bok, ja sam",
     role: "Izrađujem web stranice i aplikacije, od izgleda do poslužitelja.",
-    slogan: "Student sam i web developer iz Slovenije. Na zaslonima su projekti koje sam napravio sam.",
+    code: { hint: "Klikni podcrtanu vrijednost i stranica se mijenja.", name: "stranica", author: "autor", project: "projekt", theme: "tema", color: "boja", dark: "tamna", light: "svijetla", colors: { blue: "plava", green: "zelena", violet: "ljubičasta", orange: "narančasta" } },
     ctaProjects: "Pogledaj projekte",
     ctaContact: "Piši mi",
     pick: "Odaberi projekt na zaslonu",
@@ -49,9 +49,9 @@ export const hr: Dict = {
     ask: "Pošalji upit",
     prefill: "Bok Domen, zanima me",
     items: [
-      { id: "stran", title: "Web stranica", text: "Predstavljanje tvrtke, obrta ili udruge, napravljeno za mobitel i računalo.", project: "elektro-novateh" },
-      { id: "trgovina", title: "Web trgovina", text: "Proizvodi, košarica i narudžbe na jednom mjestu, s administracijom za tebe.", project: "domen-core" },
-      { id: "vzdrzevanje", title: "Održavanje", text: "Stranicu koju već imaš ažuriram, popravim i ubrzam.", project: "" },
+      { id: "stran", fn: "webStranica", title: "Web stranica", text: "Predstavljanje tvrtke, obrta ili udruge, napravljeno za mobitel i računalo.", project: "elektro-novateh" },
+      { id: "trgovina", fn: "webTrgovina", title: "Web trgovina", text: "Proizvodi, košarica i narudžbe na jednom mjestu, s administracijom za tebe.", project: "domen-core" },
+      { id: "vzdrzevanje", fn: "održavanje", title: "Održavanje", text: "Stranicu koju već imaš ažuriram, popravim i ubrzam.", project: "" },
     ],
   },
   about: {
@@ -60,8 +60,8 @@ export const hr: Dict = {
       "Student sam i web developer iz Slovenije. Volim uzeti ideju i dovesti je do proizvoda koji radi.",
       "Napravim cijelu aplikaciju: izgled, poslužitelj, bazu, prijavu i administraciju.",
     ],
-    skills: "Znanje",
-    groups: { front: "Ono što vidi posjetitelj", back: "Poslužitelj i podaci", tools: "Alati" },
+    skills: "znanje",
+    groups: { front: "sučelje", back: "poslužitelj", tools: "alati" },
     cv: "Preuzmi životopis",
   },
   terminal: {
@@ -87,7 +87,7 @@ export const hr: Dict = {
     errLimit: "Previše pokušaja. Pričekaj 10 minuta ili nazovi.",
     errSend: "Poruku nije bilo moguće poslati. Piši izravno na",
   },
-  footer: { nav: "Navigacija", contact: "Kontakt", rights: "Sva prava pridržana.", top: "Na vrh" },
+  footer: { source: "Kod ove stranice", top: "Na vrh" },
   chatbot: { greeting: "Bok! Pitaj me o Domenovim projektima, znanju ili kontaktu.", name: "Domenov pomoćnik", sub: "Automatski odgovori", placeholder: "Napiši poruku", open: "Otvori chat", close: "Zatvori chat", send: "Pošalji", error: "Odgovor nije stigao. Pokušaj ponovno." },
   notFound: { title: "Ova stranica ne postoji", text: "Poveznica je pogrešna ili je stranica uklonjena.", back: "Na početnu stranicu" },
   items: {

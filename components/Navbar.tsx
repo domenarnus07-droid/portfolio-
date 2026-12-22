@@ -1,6 +1,6 @@
 "use client";
 
-// Glava strani: navigacija, jezik, tema in meni na telefonu.
+// Glava strani: navigacija kot zavihki datotek, jezik, tema in meni na telefonu.
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { navLinks } from "@/lib/siteConfig";
@@ -50,7 +50,7 @@ export function Navbar() {
     const props = {
       "aria-current": active === l.id ? ("true" as const) : undefined,
       className: `nav-link ${active === l.id ? "is-on" : ""}`,
-      children: t.nav[l.key],
+      children: <>{t.nav[l.key].toLowerCase().replace(/ /g, "-")}<span className="nav-ext">.{l.ext}</span></>,
       onClick: () => setOpen(false),
     };
     // Na prvi strani navadno sidro, drugje mehki prehod na prvo stran.
@@ -63,16 +63,16 @@ export function Navbar() {
 
   return (
     <header className="site-header">
-      <nav className="container-px flex h-16 items-center justify-between gap-6" aria-label={t.nav.main}>
+      <nav className="container-px flex h-16 items-center justify-between gap-8" aria-label={t.nav.main}>
         {home
           ? <a href="#home" aria-label={`Domen Arnuš, ${t.nav.home}`}><Logo /></a>
           : <TransitionLink href="/" aria-label={`Domen Arnuš, ${t.nav.home}`}><Logo /></TransitionLink>}
-        <div className="hidden items-center gap-6 md:flex">
-          <ul className="flex items-center gap-6">{links}</ul>
+        <ul className="tabs">{links}</ul>
+        <div className="hidden items-center gap-4 lg:flex">
           <LanguageSwitcher />
           <ThemeToggle />
         </div>
-        <div className="flex items-center gap-2 md:hidden">
+        <div className="flex items-center gap-2 lg:hidden">
           <ThemeToggle />
           <button ref={menuButton} type="button" aria-label={open ? t.nav.close : t.nav.open} aria-expanded={open}
             aria-controls="mobile-menu" onClick={() => setOpen((v) => !v)} className="icon-btn">
@@ -81,7 +81,7 @@ export function Navbar() {
         </div>
       </nav>
       {open && (
-        <div id="mobile-menu" className="mobile-menu md:hidden">
+        <div id="mobile-menu" className="mobile-menu lg:hidden">
           <ul className="container-px py-2">{links}</ul>
           <div className="container-px pb-4"><LanguageSwitcher /></div>
         </div>

@@ -5,7 +5,7 @@ export const sl = {
     badge: "Na voljo za projekte",
     greeting: "Živjo, sem",
     role: "Izdelujem spletne strani in aplikacije, od videza do strežnika.",
-    slogan: "Sem študent in spletni razvijalec iz Slovenije. Na zaslonih so projekti, ki sem jih naredil sam.",
+    code: { hint: "Klikni podčrtano vrednost in stran se spremeni.", name: "stran", author: "avtor", project: "projekt", theme: "tema", color: "barva", dark: "temna", light: "svetla", colors: { blue: "modra", green: "zelena", violet: "vijolična", orange: "oranžna" } },
     ctaProjects: "Poglej projekte",
     ctaContact: "Piši mi",
     pick: "Izberi projekt na zaslonu",
@@ -48,9 +48,9 @@ export const sl = {
     ask: "Povprašaj",
     prefill: "Živjo Domen, zanima me",
     items: [
-      { id: "stran", title: "Spletna stran", text: "Predstavitev podjetja, obrti ali društva, narejena za telefon in računalnik.", project: "elektro-novateh" },
-      { id: "trgovina", title: "Spletna trgovina", text: "Izdelki, košarica in naročila na enem mestu, s skrbniško ploščo zate.", project: "domen-core" },
-      { id: "vzdrzevanje", title: "Vzdrževanje", text: "Stran, ki jo že imaš, posodobim, popravim in pospešim.", project: "" },
+      { id: "stran", fn: "spletnaStran", title: "Spletna stran", text: "Predstavitev podjetja, obrti ali društva, narejena za telefon in računalnik.", project: "elektro-novateh" },
+      { id: "trgovina", fn: "spletnaTrgovina", title: "Spletna trgovina", text: "Izdelki, košarica in naročila na enem mestu, s skrbniško ploščo zate.", project: "domen-core" },
+      { id: "vzdrzevanje", fn: "vzdrževanje", title: "Vzdrževanje", text: "Stran, ki jo že imaš, posodobim, popravim in pospešim.", project: "" },
     ],
   },
   about: {
@@ -59,8 +59,8 @@ export const sl = {
       "Sem študent in spletni razvijalec iz Slovenije. Rad vzamem idejo in jo pripeljem do izdelka, ki deluje.",
       "Naredim celotno aplikacijo: videz, strežnik, bazo, prijavo in skrbniško ploščo.",
     ],
-    skills: "Znanje",
-    groups: { front: "Kar vidi obiskovalec", back: "Strežnik in podatki", tools: "Orodja" },
+    skills: "znanje",
+    groups: { front: "vmesnik", back: "strežnik", tools: "orodja" },
     cv: "Prenesi življenjepis",
   },
   terminal: {
@@ -86,7 +86,7 @@ export const sl = {
     errLimit: "Preveč poskusov. Počakaj 10 minut ali pokliči.",
     errSend: "Sporočila ni bilo mogoče poslati. Piši neposredno na",
   },
-  footer: { nav: "Navigacija", contact: "Kontakt", rights: "Vse pravice pridržane.", top: "Na vrh" },
+  footer: { source: "Koda te strani", top: "Na vrh" },
   chatbot: { greeting: "Živjo! Vprašaj me o Domnovih projektih, znanju ali kontaktu.", name: "Domnov pomočnik", sub: "Samodejni odgovori", placeholder: "Napiši sporočilo", open: "Odpri klepet", close: "Zapri klepet", send: "Pošlji", error: "Odgovora ni bilo mogoče dobiti. Poskusi še enkrat." },
   notFound: { title: "Te strani ni", text: "Povezava je napačna ali pa je stran umaknjena.", back: "Na prvo stran" },
   items: {

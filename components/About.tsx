@@ -1,11 +1,14 @@
 "use client";
 
-// O meni, znanje brez odstotkov in terminal.
+// O meni, znanje kot datoteka JSON (brez odstotkov) in terminal.
 import { skillGroups } from "@/data/projects";
 import { siteConfig } from "@/lib/siteConfig";
 import { useI18n } from "@/lib/i18n";
+import { CodeList, Panel } from "./Code";
 import { Section } from "./Section";
 import { Terminal } from "./Terminal";
+
+const groups = Object.keys(skillGroups) as (keyof typeof skillGroups)[];
 
 export function About() {
   const { t } = useI18n();
@@ -19,14 +22,15 @@ export function About() {
           {siteConfig.cvPath && (
             <a href={siteConfig.cvPath} target="_blank" rel="noopener noreferrer" className="btn btn-primary mt-7">{t.about.cv}</a>
           )}
-          <dl className="know" aria-label={t.about.skills}>
-            {(Object.keys(skillGroups) as (keyof typeof skillGroups)[]).map((g) => (
-              <div key={g}>
-                <dt className="text-muted">{t.about.groups[g]}</dt>
-                <dd className="font-medium">{skillGroups[g].join(", ")}</dd>
-              </div>
+          <Panel file={`${t.about.skills}.json`} className="mt-8">
+            <p>{"{"}</p>
+            {groups.map((g, i) => (
+              <p key={g} className="json-row">
+                <span className="tok-key">&quot;{t.about.groups[g]}&quot;</span>: <CodeList items={skillGroups[g]} />{i < groups.length - 1 && ","}
+              </p>
             ))}
-          </dl>
+            <p>{"}"}</p>
+          </Panel>
         </div>
         <Terminal />
       </div>
