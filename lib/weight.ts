@@ -1,7 +1,7 @@
 // © 2026 Domen Arnuš. Vse pravice pridržane.
 // Meritve prvega nalaganja iz brskalnika: čas in velikost vsega, kar je prišlo
-// do dogodka "load". Šteje stisnjena velikost datotek, zato je številka enaka
-// tudi, ko jih ima brskalnik že shranjene.
+// do dogodka "load". Šteje stisnjena velikost datotek, tudi ko jih ima brskalnik
+// že shranjene. Ob ponovnem obisku je lahko večja, ker se več slik konča pravočasno.
 export const KINDS = ["html", "code", "font", "image"] as const;
 export type Kind = (typeof KINDS)[number];
 export type Load = { ms: number; total: number; parts: Record<Kind, number> };
