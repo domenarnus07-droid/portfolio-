@@ -3,7 +3,7 @@
 
 // Slovenščina je v osnovnem paketu, angleščina in hrvaščina se naložita šele,
 // ko ju obiskovalec izbere.
-import { useCallback, useEffect, useState, type ReactNode } from "react";
+import { startTransition, useCallback, useEffect, useState, type ReactNode } from "react";
 import { sl, type Dict } from "@/lib/dict/sl";
 import { I18nContext, type Lang } from "@/lib/i18n";
 
@@ -23,7 +23,8 @@ export function I18nProvider({ children }: { children: ReactNode }) {
     try {
       localStorage.setItem(KEY, lang);
     } catch {}
-    setState({ lang, t });
+    // Prehod počaka, da so vsi deli strani pripravljeni, sicer React katerega izriše na novo.
+    startTransition(() => setState({ lang, t }));
   }, []);
 
   useEffect(() => {
