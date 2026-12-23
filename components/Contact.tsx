@@ -67,10 +67,15 @@ export function Contact() {
   }, [sent]);
 
   // Izbira zamenja samo začetek sporočila, ki ga je sestavil obrazec.
-  // Če ga je obiskovalec popravil po svoje, ostane sporočilo pri miru.
+  // Če ga je obiskovalec popravil po svoje, ostane pri miru, nova zamisel pa
+  // zamenja prejšnjo ali gre na konec.
   function choose(brief: Brief, note = ask.note) {
     const lead = compose(c.brief, brief, note);
     if (form.message.startsWith(ask.lead)) set("message", lead + form.message.slice(ask.lead.length));
+    else if (note && !form.message.includes(note)) {
+      const old = ask.note && form.message.includes(ask.note);
+      set("message", old ? form.message.replace(ask.note, () => note) : `${form.message.trimEnd()} ${note}`);
+    }
     setAsk({ brief, note, lead });
   }
 
