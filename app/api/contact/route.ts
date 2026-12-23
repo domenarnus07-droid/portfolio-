@@ -2,10 +2,10 @@
 // Kontaktni obrazec: pošlje e-pošto prek Resend.
 // Okoljski spremenljivki: RESEND_API_KEY in CONTACT_TO (prejemnik).
 import { NextResponse } from "next/server";
-import { Resend } from "resend";
 import { readBrief } from "@/lib/brief";
 import { contactMail } from "@/lib/contactMail";
 import { createRateLimit } from "@/lib/rateLimit";
+import { sendMail } from "@/lib/sendMail";
 import { siteConfig } from "@/lib/siteConfig";
 
 const limited = createRateLimit(5, 10 * 60 * 1000);
@@ -38,17 +38,12 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: "Manjka RESEND_API_KEY." }, { status: 500 });
     }
 
-    // Resend napake ne vrže, ampak jo vrne, zato jo je treba preveriti.
-    const { error } = await new Resend(apiKey).emails.send({
+    await sendMail(apiKey, {
       from: process.env.CONTACT_FROM || "Portfolio <onboarding@resend.dev>",
       to: [process.env.CONTACT_TO || siteConfig.email],
       reply_to: email,
       ...contactMail({ name, email, message, brief: readBrief(brief) }),
     });
-    if (error) {
-      console.error("Resend:", error);
-      return NextResponse.json({ error: "Napaka pri pošiljanju sporočila." }, { status: 502 });
-    }
     return NextResponse.json({ ok: true });
   } catch (err) {
     console.error("Kontakt:", err);

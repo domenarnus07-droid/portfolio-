@@ -6,14 +6,14 @@ import { projects } from "@/data/projects";
 import { sl } from "@/lib/dict/sl";
 import { JsonLd, projectLd } from "@/lib/jsonLd";
 
-type Props = { params: { id: string } };
+type Props = { params: Promise<{ id: string }> };
 const find = (id: string) => projects.find((p) => p.id === id);
 
 export const dynamicParams = false;
 export const generateStaticParams = () => projects.map((p) => ({ id: p.id }));
 
-export function generateMetadata({ params }: Props): Metadata {
-  const project = find(params.id);
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const project = find((await params).id);
   if (!project) return {};
   const description = sl.items[project.id].short;
   const image = { url: `/og/${project.id}.jpg?v=2`, width: 1200, height: 630, alt: project.title };
@@ -25,8 +25,8 @@ export function generateMetadata({ params }: Props): Metadata {
   };
 }
 
-export default function ProjectPage({ params }: Props) {
-  const project = find(params.id);
+export default async function ProjectPage({ params }: Props) {
+  const project = find((await params).id);
   if (!project) notFound();
   return (
     <>

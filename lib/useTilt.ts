@@ -8,7 +8,7 @@ import { reducedMotion } from "./viewTransition";
 const REST = { x: 3, y: -7 }; // kot v mirovanju, v stopinjah
 const RANGE = { x: 3, y: 8 };
 
-export function useTilt(area: RefObject<HTMLElement>, target: RefObject<HTMLElement>) {
+export function useTilt(area: RefObject<HTMLElement | null>, target: RefObject<HTMLElement | null>) {
   useEffect(() => {
     const from = area.current;
     const el = target.current;

@@ -6,7 +6,7 @@
 import { useEffect, useRef, type RefObject } from "react";
 import { reducedMotion } from "./viewTransition";
 
-export function useSeen(ref: RefObject<HTMLElement>, start: () => void | (() => void), threshold = 0.5) {
+export function useSeen(ref: RefObject<HTMLElement | null>, start: () => void | (() => void), threshold = 0.5) {
   const latest = useRef(start);
   latest.current = start;
   useEffect(() => {

@@ -64,7 +64,7 @@ export function QrMaker() {
   const out = useRef<HTMLDivElement>(null);
   const air = useRef<HTMLCanvasElement>(null);
   const [built, setBuilt] = useState(false);
-  const land = useRef<() => void>();
+  const land = useRef<() => void>(undefined);
   useSeen(out, () => {
     const code = out.current?.querySelector("svg");
     if (!air.current || !code) return setBuilt(true);
