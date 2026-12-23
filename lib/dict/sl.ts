@@ -43,11 +43,19 @@ export const sl = {
     prevImg: "Prejšnja slika",
     nextImg: "Naslednja slika",
   },
+  qr: {
+    title: "Naredi svojo QR kodo",
+    desc: "Piši v polje in koda se sproti spreminja. Sestavi jo tvoj brskalnik, podatki ne gredo nikamor.",
+    kind: "Vrsta vsebine", kinds: { url: "Povezava", tel: "Telefon", mail: "E-pošta" },
+    labels: { url: "Naslov strani", tel: "Telefonska številka", mail: "E-poštni naslov" },
+    errors: { url: "Vpiši naslov strani, npr. primer.si.", tel: "Vpiši številko, npr. +386 40 123 456.", mail: "Vpiši naslov, npr. ime@primer.si." },
+    scan: "Usmeri kamero telefona v kodo in jo preizkusi.",
+    save: "Prenesi", alt: "QR koda za",
+  },
   services: {
     title: "Kaj ti lahko naredim",
     desc: "Ceno povem, ko vem, kaj potrebuješ. Povpraševanje ne stane nič.",
     ask: "Povprašaj",
-    prefill: "Živjo Domen, zanima me",
     items: [
       { id: "stran", title: "Spletna stran", text: "Predstavitev podjetja, obrti ali društva, narejena za telefon in računalnik.", project: "elektro-novateh" },
       { id: "trgovina", title: "Spletna trgovina", text: "Izdelki, košarica in naročila na enem mestu, s skrbniško ploščo zate.", project: "domen-core" },
@@ -81,7 +89,14 @@ export const sl = {
     desc: "Povej, kaj potrebuješ, in dobiš odgovor z naslednjim korakom.",
     emailLabel: "E-pošta", phoneLabel: "Telefon",
     name: "Ime", email: "E-pošta", message: "Sporočilo",
-    namePh: "Tvoje ime", emailPh: "tvoj@email.com", messagePh: "Kaj potrebuješ?",
+    namePh: "Tvoje ime", emailPh: "tvoj@email.com", messagePh: "Dodaj, kar je še pomembno.",
+    brief: {
+      hello: "Živjo Domen!",
+      ask: { what: "Kaj potrebuješ?", when: "Do kdaj?", site: "Stran že imaš?" },
+      what: { stran: ["Spletna stran", "Zanima me spletna stran."], trgovina: ["Spletna trgovina", "Zanima me spletna trgovina."], vzdrzevanje: ["Vzdrževanje", "Zanima me vzdrževanje strani."], drugo: ["Nekaj drugega", "Zanima me nekaj drugega."] },
+      when: { takoj: ["Čim prej", "Rok: čim prej."], mesec: ["V dveh mesecih", "Rok: v dveh mesecih."], kasneje: ["Ne mudi se", "Rok: ne mudi se."] },
+      site: { ne: ["Še ne", "Strani še nimam."], da: ["Da", "Stran že imam."] },
+    },
     noAnswer: "ni odgovora",
     send: "Pošlji sporočilo", sending: "Pošiljam …", sent: "Poslano", ok: "Sporočilo je poslano. Hvala!",
     errName: "Vpiši svoje ime.", errEmail: "Vpiši veljaven e-poštni naslov.", errMsg: "Napiši vsaj kratek stavek.",
@@ -91,7 +106,10 @@ export const sl = {
   changes: { title: "Zadnje spremembe", desc: "Zadnji commiti iz mojih javnih repozitorijev na GitHubu." },
   build: { loaded: "Naloženo v" },
   footer: { rights: "Vse pravice pridržane.", source: "Koda te strani", top: "Na vrh" },
-  notFound: { title: "Te strani ni", text: "Povezava je napačna ali pa je stran umaknjena.", back: "Na prvo stran" },
+  notFound: {
+    title: "Te strani ni", text: "Povezava je napačna ali pa je stran umaknjena.", back: "Na prvo stran",
+    file: "naslov.ts", count: "1 napaka", error: "ta naslov ne obstaja", fix: "Najbližji naslov, ki obstaja. Klikni vrstico in si tam.", open: "Odpri pravo stran",
+  },
   items: {
     "elektro-novateh": {
       short: "Spletna stran za elektroinštalacije z interaktivno hišo, tremi jeziki in lastnim sistemom za termine in račune.",

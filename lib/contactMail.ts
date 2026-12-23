@@ -1,9 +1,19 @@
 // © 2026 Domen Arnuš. Vse pravice pridržane.
 // E-pošta, ki jo Domen dobi ob sporočilu iz obrazca. Poštni programi ne poznajo
 // sodobnega CSS, zato je postavitev v tabelah, slog pa v vsaki oznaki posebej.
+import { BRIEF_KEYS, type Brief } from "./brief";
+import { sl } from "./dict/sl";
 import { siteConfig } from "./siteConfig";
 
-type Message = { name: string; email: string; message: string; date?: Date };
+type Message = { name: string; email: string; message: string; brief?: Brief; date?: Date };
+
+// Izbire iz obrazca, vedno v slovenščini, tudi če je obiskovalec pisal v drugem jeziku.
+const LABELS = { what: "Potrebuje", when: "Rok", site: "Ima stran" };
+const choices = (brief: Brief) =>
+  BRIEF_KEYS.flatMap((k) => {
+    const picked = brief[k];
+    return picked ? [{ key: k, label: LABELS[k], value: (sl.contact.brief[k] as Record<string, string[]>)[picked][0] }] : [];
+  });
 
 const escape = (s: string) =>
   s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
@@ -17,13 +27,15 @@ const row = (label: string, value: string) => `
                 <td class="line text" style="${SANS}padding:13px 0;border-top:1px solid #dce1e9;font-size:15px;line-height:20px;color:#111827;word-break:break-word;">${value}</td>
               </tr>`;
 
-export function contactMail({ name, email, message, date = new Date() }: Message) {
+export function contactMail({ name, email, message, brief = {}, date = new Date() }: Message) {
   const who = name.trim().replace(/\s+/g, " ");
   const address = email.trim();
   const body = message.trim();
   const when = new Intl.DateTimeFormat("sl", { dateStyle: "full", timeStyle: "short", timeZone: "Europe/Ljubljana" }).format(date);
   const site = siteConfig.url.replace("https://", "");
-  const subject = `Novo sporočilo: ${who}`;
+  const picks = choices(brief);
+  const what = picks.find((p) => p.key === "what")?.value.toLowerCase();
+  const subject = what ? `Povpraševanje: ${who}, ${what}` : `Novo sporočilo: ${who}`;
   const mailto = `mailto:${encodeURIComponent(address).replace("%40", "@")}`;
   const reply = `${mailto}?subject=${encodeURIComponent("Odgovor na tvoje sporočilo")}`;
 
@@ -93,7 +105,7 @@ export function contactMail({ name, email, message, date = new Date() }: Message
         </tr>
         <tr>
           <td class="pad" style="padding:30px 36px 14px;">
-            <table role="presentation" width="100%" cellpadding="0" cellspacing="0">${row("Ime", escape(who))}${row("E-pošta", `<a class="a" href="${escape(mailto)}" style="color:#1d5cd6;text-decoration:none;">${escape(address)}</a>`)}${row("Poslano", escape(when))}
+            <table role="presentation" width="100%" cellpadding="0" cellspacing="0">${picks.map((p) => row(p.label, p.value)).join("")}${row("Ime", escape(who))}${row("E-pošta", `<a class="a" href="${escape(mailto)}" style="color:#1d5cd6;text-decoration:none;">${escape(address)}</a>`)}${row("Poslano", escape(when))}
             </table>
           </td>
         </tr>
@@ -109,6 +121,6 @@ export function contactMail({ name, email, message, date = new Date() }: Message
 </body>
 </html>`;
 
-  const text = `${who} ti piše\n\n${body}\n\nIme: ${who}\nE-pošta: ${address}\nPoslano: ${when}\n\nObrazec na ${site}`;
+  const text = `${who} ti piše\n\n${body}\n\n${picks.map((p) => `${p.label}: ${p.value}\n`).join("")}Ime: ${who}\nE-pošta: ${address}\nPoslano: ${when}\n\nObrazec na ${site}`;
   return { subject, html, text };
 }

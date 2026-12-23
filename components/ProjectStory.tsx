@@ -2,6 +2,7 @@
 "use client";
 
 // Stran projekta kot zgodba: izhodišče, kaj sem naredil, rezultat.
+import dynamic from "next/dynamic";
 import { projects, type ProjectId } from "@/data/projects";
 import { useI18n } from "@/lib/i18n";
 import { Img } from "./Img";
@@ -10,6 +11,9 @@ import { Gallery } from "./Gallery";
 import { TransitionLink } from "./TransitionLink";
 import { XRay } from "./XRay";
 import { External, GitHub, Left, Right } from "./icons";
+
+// Naloži se samo na strani tega projekta.
+const QrMaker = dynamic(() => import("./QrMaker").then((m) => m.QrMaker));
 
 export function ProjectStory({ id }: { id: ProjectId }) {
   const { t } = useI18n();
@@ -39,6 +43,8 @@ export function ProjectStory({ id }: { id: ProjectId }) {
       <div className="shot mt-8 lg:aspect-[21/9]" style={{ viewTransitionName: "project-cover" } as React.CSSProperties}>
         <XRay id={id}><Img src={p.cover} alt={p.title} priority sizes="92vw" /></XRay>
       </div>
+
+      {id === "qr-generator" && <QrMaker />}
 
       <div className="story mt-14">
         <h2 className="heading">{t.projects.problem}</h2>

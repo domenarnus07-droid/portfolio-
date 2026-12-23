@@ -3,6 +3,7 @@
 // Okoljski spremenljivki: RESEND_API_KEY in CONTACT_TO (prejemnik).
 import { NextResponse } from "next/server";
 import { Resend } from "resend";
+import { readBrief } from "@/lib/brief";
 import { contactMail } from "@/lib/contactMail";
 import { createRateLimit } from "@/lib/rateLimit";
 import { siteConfig } from "@/lib/siteConfig";
@@ -18,7 +19,7 @@ export async function POST(request: Request) {
   }
 
   try {
-    const { name, email, message, company } = await request.json();
+    const { name, email, message, company, brief } = await request.json();
 
     // Skrito polje izpolnijo samo roboti. Dobijo tih "uspeh".
     if (company) return NextResponse.json({ ok: true });
@@ -42,7 +43,7 @@ export async function POST(request: Request) {
       from: process.env.CONTACT_FROM || "Portfolio <onboarding@resend.dev>",
       to: [process.env.CONTACT_TO || siteConfig.email],
       reply_to: email,
-      ...contactMail({ name, email, message }),
+      ...contactMail({ name, email, message, brief: readBrief(brief) }),
     });
     if (error) {
       console.error("Resend:", error);

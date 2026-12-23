@@ -1,9 +1,9 @@
 // © 2026 Domen Arnuš. Vse pravice pridržane.
 "use client";
 
-// Ponudba brez cen. "Povprašaj" pripravi prvi stavek v kontaktnem obrazcu.
+// Ponudba brez cen. "Povprašaj" izbere storitev v kontaktnem obrazcu.
 import { useI18n } from "@/lib/i18n";
-import { prefillMessage } from "@/lib/prefill";
+import { askFor, type What } from "@/lib/prefill";
 import { Section } from "./Section";
 
 export function Services() {
@@ -16,7 +16,7 @@ export function Services() {
             <h3 className="text-h3 font-semibold">{s.title}</h3>
             <p className="text-muted">{s.text}</p>
             <a href="#contact" className="btn btn-ghost" aria-label={`${t.services.ask}: ${s.title}`}
-              onClick={() => prefillMessage(`${t.services.prefill}: ${s.title.toLowerCase()}. `)}>
+              onClick={() => askFor(s.id as What)}>
               {t.services.ask}
             </a>
           </li>

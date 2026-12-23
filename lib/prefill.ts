@@ -1,12 +1,15 @@
 // © 2026 Domen Arnuš. Vse pravice pridržane.
 // Poveže ponudbo s kontaktnim obrazcem, ne da bi si delila stanje.
-const EVENT = "contact:prefill";
+import type { Brief } from "./brief";
 
-export const prefillMessage = (text: string) =>
-  window.dispatchEvent(new CustomEvent<string>(EVENT, { detail: text }));
+const EVENT = "contact:ask";
+export type What = NonNullable<Brief["what"]>;
 
-export function onPrefill(handler: (text: string) => void) {
-  const listener = (e: Event) => handler((e as CustomEvent<string>).detail);
+export const askFor = (what: What) =>
+  window.dispatchEvent(new CustomEvent<What>(EVENT, { detail: what }));
+
+export function onAsk(handler: (what: What) => void) {
+  const listener = (e: Event) => handler((e as CustomEvent<What>).detail);
   window.addEventListener(EVENT, listener);
   return () => window.removeEventListener(EVENT, listener);
 }

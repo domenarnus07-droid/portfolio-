@@ -14,7 +14,9 @@ Zgrajeno z **Next.js (App Router)**, **TypeScript** in **Tailwind CSS**. Animaci
 - Animacije, ki se enkrat sprožijo same (drsnik, telefon, terminal, commiti), gredo skozi `lib/useSeen.ts`
 - Videz e-pošte iz obrazca je v `lib/contactMail.ts`
 - Rentgen pokaže izsek prave kode pod sliko projekta (`components/XRay.tsx`, `data/xray.ts`)
-- Kontaktni obrazec (Resend), ki pokaže pravi odgovor strežnika
+- Kontaktni obrazec (Resend) s tremi kliki za povpraševanje, ki pokaže pravi odgovor strežnika
+- QR koda v živo na strani projekta QR Generator (`lib/qr.ts`)
+- Stran 404, ki predlaga najbližji pravi naslov (`lib/suggest.ts`)
 - Zadnji commiti iz javnih repozitorijev (`lib/github.ts`, osvežijo se vsako uro)
 - Slovenščina, angleščina, hrvaščina; temni in svetli način
 - Spoštuje nastavitev za omejeno gibanje in deluje na telefonu

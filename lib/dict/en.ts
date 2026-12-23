@@ -44,11 +44,19 @@ export const en: Dict = {
     prevImg: "Previous picture",
     nextImg: "Next picture",
   },
+  qr: {
+    title: "Make your own QR code",
+    desc: "Type in the field and the code changes as you go. Your browser builds it, so the data goes nowhere.",
+    kind: "Type of content", kinds: { url: "Link", tel: "Phone", mail: "Email" },
+    labels: { url: "Page address", tel: "Phone number", mail: "Email address" },
+    errors: { url: "Enter a page address, e.g. example.com.", tel: "Enter a number, e.g. +386 40 123 456.", mail: "Enter an address, e.g. name@example.com." },
+    scan: "Point your phone camera at the code to try it.",
+    save: "Download", alt: "QR code for",
+  },
   services: {
     title: "What I can make for you",
     desc: "I give a price once I know what you need. Asking costs nothing.",
     ask: "Ask about this",
-    prefill: "Hi Domen, I'm interested in",
     items: [
       { id: "stran", title: "Website", text: "A site for a company, a trade or a club, made for phones and computers.", project: "elektro-novateh" },
       { id: "trgovina", title: "Online store", text: "Products, cart and orders in one place, with an admin panel for you.", project: "domen-core" },
@@ -82,7 +90,14 @@ export const en: Dict = {
     desc: "Tell me what you need and I'll reply with the next step.",
     emailLabel: "Email", phoneLabel: "Phone",
     name: "Name", email: "Email", message: "Message",
-    namePh: "Your name", emailPh: "your@email.com", messagePh: "What do you need?",
+    namePh: "Your name", emailPh: "your@email.com", messagePh: "Add anything else that matters.",
+    brief: {
+      hello: "Hi Domen!",
+      ask: { what: "What do you need?", when: "By when?", site: "Do you have a site?" },
+      what: { stran: ["Website", "I'm interested in a website."], trgovina: ["Online store", "I'm interested in an online store."], vzdrzevanje: ["Maintenance", "I'm interested in site maintenance."], drugo: ["Something else", "I'm interested in something else."] },
+      when: { takoj: ["Soon as possible", "Deadline: as soon as possible."], mesec: ["In two months", "Deadline: in two months."], kasneje: ["No rush", "Deadline: no rush."] },
+      site: { ne: ["Not yet", "I don't have a site yet."], da: ["Yes", "I already have a site."] },
+    },
     noAnswer: "no response",
     send: "Send message", sending: "Sending …", sent: "Sent", ok: "Your message is sent. Thank you!",
     errName: "Enter your name.", errEmail: "Enter a valid email address.", errMsg: "Write at least a short sentence.",
@@ -92,7 +107,10 @@ export const en: Dict = {
   changes: { title: "Latest changes", desc: "The latest commits from my public GitHub repositories." },
   build: { loaded: "Loaded in" },
   footer: { rights: "All rights reserved.", source: "Source of this site", top: "To top" },
-  notFound: { title: "This page doesn't exist", text: "The link is wrong or the page was removed.", back: "Go to the home page" },
+  notFound: {
+    title: "This page doesn't exist", text: "The link is wrong or the page was removed.", back: "Go to the home page",
+    file: "address.ts", count: "1 error", error: "this address does not exist", fix: "The closest address that exists. Click the line to go there.", open: "Open the right page",
+  },
   items: {
     "elektro-novateh": {
       short: "A website for an electrical company with an interactive house, three languages and its own system for appointments and invoices.",

@@ -44,11 +44,19 @@ export const hr: Dict = {
     prevImg: "Prethodna slika",
     nextImg: "Sljedeća slika",
   },
+  qr: {
+    title: "Napravi svoj QR kod",
+    desc: "Piši u polje i kod se odmah mijenja. Sastavlja ga tvoj preglednik, podaci ne idu nikamo.",
+    kind: "Vrsta sadržaja", kinds: { url: "Poveznica", tel: "Telefon", mail: "E-pošta" },
+    labels: { url: "Adresa stranice", tel: "Broj telefona", mail: "E-mail adresa" },
+    errors: { url: "Upiši adresu stranice, npr. primjer.hr.", tel: "Upiši broj, npr. +385 91 123 4567.", mail: "Upiši adresu, npr. ime@primjer.hr." },
+    scan: "Usmjeri kameru mobitela u kod i isprobaj ga.",
+    save: "Preuzmi", alt: "QR kod za",
+  },
   services: {
     title: "Što ti mogu napraviti",
     desc: "Cijenu kažem kad znam što ti treba. Upit ne košta ništa.",
     ask: "Pošalji upit",
-    prefill: "Bok Domen, zanima me",
     items: [
       { id: "stran", title: "Web stranica", text: "Predstavljanje tvrtke, obrta ili udruge, napravljeno za mobitel i računalo.", project: "elektro-novateh" },
       { id: "trgovina", title: "Web trgovina", text: "Proizvodi, košarica i narudžbe na jednom mjestu, s administracijom za tebe.", project: "domen-core" },
@@ -82,7 +90,14 @@ export const hr: Dict = {
     desc: "Reci što ti treba i dobit ćeš odgovor sa sljedećim korakom.",
     emailLabel: "E-pošta", phoneLabel: "Telefon",
     name: "Ime", email: "E-pošta", message: "Poruka",
-    namePh: "Tvoje ime", emailPh: "tvoj@email.com", messagePh: "Što ti treba?",
+    namePh: "Tvoje ime", emailPh: "tvoj@email.com", messagePh: "Dodaj što je još važno.",
+    brief: {
+      hello: "Bok Domen!",
+      ask: { what: "Što ti treba?", when: "Do kada?", site: "Imaš li već stranicu?" },
+      what: { stran: ["Web stranica", "Zanima me web stranica."], trgovina: ["Web trgovina", "Zanima me web trgovina."], vzdrzevanje: ["Održavanje", "Zanima me održavanje stranice."], drugo: ["Nešto drugo", "Zanima me nešto drugo."] },
+      when: { takoj: ["Što prije", "Rok: što prije."], mesec: ["U dva mjeseca", "Rok: u dva mjeseca."], kasneje: ["Nije hitno", "Rok: nije hitno."] },
+      site: { ne: ["Još ne", "Još nemam stranicu."], da: ["Da", "Već imam stranicu."] },
+    },
     noAnswer: "nema odgovora",
     send: "Pošalji poruku", sending: "Šaljem …", sent: "Poslano", ok: "Poruka je poslana. Hvala!",
     errName: "Upiši svoje ime.", errEmail: "Upiši valjanu e-mail adresu.", errMsg: "Napiši barem kratku rečenicu.",
@@ -92,7 +107,10 @@ export const hr: Dict = {
   changes: { title: "Zadnje promjene", desc: "Zadnji commiti iz mojih javnih repozitorija na GitHubu." },
   build: { loaded: "Učitano za" },
   footer: { rights: "Sva prava pridržana.", source: "Kod ove stranice", top: "Na vrh" },
-  notFound: { title: "Ova stranica ne postoji", text: "Poveznica je pogrešna ili je stranica uklonjena.", back: "Na početnu stranicu" },
+  notFound: {
+    title: "Ova stranica ne postoji", text: "Poveznica je pogrešna ili je stranica uklonjena.", back: "Na početnu stranicu",
+    file: "adresa.ts", count: "1 greška", error: "ova adresa ne postoji", fix: "Najbliža adresa koja postoji. Klikni redak i tamo si.", open: "Otvori pravu stranicu",
+  },
   items: {
     "elektro-novateh": {
       short: "Web stranica za elektroinstalacije s interaktivnom kućom, tri jezika i vlastitim sustavom za termine i račune.",

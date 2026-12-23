@@ -3,9 +3,11 @@
 
 // Kontakt: neposredne povezave in obrazec (pošlje na /api/contact prek Resend).
 import { useEffect, useRef, useState, type FormEvent } from "react";
+import { BRIEF, BRIEF_KEYS, type Brief, type BriefKey } from "@/lib/brief";
+import type { Dict } from "@/lib/dict/sl";
 import { siteConfig } from "@/lib/siteConfig";
 import { useI18n } from "@/lib/i18n";
-import { onPrefill } from "@/lib/prefill";
+import { onAsk } from "@/lib/prefill";
 import { Section } from "./Section";
 import { Check, GitHub, LinkedIn, Mail, Phone, WhatsApp } from "./icons";
 
@@ -17,10 +19,19 @@ const SHOW = 900;
 const REASON: Record<number, string> = { 200: "OK", 400: "Bad Request", 429: "Too Many Requests", 500: "Internal Server Error", 502: "Bad Gateway" };
 const EMPTY = { name: "", email: "", message: "", company: "" };
 
+// Izbire v stavkih, s katerimi se začne sporočilo.
+type BriefText = Dict["contact"]["brief"];
+const option = (b: BriefText, key: BriefKey, value: string) => (b[key] as Record<string, string[]>)[value];
+function compose(b: BriefText, brief: Brief) {
+  const parts = BRIEF_KEYS.flatMap((k) => (brief[k] ? option(b, k, brief[k])[1] : []));
+  return parts.length ? `${b.hello} ${parts.join(" ")} ` : "";
+}
+
 export function Contact() {
   const { t } = useI18n();
   const c = t.contact;
   const [form, setForm] = useState(EMPTY);
+  const [ask, setAsk] = useState<{ brief: Brief; lead: string }>({ brief: {}, lead: "" });
   const [errors, setErrors] = useState<Partial<Record<Field, string>>>({});
   const [status, setStatus] = useState<Status>("idle");
   const [reply, setReply] = useState<{ code: number; ms: number } | null>(null);
@@ -33,16 +44,18 @@ export function Contact() {
     return () => clearTimeout(timer);
   }, [sent]);
 
-  // Gumb "Povprašaj" v ponudbi pripravi začetek sporočila,
-  // a nikoli ne prepiše tega, kar je obiskovalec že napisal.
-  const prefilled = useRef("");
-  useEffect(() => onPrefill((text) => {
-    setForm((f) => {
-      if (f.message && f.message !== prefilled.current) return f;
-      prefilled.current = text;
-      return { ...f, message: text };
-    });
-  }), []);
+  // Izbira zamenja samo začetek sporočila, ki ga je sestavil obrazec.
+  // Če ga je obiskovalec popravil po svoje, ostane sporočilo pri miru.
+  function choose(brief: Brief) {
+    const lead = compose(c.brief, brief);
+    if (form.message.startsWith(ask.lead)) set("message", lead + form.message.slice(ask.lead.length));
+    setAsk({ brief, lead });
+  }
+
+  // Gumb "Povprašaj" v ponudbi izbere storitev.
+  const fromServices = useRef(choose);
+  fromServices.current = choose;
+  useEffect(() => onAsk((what) => fromServices.current({ ...ask.brief, what })), [ask.brief]);
 
   function set(field: keyof typeof EMPTY, value: string) {
     setForm((f) => ({ ...f, [field]: value }));
@@ -70,7 +83,7 @@ export function Contact() {
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(form),
+        body: JSON.stringify({ ...form, brief: ask.brief }),
       });
       const ms = Math.round(performance.now() - start);
       await new Promise((r) => setTimeout(r, SHOW - ms));
@@ -79,6 +92,7 @@ export function Contact() {
       setStatus("ok");
       setSent(true);
       setForm(EMPTY);
+      setAsk({ brief: {}, lead: "" });
     } catch {
       setReply({ code: 0, ms: 0 });
       setStatus("failed");
@@ -124,6 +138,24 @@ export function Contact() {
           {/* Skrito polje: izpolnijo ga samo roboti. */}
           <input type="text" name="company" tabIndex={-1} autoComplete="off" aria-hidden="true"
             className="absolute -left-[9999px] h-0 w-0 opacity-0" value={form.company} onChange={(e) => set("company", e.target.value)} />
+          <div className="brief">
+            {BRIEF_KEYS.map((key) => (
+              <div key={key} role="group" aria-labelledby={`b-${key}`}>
+                <span id={`b-${key}`} className="text-sm font-medium">{c.brief.ask[key]}</span>
+                <div className="flex flex-wrap gap-2">
+                  {BRIEF[key].map((v) => {
+                    const on = ask.brief[key] === v;
+                    return (
+                      <button key={v} type="button" className="chip" aria-pressed={on}
+                        onClick={() => choose({ ...ask.brief, [key]: on ? undefined : v })}>
+                        {option(c.brief, key, v)[0]}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            ))}
+          </div>
           <div className="grid gap-5 lg:grid-cols-2">
             <div>
               <label htmlFor="c-name" className="label">{c.name}</label>
