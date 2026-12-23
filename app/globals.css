@@ -550,7 +550,7 @@
   --bg: #fff; --ink: #14181f; --soft: #56606e; --line: #e4e8ee; --on: #fff; --paper: #fff; --r: 1.5cqw;
   --deep: color-mix(in srgb, var(--accent) 62%, #0b0e13);
 }
-.mock.is-dark { --bg: #14171d; --ink: #f1f4f8; --soft: #a6b0bf; --line: #2a303a; --on: #11151b; --paper: color-mix(in srgb, var(--accent) 16%, #e9edf3); --deep: color-mix(in srgb, var(--accent) 42%, #0b0e13); }
+.mock.is-dark { --bg: #14171d; --ink: #f1f4f8; --soft: #a6b0bf; --line: #2a303a; --on: #11151b; --paper: color-mix(in srgb, var(--accent) 16%, #e9edf3); --deep: color-mix(in srgb, var(--accent) 74%, #0b0e13); }
 .mock.is-classic { --r: 0.35cqw; }
 .mock-page { @apply absolute inset-0 flex flex-col overflow-hidden; padding: 2.4cqw 4cqw 3cqw; gap: 2.4cqw; font-size: 1.72cqw; line-height: 1.4; background: var(--bg); color: var(--ink); transition: background-color 0.35s, color 0.35s; }
 .mock.is-classic :is(.mock-name, .mock-head, b) { font-family: var(--serif); font-stretch: normal; }
@@ -605,6 +605,8 @@
   .mock-menu { @apply flex; }
   .mock.mock .mock-hero.mock-hero { grid-template-columns: 1fr; grid-template-rows: minmax(0, 1fr) auto; gap: 5.5cqw; }
   .mock .mock-art { @apply order-first; }
+  /* Ozek izrez pokaže desni del prizora, kjer je vse v celoti. */
+  .mock-art svg { left: 50%; width: auto; max-width: none; aspect-ratio: 400 / 320; translate: -72.5%; }
   .mock.is-classic .mock-art { border-radius: 40cqw 40cqw var(--r) var(--r); }
   .mock-head { font-size: 11cqw; }
   .mock-text { margin-top: 2.6cqw; line-height: 1.35; }
