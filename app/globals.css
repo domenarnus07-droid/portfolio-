@@ -97,7 +97,7 @@
   .btn-ghost { @apply border border-border bg-surface; }
 
   /* Pošiljanje: gumb se polni, na koncu se nariše kljukica. */
-  .btn-send { @apply relative w-full overflow-hidden sm:w-auto sm:min-w-[11.5rem]; isolation: isolate; }
+  .btn-send { @apply relative overflow-hidden; isolation: isolate; }
   .btn-send::before { content: ""; @apply absolute inset-0; z-index: -1; background: rgb(0 0 0 / 0.28); transform: scaleX(0); transform-origin: left; transition: transform 0.35s var(--ease), opacity 0.4s 0.2s; opacity: 0; }
   .dark .btn-send::before { background: rgb(255 255 255 / 0.4); }
   .btn-send.is-sending { cursor: progress; }
@@ -137,14 +137,11 @@
   .panel { @apply overflow-hidden rounded-lg border border-border bg-surface font-mono text-sm; }
   .panel-bar { @apply flex justify-between gap-4 border-b border-border px-4 py-2 font-mono text-[0.8125rem]; color: var(--tok-cmt); }
 
-  .contact-row { @apply flex min-h-14 items-center gap-3 py-2.5 sm:gap-4; transition: color 0.2s; }
-
   @media (hover: hover) {
     .btn-primary:hover { background: rgb(var(--color-primary) / 0.88); }
     .btn-ghost:hover, .icon-btn:hover { @apply border-primary text-primary; }
     .link:hover { text-decoration-color: currentColor; }
     .chip:not([aria-pressed="true"]):hover { @apply border-primary text-fg; }
-    .contact-row:hover { @apply text-primary; }
   }
 }
 
@@ -388,10 +385,37 @@
 .term-caret { @apply absolute left-0 top-1/2 bg-primary; width: 0.6ch; height: 1.3em; }
 .term-form button { @apply min-h-12 px-4 text-sm text-primary; }
 
-/* Tri vprašanja nad obrazcem. */
-.brief { @apply !mt-0 space-y-4 border-b border-border pb-6; }
-.brief > div { @apply grid gap-2; }
-@media (min-width: 640px) { .brief > div { grid-template-columns: 9.5rem 1fr; } .brief > div > span { @apply pt-2; } }
+/* ---------- Kontakt ---------- */
+.contact { @apply grid grid-cols-[minmax(0,1fr)] gap-10; }
+@media (min-width: 1024px) { .contact { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 4vw; } }
+.contact-row { @apply flex items-center gap-4 py-4; transition: color 0.2s; }
+.contact-icon { @apply flex h-12 w-12 shrink-0 items-center justify-center rounded-md bg-primary/10 text-primary; transition: background-color 0.2s, color 0.2s; }
+.contact-social { @apply w-full gap-1.5 px-1 text-[0.8125rem] sm:gap-2 sm:text-sm; }
+.contact-social svg { @apply h-4 w-4 shrink-0 sm:h-[1.125rem] sm:w-[1.125rem]; }
+.contact-form { @apply relative flex flex-col gap-6 rounded-lg border border-border bg-raised; padding: clamp(1.25rem, 2.4vw, 2.25rem); }
+.contact-form .label { @apply mb-2; }
+.contact-form textarea { @apply block; }
+.contact-form .btn-send { @apply min-h-[3.25rem] w-full text-base; }
+
+/* Storitve kot enake ploščice, ostali izbiri kot preklopnik. */
+.picks { @apply grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-2 2xl:grid-cols-4; }
+.picks button { @apply flex min-h-[5.75rem] flex-col items-start justify-between gap-3 rounded-md border border-border bg-surface p-3.5 text-left text-sm 2xl:text-[0.9375rem] font-medium leading-tight; transition: border-color 0.2s, background-color 0.2s, box-shadow 0.2s; }
+.picks svg { @apply text-muted; transition: color 0.2s; }
+.picks button[aria-pressed="true"] { @apply border-primary bg-primary/10; box-shadow: inset 0 0 0 1px rgb(var(--color-primary)); }
+.picks button[aria-pressed="true"] svg { @apply text-primary; }
+.segment { @apply flex gap-1 rounded-md border border-border bg-surface p-1; }
+.segment button { @apply min-h-10 flex-auto whitespace-nowrap rounded px-1 text-[0.8125rem] sm:text-sm font-medium leading-tight text-muted; transition: background-color 0.2s, color 0.2s; }
+.segment button[aria-pressed="true"] { @apply bg-primary text-primary-on; }
+
+/* Zahteva v živo zapolni prostor do dna obrazca. */
+.req { @apply hidden flex-1 flex-col lg:flex; }
+.req-body { @apply flex-1 px-4 py-4 text-[0.8125rem]; line-height: 1.7rem; overflow-wrap: anywhere; color: var(--tok-cmt); }
+.req-empty { opacity: 0.6; }
+@media (hover: hover) {
+  .contact-row:hover .contact-icon { @apply bg-primary text-primary-on; }
+  .picks button:hover { @apply border-primary; }
+  .segment button:not([aria-pressed="true"]):hover { @apply bg-primary/10 text-fg; }
+}
 
 /* ---------- QR koda v živo ---------- */
 .qr { @apply grid grid-cols-[minmax(0,1fr)] items-center gap-10; }

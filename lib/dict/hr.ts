@@ -98,6 +98,7 @@ export const hr: Dict = {
       when: { takoj: ["Što prije", "Rok: što prije."], mesec: ["U dva mjeseca", "Rok: u dva mjeseca."], kasneje: ["Nije hitno", "Rok: nije hitno."] },
       site: { ne: ["Još ne", "Još nemam stranicu."], da: ["Da", "Već imam stranicu."] },
     },
+    answer: "odgovor poslužitelja", waiting: "čeka klik",
     noAnswer: "nema odgovora",
     send: "Pošalji poruku", sending: "Šaljem …", sent: "Poslano", ok: "Poruka je poslana. Hvala!",
     errName: "Upiši svoje ime.", errEmail: "Upiši valjanu e-mail adresu.", errMsg: "Napiši barem kratku rečenicu.",

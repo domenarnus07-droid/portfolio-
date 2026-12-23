@@ -1,22 +1,22 @@
 // © 2026 Domen Arnuš. Vse pravice pridržane.
 "use client";
 
-// Kontakt: neposredne povezave in obrazec (pošlje na /api/contact prek Resend).
-import { useEffect, useRef, useState, type FormEvent } from "react";
+// Kontakt: neposredne povezave, zahteva v živo in obrazec (/api/contact, prek Resend).
+import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { BRIEF, BRIEF_KEYS, type Brief, type BriefKey } from "@/lib/brief";
 import type { Dict } from "@/lib/dict/sl";
 import { siteConfig } from "@/lib/siteConfig";
 import { useI18n } from "@/lib/i18n";
 import { onAsk } from "@/lib/prefill";
 import { Section } from "./Section";
-import { Check, GitHub, LinkedIn, Mail, Phone, WhatsApp } from "./icons";
+import { RequestPreview } from "./RequestPreview";
+import { Cart, Check, Chat, GitHub, LinkedIn, Mail, Page, Phone, WhatsApp, Wrench } from "./icons";
 
 type Status = "idle" | "sending" | "ok" | "limit" | "failed";
 type Field = "name" | "email" | "message";
 // Polnjenje gumba mora biti vidno tudi, ko strežnik odgovori takoj.
 const SHOW = 900;
-// Kratek opis kode HTTP; HTTP/2 ga ne pošilja več.
-const REASON: Record<number, string> = { 200: "OK", 400: "Bad Request", 429: "Too Many Requests", 500: "Internal Server Error", 502: "Bad Gateway" };
+const ICONS = { stran: <Page />, trgovina: <Cart />, vzdrzevanje: <Wrench />, drugo: <Chat /> };
 const EMPTY = { name: "", email: "", message: "", company: "" };
 
 // Izbire v stavkih, s katerimi se začne sporočilo.
@@ -102,9 +102,11 @@ export function Contact() {
   const direct = [
     { href: `mailto:${siteConfig.email}`, label: c.emailLabel, value: siteConfig.email, icon: <Mail /> },
     { href: siteConfig.phoneHref, label: c.phoneLabel, value: siteConfig.phone, icon: <Phone /> },
-    { href: siteConfig.whatsapp, label: "WhatsApp", value: siteConfig.phone, icon: <WhatsApp /> },
-    { href: siteConfig.social.linkedin, label: "LinkedIn", value: "Domen Arnuš", icon: <LinkedIn /> },
-    { href: siteConfig.social.github, label: "GitHub", value: "domenarnus07-droid", icon: <GitHub /> },
+  ];
+  const social = [
+    { href: siteConfig.whatsapp, label: "WhatsApp", icon: <WhatsApp /> },
+    { href: siteConfig.social.linkedin, label: "LinkedIn", icon: <LinkedIn /> },
+    { href: siteConfig.social.github, label: "GitHub", icon: <GitHub /> },
   ];
 
   const field = (name: Field) => ({
@@ -119,44 +121,59 @@ export function Contact() {
   const error = (name: Field) =>
     errors[name] && <p id={`c-${name}-err`} className="mt-1.5 text-sm text-danger">{errors[name]}</p>;
 
+  const choice = (key: BriefKey, className: string, icons?: Record<string, ReactNode>) => (
+    <div role="group" aria-labelledby={`b-${key}`}>
+      <span id={`b-${key}`} className="label">{c.brief.ask[key]}</span>
+      <div className={className}>
+        {BRIEF[key].map((v) => {
+          const on = ask.brief[key] === v;
+          return (
+            <button key={v} type="button" aria-pressed={on} onClick={() => choose({ ...ask.brief, [key]: on ? undefined : v })}>
+              {icons?.[v]}<span>{option(c.brief, key, v)[0]}</span>
+            </button>
+          );
+        })}
+      </div>
+    </div>
+  );
+
   return (
     <Section id="contact" title={c.title} desc={c.desc}>
-      <div className="grid grid-cols-[minmax(0,1fr)] gap-12 md:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)] lg:gap-[5vw]">
-        <ul className="divide-y divide-border self-start border-y border-border">
-          {direct.map((d) => (
-            <li key={d.label}>
-              <a href={d.href} className="contact-row" {...(d.href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
-                <span className="text-primary">{d.icon}</span>
-                <span className="w-[4.75rem] shrink-0 text-sm text-muted">{d.label}</span>
-                <span className="min-w-0 break-words font-medium">{d.value}</span>
-              </a>
-            </li>
-          ))}
-        </ul>
+      <div className="contact">
+        <div className="flex min-w-0 flex-col gap-6">
+          <ul className="border-t border-border">
+            {direct.map((d) => (
+              <li key={d.label} className="border-b border-border">
+                <a href={d.href} className="contact-row">
+                  <span className="contact-icon">{d.icon}</span>
+                  <span className="min-w-0">
+                    <span className="block text-sm text-muted">{d.label}</span>
+                    <span className="block break-words text-lg font-medium leading-snug sm:text-xl">{d.value}</span>
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
+          <ul className="grid grid-cols-3 gap-2 sm:gap-3">
+            {social.map((d) => (
+              <li key={d.label}>
+                <a href={d.href} target="_blank" rel="noopener noreferrer" className="btn btn-ghost contact-social">{d.icon} {d.label}</a>
+              </li>
+            ))}
+          </ul>
+          <RequestPreview brief={ask.brief} name={form.name} email={form.email} message={form.message} sending={status === "sending"} reply={reply} />
+        </div>
 
-        <form ref={formRef} onSubmit={submit} noValidate className="relative space-y-5">
+        <form ref={formRef} onSubmit={submit} noValidate className="contact-form">
           {/* Skrito polje: izpolnijo ga samo roboti. */}
           <input type="text" name="company" tabIndex={-1} autoComplete="off" aria-hidden="true"
             className="absolute -left-[9999px] h-0 w-0 opacity-0" value={form.company} onChange={(e) => set("company", e.target.value)} />
-          <div className="brief">
-            {BRIEF_KEYS.map((key) => (
-              <div key={key} role="group" aria-labelledby={`b-${key}`}>
-                <span id={`b-${key}`} className="text-sm font-medium">{c.brief.ask[key]}</span>
-                <div className="flex flex-wrap gap-2">
-                  {BRIEF[key].map((v) => {
-                    const on = ask.brief[key] === v;
-                    return (
-                      <button key={v} type="button" className="chip" aria-pressed={on}
-                        onClick={() => choose({ ...ask.brief, [key]: on ? undefined : v })}>
-                        {option(c.brief, key, v)[0]}
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
-            ))}
+          {choice("what", "picks", ICONS)}
+          <div className="grid gap-6 xl:grid-cols-[3fr_2fr]">
+            {choice("when", "segment")}
+            {choice("site", "segment")}
           </div>
-          <div className="grid gap-5 lg:grid-cols-2">
+          <div className="grid gap-6 sm:grid-cols-2">
             <div>
               <label htmlFor="c-name" className="label">{c.name}</label>
               <input type="text" autoComplete="name" maxLength={100} placeholder={c.namePh} {...field("name")} />
@@ -173,25 +190,18 @@ export function Contact() {
             <textarea rows={5} maxLength={5000} placeholder={c.messagePh} {...field("message")} />
             {error("message")}
           </div>
-          <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
+          <div>
             <button type="submit" aria-disabled={status === "sending"}
               className={`btn btn-primary btn-send ${status === "sending" ? "is-sending" : ""} ${sent ? "is-sent" : ""}`}>
               {sent ? <><Check /> {c.sent}</> : status === "sending" ? c.sending : c.send}
             </button>
-            {/* Prava zahteva: koda in čas prideta iz odgovora strežnika. */}
-            <p className="font-mono text-[0.8125rem] text-muted">
-              <span className="tok-key">POST</span> /api/contact{" "}
-              {reply && (reply.code
-                ? <><span className={reply.code === 200 ? "text-ok" : "text-danger"}>{reply.code} {REASON[reply.code]}</span> {reply.ms} ms</>
-                : <span className="text-danger">{c.noAnswer}</span>)}
-            </p>
-          </div>
-          <div role="status" className="text-sm font-medium">
-            {status === "ok" && <p className="text-ok">{c.ok}</p>}
-            {status === "limit" && <p className="text-danger">{c.errLimit}</p>}
-            {status === "failed" && (
-              <p className="text-danger">{c.errSend} <a className="underline" href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a>.</p>
-            )}
+            <div role="status" className="text-sm font-medium [&>p]:mt-4">
+              {status === "ok" && <p className="text-ok">{c.ok}</p>}
+              {status === "limit" && <p className="text-danger">{c.errLimit}</p>}
+              {status === "failed" && (
+                <p className="text-danger">{c.errSend} <a className="underline" href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a>.</p>
+              )}
+            </div>
           </div>
         </form>
       </div>
