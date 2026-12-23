@@ -4,6 +4,7 @@
 // Igrica v terminalu. Tipke: puščice ali WASD, na telefonu poteg s prstom, Esc konča.
 import { useEffect, useRef, useState, type CSSProperties, type PointerEvent } from "react";
 import { useI18n } from "@/lib/i18n";
+import { reducedMotion } from "@/lib/viewTransition";
 
 const H = 14;
 type Cell = [number, number];
@@ -31,6 +32,7 @@ export default function Snake({ onEnd }: { onEnd: (score: number) => void }) {
   const now = useRef(game);
   const moves = useRef<Cell[]>([]); // zavoji, ki še čakajo na svoj korak
   const heading = useRef<Cell>([1, 0]);
+  const running = useRef(false); // kača počaka na prvo tipko ali poteg
   const touch = useRef<Cell | null>(null);
   const end = useRef(onEnd);
   end.current = onEnd;
@@ -39,13 +41,17 @@ export default function Snake({ onEnd }: { onEnd: (score: number) => void }) {
     const last = moves.current[moves.current.length - 1] ?? heading.current;
     if (last[0] + next[0] === 0 && last[1] + next[1] === 0) return; // obrat vase ni mogoč
     if (!same(last, next) && moves.current.length < 3) moves.current.push(next);
+    running.current = true;
   }
 
   useEffect(() => {
     board.current?.focus({ preventScroll: true });
+    // Na telefonu je gumb pod poljem, zato polje najprej pride v celoti na zaslon.
+    const { top, bottom } = board.current!.getBoundingClientRect();
+    if (top < 90 || bottom > innerHeight) board.current!.scrollIntoView({ block: "center", behavior: reducedMotion() ? "auto" : "smooth" });
     let timer = setTimeout(function step() {
       const { snake, food, score } = now.current;
-      if (!document.hidden) {
+      if (running.current && !document.hidden) {
         heading.current = moves.current.shift() ?? heading.current;
         const head: Cell = [snake[0][0] + heading.current[0], snake[0][1] + heading.current[1]];
         const ate = same(head, food);
@@ -57,7 +63,7 @@ export default function Snake({ onEnd }: { onEnd: (score: number) => void }) {
         setGame(now.current);
       }
       timer = setTimeout(step, Math.max(75, 150 - now.current.score * 4));
-    }, 500);
+    }, 150);
     return () => clearTimeout(timer);
   }, [W]);
 
