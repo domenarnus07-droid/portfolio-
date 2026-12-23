@@ -5,6 +5,7 @@
 // pa se osvetli v barvah urejevalnika. Besedilo se nariše enkrat,
 // potem se premika samo okno z mehkim robom.
 import { useEffect, useRef } from "react";
+import { onTheme } from "@/lib/onTheme";
 import { tokens } from "@/lib/tokens";
 import { reducedMotion } from "@/lib/viewTransition";
 
@@ -115,7 +116,7 @@ export function CodeField() {
     };
 
     const resize = new ResizeObserver(paint);
-    const theme = new MutationObserver(paint);
+    let stopTheme = () => {};
     let alive = true;
     Promise.all([
       fetch("/koda.txt").then((r) => (r.ok ? r.text() : "")),
@@ -125,7 +126,7 @@ export function CodeField() {
       if (!alive || !text) return;
       code = text;
       resize.observe(el);
-      theme.observe(document.documentElement, { attributeFilter: ["class", "data-accent"] });
+      stopTheme = onTheme(paint);
       el.classList.add("is-on");
       rest();
       if (reducedMotion()) return;
@@ -136,7 +137,7 @@ export function CodeField() {
       alive = false;
       cancelAnimationFrame(frame);
       resize.disconnect();
-      theme.disconnect();
+      stopTheme();
       area.removeEventListener("pointermove", follow);
     };
   }, []);

@@ -19,9 +19,24 @@ export function MockWindow({ address, label, children }: { address: string; labe
   const px = Math.round(PHONE + ((size - MIN) / (100 - MIN)) * (DESKTOP - PHONE));
 
   useSeen(box, () => {
-    if (touched.current) return;
-    const timers = [[600, 62], [1500, MIN], [3100, 100]].map(([ms, to]) => setTimeout(() => { if (!touched.current) setSize(to); }, ms));
-    return () => timers.forEach(clearTimeout);
+    // Prikaz počaka, da se drsenje ustavi; kdor gre samo mimo, ga ne sproži.
+    let timer: ReturnType<typeof setTimeout>;
+    let last = NaN;
+    const go = (steps: [number, number][]) => {
+      const [[to, wait], ...rest] = steps;
+      if (touched.current) return;
+      setSize(to);
+      if (rest.length) timer = setTimeout(go, wait, rest);
+    };
+    const still = () => {
+      const r = box.current!.getBoundingClientRect();
+      if (r.bottom < 0 || r.top > innerHeight) return;
+      if (scrollY === last) return go([[62, 900], [MIN, 1600], [100, 0]]);
+      last = scrollY;
+      timer = setTimeout(still, 400);
+    };
+    still();
+    return () => clearTimeout(timer);
   }, 0.9);
 
   function move(e: PointerEvent) {
@@ -44,10 +59,12 @@ export function MockWindow({ address, label, children }: { address: string; labe
         <p className="builder-bar"><i /><i /><i />{size > 48 && <span>{address}</span>}<b>{px} px</b></p>
         {children}
       </div>
-      <span role="slider" tabIndex={0} aria-label={label} aria-valuemin={PHONE} aria-valuemax={DESKTOP} aria-valuenow={px} aria-valuetext={`${px} px`}
-        className="builder-edge" title={label} onKeyDown={key}
-        onPointerDown={(e) => { touched.current = true; e.currentTarget.setPointerCapture(e.pointerId); setDragging(true); }}
-        onPointerMove={move} onPointerUp={drop} onPointerCancel={drop}><Drag /></span>
+      <div className="builder-rail">
+        <span role="slider" tabIndex={0} aria-label={label} aria-valuemin={PHONE} aria-valuemax={DESKTOP} aria-valuenow={px} aria-valuetext={`${px} px`}
+          className="builder-edge" title={label} onKeyDown={key}
+          onPointerDown={(e) => { touched.current = true; e.currentTarget.setPointerCapture(e.pointerId); setDragging(true); }}
+          onPointerMove={move} onPointerUp={drop} onPointerCancel={drop}><Drag /></span>
+      </div>
     </div>
   );
 }

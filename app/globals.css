@@ -213,9 +213,9 @@ html:not(.dark) .logo-2 { fill: color-mix(in srgb, rgb(var(--color-primary)) 80%
 /* ---------- Gradnja strani ob prvem odprtju ---------- */
 /* ::after prekrije element: najprej se narišejo robovi, nato se odgrne vsebina.
    ::before je ime dela. Vrstni red določa --b (lib/build.ts), skupaj 3 s. */
-.building { --edge-line: linear-gradient(rgb(var(--color-primary) / 0.7) 0 0); }
 .building [data-build] { position: relative; --draw: calc(var(--b) * 60ms); --fill: calc(1.45s + var(--b) * 90ms); }
 .building [data-build]::after {
+  --edge-line: linear-gradient(rgb(var(--color-primary) / 0.7) 0 0);
   content: ""; @apply pointer-events-none absolute -inset-1 z-10;
   background: var(--edge-line) 0 0 no-repeat, var(--edge-line) 100% 0 no-repeat, var(--edge-line) 100% 100% no-repeat, var(--edge-line) 0 100% no-repeat, rgb(var(--build-bg, var(--color-bg)));
   background-size: 0 1px, 1px 0, 0 1px, 1px 0, auto;
@@ -547,16 +547,18 @@ html:not(.dark) .logo-2 { fill: color-mix(in srgb, rgb(var(--color-primary)) 80%
 @media (max-width: 1023px) { .builder-view { @apply order-first; } }
 @media (max-width: 639px) and (min-height: 640px), (max-width: 1023px) and (min-height: 940px) { .builder-view { @apply sticky z-10 self-start; top: 4.5rem; } .builder-form * { scroll-margin-top: 24rem; } }
 .builder-screen, .builder-phone { @apply relative flex flex-col overflow-hidden; box-shadow: 0 0 0 1px rgb(var(--color-border)), 0 18px 40px -18px rgb(0 0 0 / 0.55); }
-.builder-window { @apply relative min-w-0; aspect-ratio: 16 / 11.4; }
-.builder-screen { @apply h-full rounded-lg bg-raised; width: var(--w); }
-/* Prijemalo na desnem robu okna. */
-.builder-edge { @apply absolute top-1/2 z-10 flex items-center justify-center rounded-full bg-white; left: var(--w); width: clamp(1.25rem, 2.4vw, 2.25rem); aspect-ratio: 1; translate: -50% -50%; color: #0f172a; cursor: ew-resize; touch-action: none; box-shadow: 0 2px 10px rgb(0 0 0 / 0.45); }
+.builder-window { @apply relative min-w-0; aspect-ratio: 16 / 11.4; contain: layout size; }
+/* Med vlečenjem se na novo postavi samo okno, ne vsa stran. */
+.builder-screen { @apply h-full rounded-lg bg-raised; width: var(--w); contain: strict; }
+/* Prijemalo na desnem robu okna. Tirnica se premika s transform, brez nove postavitve. */
+.builder-rail { @apply pointer-events-none absolute inset-0 z-10; transform: translateX(calc(var(--w) - 100%)); }
+.builder-edge { @apply pointer-events-auto absolute left-full top-1/2 flex items-center justify-center rounded-full bg-white; width: clamp(1.25rem, 2.4vw, 2.25rem); aspect-ratio: 1; translate: -50% -50%; color: #0f172a; cursor: ew-resize; touch-action: none; box-shadow: 0 2px 10px rgb(0 0 0 / 0.45); }
 .builder-edge::after { content: ""; @apply absolute; inset: -0.75rem; }
 .builder-edge svg { width: 60%; height: 60%; }
 .builder-edge:focus-visible { outline: 3px solid rgb(var(--color-primary)); outline-offset: 2px; }
 @media (prefers-reduced-motion: no-preference) {
   .builder-window:not(.is-dragging) .builder-screen { transition: width 0.8s var(--ease-move); }
-  .builder-window:not(.is-dragging) .builder-edge { transition: left 0.8s var(--ease-move); }
+  .builder-window:not(.is-dragging) .builder-rail { transition: transform 0.8s var(--ease-move); }
 }
 @media (min-width: 1024px) and (max-width: 1439px) { .builder-stage { grid-template-columns: 1.6fr 0.62fr; padding-inline: 1.25rem; } .builder-window { aspect-ratio: 16 / 13.5; } }
 @media (min-width: 1440px) and (max-width: 1599px) { .builder-stage { @apply content-stretch; grid-template-columns: 1.6fr 0.56fr; } .builder-window { @apply aspect-auto; } }
@@ -762,6 +764,7 @@ li.is-bad .check-mark { @apply text-danger; }
 .race-banner i:last-child { background: rgb(var(--color-primary)); }
 .race-progress { @apply absolute inset-x-0 bottom-0 h-1 bg-primary; transform-origin: left; }
 .is-first .race-progress { background: rgb(var(--color-ok)); }
+.race-lane { contain: layout style; }
 .race-result { @apply mt-3 flex flex-wrap items-center gap-x-3 gap-y-0.5 text-muted; }
 .race-result b { @apply text-3xl font-semibold tabular-nums text-fg sm:text-5xl; font-stretch: 110%; letter-spacing: -0.02em; }
 .race-result svg { @apply h-6 w-6 text-ok sm:h-8 sm:w-8; }

@@ -32,8 +32,9 @@ export function I18nProvider({ lang, dict, children }: { lang: Lang; dict: Dict;
   useEffect(() => {
     loaded[lang] ??= dict;
     let current = true;
+    // Isti jezik ne spremeni ničesar, zato se stran ob odpiranju ne izriše dvakrat.
     // Prehod počaka, da so vsi deli strani pripravljeni, sicer React katerega izriše na novo.
-    void get(wanted).then((t) => { if (current) startTransition(() => setState({ lang: wanted, t })); }, () => {});
+    void get(wanted).then((t) => { if (current) startTransition(() => setState((s) => (s.lang === wanted && s.t === t ? s : { lang: wanted, t }))); }, () => {});
     return () => { current = false; };
   }, [lang, dict, wanted]);
 
