@@ -59,12 +59,12 @@ export function ProjectTile({ project }: { project: Project }) {
         className={`tile-shots ${pan ? "is-pan" : ""}`} style={{ "--pan": `${seconds}s` } as CSSProperties}>
         <span id={imageId} className="tile-screen">
           <XRay id={project.id}>
-            <Img src={project.wide} alt="" sizes="(max-width: 1024px) 92vw, 48vw" className="only-hover" />
-            <Img src={long.src} alt="" kind="long" width={long.w} height={long.h} sizes="92vw" className="only-touch" />
+            <Img src={project.wide} alt="" sizes="(max-width: 1023px) 70vw, (max-width: 1279px) 45vw, 37vw" className="only-hover" />
+            <Img src={long.src} alt="" kind="long" width={long.w} height={long.h} sizes="70vw" className="only-touch" />
           </XRay>
         </span>
         <span className={`tile-phone ${out ? "is-out" : ""}`}>
-          <Img src={project.phone} alt="" kind="phone" sizes="(max-width: 1024px) 24vw, 15vw" />
+          <Img src={project.phone} alt="" kind="phone" sizes="(max-width: 1023px) 21vw, 13vw" />
         </span>
       </TransitionLink>
     </article>

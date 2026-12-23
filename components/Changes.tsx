@@ -37,7 +37,6 @@ export function Changes({ commits }: { commits: Commit[] }) {
   const [log, setLog] = useState(false);
   useSeen(list, () => setLog(true), 0.4);
   if (!commits.length) return null;
-  const date = new Intl.DateTimeFormat(lang, { day: "numeric", month: "numeric", year: "numeric", timeZone: "Europe/Ljubljana" });
 
   return (
     <Section id="changes" title={t.changes.title} desc={t.changes.desc} split>
@@ -49,7 +48,7 @@ export function Changes({ commits }: { commits: Commit[] }) {
             </a>
             <span className="commit-text" title={c.message}>{c.title}</span>
             <span className="commit-repo">{c.repo}</span>
-            <time dateTime={c.date} suppressHydrationWarning>{date.format(new Date(c.date))}</time>
+            <time dateTime={c.date}>{c.day[lang]}</time>
           </li>
         ))}
       </ul>

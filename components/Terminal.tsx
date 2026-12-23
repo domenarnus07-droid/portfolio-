@@ -10,8 +10,8 @@ import { siteConfig } from "@/lib/siteConfig";
 import { useI18n } from "@/lib/i18n";
 import { plain } from "@/lib/text";
 import { useGo } from "@/lib/useGo";
+import { switchTheme } from "@/lib/theme";
 import { useSeen } from "@/lib/useSeen";
-import { useThemeSwitch } from "./ThemeToggle";
 
 type Cmd = "help" | "projects" | "skills" | "services" | "about" | "contact" | "open" | "theme" | "clear";
 type Entry = { id: number; input: string; output: ReactNode };
@@ -31,7 +31,6 @@ const ALIASES: Record<string, Cmd> = {
 export function Terminal() {
   const { t } = useI18n();
   const go = useGo();
-  const switchTheme = useThemeSwitch();
   const [log, setLog] = useState<Entry[]>([]);
   const [value, setValue] = useState("");
   const [past, setPast] = useState<string[]>([]);

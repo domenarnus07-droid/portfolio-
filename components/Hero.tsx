@@ -81,14 +81,14 @@ export function Hero() {
             <div {...build(9, "Laptop")} className="device laptop"><div className="screen">
               {shown.map((p) => (
                 <Img key={p.id} src={p.cover} alt="" priority={p.id === projects[0].id}
-                  sizes="(max-width: 1024px) 76vw, 44vw"
+                  sizes="(max-width: 1023px) 70vw, (max-width: 1279px) 40vw, 34vw"
                   className={`device-shot ${p.id === current.id ? "is-on" : ""}`} />
               ))}
             </div><span className="laptop-base" /></div>
             <div {...build(11, "Phone")} className="device phone"><div className="screen">
               {shown.map((p) => (
                 <Img key={p.id} src={p.phone} alt="" kind="phone" priority={p.id === projects[0].id}
-                  sizes="(max-width: 1024px) 18vw, 10vw"
+                  sizes="(max-width: 1023px) 16vw, 9vw"
                   className={`device-shot ${p.id === current.id ? "is-on" : ""}`} />
               ))}
             </div></div>

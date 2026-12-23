@@ -215,6 +215,9 @@
 .tok-var { color: var(--tok-var); }
 .tok-str { color: var(--tok-str); }
 
+/* Dokler se stran nalaga, brskalnik računa samo tisto, kar je na zaslonu. */
+.opening .band { content-visibility: auto; contain-intrinsic-size: auto 50rem; }
+
 /* ---------- Vrh strani ---------- */
 .hero { @apply relative scroll-mt-16 overflow-hidden border-b border-border; --pad: clamp(1.25rem, 4vw, 6rem); }
 .hero-text { padding: 3rem var(--pad) 2.5rem; }

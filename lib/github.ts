@@ -2,9 +2,19 @@
 // Zadnji commiti iz javnih repozitorijev, prebrani na strežniku. Vir je javni
 // Atom feed, ker ima API brez prijave prenizko omejitev za skupne strežnike.
 import { projects } from "@/data/projects";
+import type { Lang } from "./i18n";
 import { siteConfig } from "./siteConfig";
 
-export type Commit = { sha: string; title: string; message: string; repo: string; date: string; url: string };
+export type Commit = { sha: string; title: string; message: string; repo: string; date: string; day: Record<Lang, string>; url: string };
+
+// Datum se oblikuje tu, ker je Intl v brskalniku med odpiranjem strani počasen.
+const format = (lang: Lang) =>
+  new Intl.DateTimeFormat(lang, { day: "numeric", month: "numeric", year: "numeric", timeZone: "Europe/Ljubljana" });
+const FORMATS = { sl: format("sl"), en: format("en"), hr: format("hr") };
+function day(date: string): Commit["day"] {
+  const d = new Date(date);
+  return { sl: FORMATS.sl.format(d), en: FORMATS.en.format(d), hr: FORMATS.hr.format(d) };
+}
 
 const ENTITIES: Record<string, string> = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'" };
 const decode = (s: string) =>
@@ -33,7 +43,7 @@ async function fromRepo(url: string): Promise<Commit[]> {
     if (!sha || !text || !date) return [];
     const message = decode(text).trim();
     // Združitve vej obiskovalcu ne povedo ničesar.
-    return message.startsWith("Merge ") ? [] : [{ sha, title: headline(message), message, repo, date, url: `${url}/commit/${sha}` }];
+    return message.startsWith("Merge ") ? [] : [{ sha, title: headline(message), message, repo, date, day: day(date), url: `${url}/commit/${sha}` }];
   });
 }
 

@@ -2,7 +2,7 @@
 
 Osebna developer portfolio stran (vizitka) z predstavitvijo projektov.
 
-Zgrajeno z **Next.js (App Router)**, **TypeScript**, **Tailwind CSS** in **next-themes** (temni/svetli način). Animacije so v CSS, brez dodatne knjižnice. Pisavi **Mona Sans** in **IBM Plex Mono** sta skrajšani na znake, ki jih stran rabi (`app/fonts`, licenca OFL). Slike gredo skozi `components/Img.tsx`, okras se naloži po prikazu (`components/AfterLoad.tsx`). Kontaktni obrazec pošilja e-pošto prek **Resend**.
+Zgrajeno z **Next.js (App Router)**, **TypeScript** in **Tailwind CSS**. Animacije so v CSS, brez dodatne knjižnice. Pisavi **Mona Sans** in **IBM Plex Mono** sta skrajšani na znake, ki jih stran rabi (`app/fonts`, licenca OFL). Slike gredo skozi `components/Img.tsx`, okras se naloži po prikazu (`components/AfterLoad.tsx`). Kontaktni obrazec pošilja e-pošto prek **Resend**.
 
 ## Funkcije
 - Računalnik in telefon na vrhu, na katerih se menjajo posnetki pravih projektov

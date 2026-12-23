@@ -3,27 +3,22 @@
 
 // Koda na vrhu strani, ki res deluje: klik na projekt ga pokaže na zaslonu,
 // tema in barva pa spremenita celo stran.
-import { useEffect, useState } from "react";
-import { useTheme } from "next-themes";
 import { projects } from "@/data/projects";
 import { build } from "@/lib/build";
 import { ACCENTS, setAccent, useAccent } from "@/lib/accent";
 import { useI18n } from "@/lib/i18n";
-import { useThemeSwitch } from "./ThemeToggle";
+import { switchTheme, useTheme } from "@/lib/theme";
 import { UpDown } from "./icons";
 
 export function HeroCode({ active, running, onPick }: { active: number; running: boolean; onPick: (i: number) => void }) {
   const { t } = useI18n();
   const c = t.hero.code;
-  const { resolvedTheme } = useTheme();
-  const switchTheme = useThemeSwitch();
+  const theme = useTheme();
   const accent = useAccent();
-  const [mounted, setMounted] = useState(false);
-  useEffect(() => setMounted(true), []);
 
   const key = (name: string) => <><span className="tok-key">const</span> <span className="tok-var">{name}</span> = </>;
   const values = [
-    { name: c.theme, value: mounted && resolvedTheme === "light" ? c.light : c.dark, change: switchTheme },
+    { name: c.theme, value: theme === "light" ? c.light : c.dark, change: switchTheme },
     { name: c.color, value: c.colors[accent], change: () => setAccent(ACCENTS[(ACCENTS.indexOf(accent) + 1) % ACCENTS.length]) },
   ];
 
