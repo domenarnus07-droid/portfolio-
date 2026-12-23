@@ -1,3 +1,4 @@
+// © 2026 Domen Arnuš. Vse pravice pridržane.
 "use client";
 
 // Ponudba brez cen. "Povprašaj" pripravi prvi stavek v kontaktnem obrazcu.

@@ -1,3 +1,4 @@
+// © 2026 Domen Arnuš. Vse pravice pridržane.
 "use client";
 
 // Kontakt: neposredne povezave in obrazec (pošlje na /api/contact prek Resend).

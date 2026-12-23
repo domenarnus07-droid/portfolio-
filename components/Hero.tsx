@@ -1,3 +1,4 @@
+// © 2026 Domen Arnuš. Vse pravice pridržane.
 "use client";
 
 // Vrh strani: predstavitev s kodo (HeroCode) + računalnik in telefon, na katerih se menjajo

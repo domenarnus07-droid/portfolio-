@@ -1,3 +1,4 @@
+// © 2026 Domen Arnuš. Vse pravice pridržane.
 "use client";
 
 // Poudarjena barva strani. Zapisana je na <html data-accent> (nastavi jo že

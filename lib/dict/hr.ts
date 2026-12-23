@@ -1,3 +1,4 @@
+// © 2026 Domen Arnuš. Vse pravice pridržane.
 import type { Dict } from "./sl";
 
 export const hr: Dict = {
@@ -90,7 +91,7 @@ export const hr: Dict = {
   },
   changes: { title: "Zadnje promjene", desc: "Zadnji commiti iz mojih javnih repozitorija na GitHubu." },
   build: { loaded: "Učitano za" },
-  footer: { source: "Kod ove stranice", top: "Na vrh" },
+  footer: { rights: "Sva prava pridržana.", source: "Kod ove stranice", top: "Na vrh" },
   notFound: { title: "Ova stranica ne postoji", text: "Poveznica je pogrešna ili je stranica uklonjena.", back: "Na početnu stranicu" },
   items: {
     "elektro-novateh": {

@@ -1,3 +1,4 @@
+// © 2026 Domen Arnuš. Vse pravice pridržane.
 // Podatki o projektih, ki so enaki v vseh jezikih. Besedila (opis, zgodba,
 // napisi pod slikami) so v lib/dict/*.ts pod ključem "items".
 // Prazna povezava ("") pomeni, da se gumb ne prikaže.

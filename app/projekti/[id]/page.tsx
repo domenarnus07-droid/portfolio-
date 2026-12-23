@@ -1,3 +1,4 @@
+// © 2026 Domen Arnuš. Vse pravice pridržane.
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ProjectStory } from "@/components/ProjectStory";

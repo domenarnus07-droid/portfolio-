@@ -1,3 +1,4 @@
+// © 2026 Domen Arnuš. Vse pravice pridržane.
 "use client";
 
 // Povezava z mehkim prehodom med stranmi. "morph" da sliki v povezavi ime,

@@ -1,3 +1,4 @@
+// © 2026 Domen Arnuš. Vse pravice pridržane.
 "use client";
 
 // Mali terminal: obiskovalec vpiše ukaz (ali ga izbere) in dobi odgovor.

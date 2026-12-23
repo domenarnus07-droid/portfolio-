@@ -1,3 +1,4 @@
+// © 2026 Domen Arnuš. Vse pravice pridržane.
 "use client";
 
 // Premik na drugo stran z mehkim prehodom ali na razdelek iste strani.

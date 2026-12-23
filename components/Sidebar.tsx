@@ -1,3 +1,4 @@
+// © 2026 Domen Arnuš. Vse pravice pridržane.
 "use client";
 
 // Stranski stolpec na širokem zaslonu: logotip, drevo datotek, jezik, tema.

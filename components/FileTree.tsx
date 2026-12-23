@@ -1,3 +1,4 @@
+// © 2026 Domen Arnuš. Vse pravice pridržane.
 "use client";
 
 // Navigacija kot drevo datotek: razdelki prve strani in strani projektov.

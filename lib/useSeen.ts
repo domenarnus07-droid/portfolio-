@@ -1,3 +1,4 @@
+// © 2026 Domen Arnuš. Vse pravice pridržane.
 "use client";
 
 // Enkrat pokliče "start", ko je element dovolj viden. Animacije, ki se sprožijo

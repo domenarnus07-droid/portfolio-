@@ -1,3 +1,4 @@
+// © 2026 Domen Arnuš. Vse pravice pridržane.
 "use client";
 
 // Zadnji commiti z GitHuba. Podatke pripravi strežnik (lib/github.ts).

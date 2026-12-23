@@ -1,3 +1,4 @@
+// © 2026 Domen Arnuš. Vse pravice pridržane.
 "use client";
 
 // Ostali projekti, vsak v svoji vrstici z enako velikimi slikami.

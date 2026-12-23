@@ -1,3 +1,4 @@
+// © 2026 Domen Arnuš. Vse pravice pridržane.
 // Posnetek projekta v več pripravljenih velikostih (scripts/images.js). Brskalnik
 // sam izbere pravo iz srcset, zato ni treba ne JavaScripta ne obdelave na strežniku.
 import { preload } from "react-dom";

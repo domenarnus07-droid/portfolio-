@@ -1,3 +1,4 @@
+// © 2026 Domen Arnuš. Vse pravice pridržane.
 "use client";
 
 // Git veja ob levem robu prve strani: glavna črta teče od vrha do dna, projekti

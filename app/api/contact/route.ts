@@ -1,3 +1,4 @@
+// © 2026 Domen Arnuš. Vse pravice pridržane.
 // Kontaktni obrazec: pošlje e-pošto prek Resend.
 // Okoljski spremenljivki: RESEND_API_KEY in CONTACT_TO (prejemnik).
 import { NextResponse } from "next/server";

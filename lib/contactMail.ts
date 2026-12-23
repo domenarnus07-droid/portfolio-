@@ -1,3 +1,4 @@
+// © 2026 Domen Arnuš. Vse pravice pridržane.
 // E-pošta, ki jo Domen dobi ob sporočilu iz obrazca. Poštni programi ne poznajo
 // sodobnega CSS, zato je postavitev v tabelah, slog pa v vsaki oznaki posebej.
 import { siteConfig } from "./siteConfig";

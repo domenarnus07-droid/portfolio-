@@ -1,3 +1,4 @@
+// © 2026 Domen Arnuš. Vse pravice pridržane.
 "use client";
 
 // Stran projekta kot zgodba: izhodišče, kaj sem naredil, rezultat.

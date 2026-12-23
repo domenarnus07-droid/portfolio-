@@ -1,3 +1,4 @@
+// © 2026 Domen Arnuš. Vse pravice pridržane.
 "use client";
 
 // Okras se naloži šele, ko je stran že prikazana, da ne upočasni odpiranja.

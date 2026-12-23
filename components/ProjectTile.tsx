@@ -1,3 +1,4 @@
+// © 2026 Domen Arnuš. Vse pravice pridržane.
 "use client";
 
 // Vrstica projekta: besedilo, ob njem enako visoka posnetka računalnika in telefona.

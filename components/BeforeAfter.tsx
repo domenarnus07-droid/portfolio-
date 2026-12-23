@@ -1,3 +1,4 @@
+// © 2026 Domen Arnuš. Vse pravice pridržane.
 "use client";
 
 // Drsnik prej/potem, podpisan kot sprememba v gitu (- staro, + novo). Osnova je <input type="range">, zato deluje z miško,

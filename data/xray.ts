@@ -1,3 +1,4 @@
+// © 2026 Domen Arnuš. Vse pravice pridržane.
 // Kratki izseki prave kode projektov za rentgen (components/XRay.tsx), kakršno
 // dobi vsak obiskovalec v brskalniku. Po vrsti: vrh, sredina in dno posnetka.
 import type { ProjectId } from "./projects";

@@ -1,3 +1,4 @@
+// © 2026 Domen Arnuš. Vse pravice pridržane.
 "use client";
 
 // Preklop med temno in svetlo temo s prehodom, ki novo temo izpiše po vrsticah.

@@ -1,3 +1,4 @@
+// © 2026 Domen Arnuš. Vse pravice pridržane.
 "use client";
 
 import { siteConfig } from "@/lib/siteConfig";
@@ -10,7 +11,7 @@ export function Footer() {
   return (
     <footer className="border-t border-border">
       <div className="container-px flex flex-wrap items-center justify-between gap-x-8 gap-y-4 py-5 text-sm text-muted">
-        <p>© {new Date().getFullYear()} {siteConfig.name}</p>
+        <p>© {new Date().getFullYear()} {siteConfig.name}. {t.footer.rights}</p>
         {/* Na širokem zaslonu je to že v stranskem stolpcu. */}
         <div className="order-last w-full sm:order-none sm:w-auto xl:hidden"><BuildInfo /></div>
         <a href="#top" className="inline-flex min-h-11 items-center gap-1.5 hover:text-fg">{t.footer.top} <Up /></a>

@@ -1,3 +1,4 @@
+// © 2026 Domen Arnuš. Vse pravice pridržane.
 // Poveže ponudbo s kontaktnim obrazcem, ne da bi si delila stanje.
 const EVENT = "contact:prefill";
 

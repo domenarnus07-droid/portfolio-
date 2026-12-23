@@ -1,3 +1,4 @@
+// © 2026 Domen Arnuš. Vse pravice pridržane.
 // Oznaka zadnje spremembe za nogo strani. Na Vercelu pride iz okolja, drugje iz gita.
 function commit() {
   if (process.env.VERCEL_GIT_COMMIT_SHA) return process.env.VERCEL_GIT_COMMIT_SHA;

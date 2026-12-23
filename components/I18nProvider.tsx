@@ -1,3 +1,4 @@
+// © 2026 Domen Arnuš. Vse pravice pridržane.
 "use client";
 
 // Slovenščina je v osnovnem paketu, angleščina in hrvaščina se naložita šele,

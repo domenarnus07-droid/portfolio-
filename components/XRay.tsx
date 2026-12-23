@@ -1,3 +1,4 @@
+// © 2026 Domen Arnuš. Vse pravice pridržane.
 "use client";
 
 // Rentgen: krog pod miško pokaže nekaj vrstic prave kode tistega dela strani,

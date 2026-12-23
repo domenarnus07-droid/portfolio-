@@ -1,3 +1,4 @@
+// © 2026 Domen Arnuš. Vse pravice pridržane.
 // Slovenska besedila (privzeti jezik). Oblika te datoteke določa tip za ostale jezike.
 export const sl = {
   nav: { changes: "Spremembe", home: "Domov", projects: "Projekti", services: "Ponudba", about: "O meni", contact: "Kontakt", main: "Glavna navigacija", open: "Odpri meni", close: "Zapri meni", skip: "Preskoči na vsebino", language: "Jezik", toLight: "Preklopi na svetlo temo", toDark: "Preklopi na temno temo" },
@@ -89,7 +90,7 @@ export const sl = {
   },
   changes: { title: "Zadnje spremembe", desc: "Zadnji commiti iz mojih javnih repozitorijev na GitHubu." },
   build: { loaded: "Naloženo v" },
-  footer: { source: "Koda te strani", top: "Na vrh" },
+  footer: { rights: "Vse pravice pridržane.", source: "Koda te strani", top: "Na vrh" },
   notFound: { title: "Te strani ni", text: "Povezava je napačna ali pa je stran umaknjena.", back: "Na prvo stran" },
   items: {
     "elektro-novateh": {

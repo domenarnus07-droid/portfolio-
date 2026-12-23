@@ -1,3 +1,4 @@
+// © 2026 Domen Arnuš. Vse pravice pridržane.
 // Razdelek strani z naslovom. "split" postavi naslov levo in vsebino desno.
 // Vsebina se ob prihodu v vidno polje mehko pokaže (PageEffects, [data-reveal]).
 import type { ReactNode } from "react";

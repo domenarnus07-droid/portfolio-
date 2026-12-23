@@ -1,3 +1,4 @@
+// © 2026 Domen Arnuš. Vse pravice pridržane.
 "use client";
 
 // Različica kode in dejanski čas, v katerem se je stran naložila obiskovalcu.

@@ -1,3 +1,4 @@
+# © 2026 Domen Arnuš. Vse pravice pridržane.
 # --- 1. Faza: namestitev odvisnosti ---
 FROM node:20-alpine AS deps
 WORKDIR /app

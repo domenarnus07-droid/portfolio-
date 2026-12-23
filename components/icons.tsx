@@ -1,3 +1,4 @@
+// © 2026 Domen Arnuš. Vse pravice pridržane.
 // Ikone v eni datoteki, vse iste velikosti in debeline.
 import type { SVGProps } from "react";
 

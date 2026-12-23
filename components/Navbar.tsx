@@ -1,3 +1,4 @@
+// © 2026 Domen Arnuš. Vse pravice pridržane.
 "use client";
 
 // Glava na telefonu in tablici. Na širokem zaslonu je vse v stranskem stolpcu.

@@ -1,3 +1,4 @@
+// © 2026 Domen Arnuš. Vse pravice pridržane.
 "use client";
 
 import { LANGS, useI18n } from "@/lib/i18n";

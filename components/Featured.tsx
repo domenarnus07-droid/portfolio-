@@ -1,3 +1,4 @@
+// © 2026 Domen Arnuš. Vse pravice pridržane.
 "use client";
 
 // Glavni projekt: Elektro Novateh s primerjavo stare in nove strani.

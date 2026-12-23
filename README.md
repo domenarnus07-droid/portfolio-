@@ -86,4 +86,4 @@ scripts/dev.js    # razvojni zagon z banerjem
 ```
 
 ---
-© Domen Arnuš
+© 2026 Domen Arnuš. Vse pravice pridržane, pogoji so v datoteki [LICENSE](LICENSE).

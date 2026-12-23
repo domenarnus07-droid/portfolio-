@@ -1,3 +1,4 @@
+// © 2026 Domen Arnuš. Vse pravice pridržane.
 "use client";
 
 // Posnetki projekta z napisi. Klik odpre povečavo v elementu <dialog>

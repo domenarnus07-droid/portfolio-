@@ -1,3 +1,4 @@
+// © 2026 Domen Arnuš. Vse pravice pridržane.
 "use client";
 
 // Večjezičnost (SL / EN / HR): besedila za komponente. Napolni jih

@@ -1,3 +1,4 @@
+// © 2026 Domen Arnuš. Vse pravice pridržane.
 "use client";
 
 // Ovoj okoli next-themes. Privzeto temni način, brez "flasha"

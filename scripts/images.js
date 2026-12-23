@@ -1,3 +1,4 @@
+// © 2026 Domen Arnuš. Vse pravice pridržane.
 // Pripravi manjše različice posnetkov v public/projects (npm run images).
 // Poženi po vsaki dodani ali zamenjani sliki. Brskalnik nato sam izbere pravo
 // velikost (components/Img.tsx), strežnik pa slik ne obdeluje med obiskom.

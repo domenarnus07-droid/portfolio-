@@ -1,3 +1,4 @@
+// © 2026 Domen Arnuš. Vse pravice pridržane.
 // Osrednja konfiguracija strani: podatki, ki so enaki v vseh jezikih.
 export const siteConfig = {
   name: "Domen Arnuš",

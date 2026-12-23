@@ -1,3 +1,4 @@
+// © 2026 Domen Arnuš. Vse pravice pridržane.
 import type { Dict } from "./sl";
 
 export const en: Dict = {
@@ -90,7 +91,7 @@ export const en: Dict = {
   },
   changes: { title: "Latest changes", desc: "The latest commits from my public GitHub repositories." },
   build: { loaded: "Loaded in" },
-  footer: { source: "Source of this site", top: "To top" },
+  footer: { rights: "All rights reserved.", source: "Source of this site", top: "To top" },
   notFound: { title: "This page doesn't exist", text: "The link is wrong or the page was removed.", back: "Go to the home page" },
   items: {
     "elektro-novateh": {

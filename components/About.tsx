@@ -1,3 +1,4 @@
+// © 2026 Domen Arnuš. Vse pravice pridržane.
 "use client";
 
 // O meni, znanje po skupinah (brez odstotkov) in terminal.

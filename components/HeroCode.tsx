@@ -1,3 +1,4 @@
+// © 2026 Domen Arnuš. Vse pravice pridržane.
 "use client";
 
 // Koda na vrhu strani, ki res deluje: klik na projekt ga pokaže na zaslonu,

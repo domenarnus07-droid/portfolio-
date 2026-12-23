@@ -1,3 +1,4 @@
+// © 2026 Domen Arnuš. Vse pravice pridržane.
 "use client";
 
 // Zaslona na vrhu se rahlo obračata za miško. Spreminja se samo transform.

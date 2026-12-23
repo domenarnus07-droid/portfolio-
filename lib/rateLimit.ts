@@ -1,3 +1,4 @@
+// © 2026 Domen Arnuš. Vse pravice pridržane.
 // Preprosta omejitev v pomnilniku (velja za posamezno instanco strežnika).
 export function createRateLimit(max: number, windowMs: number) {
   const hits = new Map<string, number[]>();

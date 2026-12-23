@@ -1,3 +1,4 @@
+// © 2026 Domen Arnuš. Vse pravice pridržane.
 // Strukturirani podatki za Google (schema.org).
 import type { Project } from "@/data/projects";
 import { sl } from "./dict/sl";

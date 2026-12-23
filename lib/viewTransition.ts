@@ -1,3 +1,4 @@
+// © 2026 Domen Arnuš. Vse pravice pridržane.
 // Pomožne funkcije za mehke prehode (View Transitions API).
 // Brskalnik brez podpore ali z omejenim gibanjem dobi navaden preklop.
 type DocVT = Document & {

@@ -1,3 +1,4 @@
+// © 2026 Domen Arnuš. Vse pravice pridržane.
 "use client";
 
 // Skupni učinki strani: javi, da je nova stran izrisana (za mehki prehod),

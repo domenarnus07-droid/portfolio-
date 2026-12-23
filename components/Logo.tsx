@@ -1,3 +1,4 @@
+// © 2026 Domen Arnuš. Vse pravice pridržane.
 // Logotip "DA | Domen Arnuš", prilagodi se temi.
 export function Logo() {
   return (

@@ -1,3 +1,4 @@
+// © 2026 Domen Arnuš. Vse pravice pridržane.
 import type { Config } from "tailwindcss";
 
 // Barve so vezane na CSS spremenljivke (glej globals.css),

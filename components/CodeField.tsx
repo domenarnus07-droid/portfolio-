@@ -1,3 +1,4 @@
+// © 2026 Domen Arnuš. Vse pravice pridržane.
 "use client";
 
 // Ozadje vrha: izvorna koda te strani. Zatemnjena je ves čas, okoli miške

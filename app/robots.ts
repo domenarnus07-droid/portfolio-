@@ -1,3 +1,4 @@
+// © 2026 Domen Arnuš. Vse pravice pridržane.
 import type { MetadataRoute } from "next";
 import { siteConfig } from "@/lib/siteConfig";
 

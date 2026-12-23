@@ -1,3 +1,4 @@
+// © 2026 Domen Arnuš. Vse pravice pridržane.
 // Preprosto barvanje sintakse za ozadje na vrhu in rentgen projektov.
 const TOKEN =
   /(\/\/.*|\/\*.*?\*\/|<!--.*?-->)|("[^"]*"|'[^']*'|`[^`]*`)|\b(import|from|export|function|const|let|return|if|else|new|for|of|typeof|type|async|await|true|false|null)\b|([A-Za-z_]\w*(?=\()|^\s*[\w-]+(?=:\s))/g;
