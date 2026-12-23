@@ -407,9 +407,10 @@
 .segment button { @apply min-h-10 flex-auto whitespace-nowrap rounded px-1 text-[0.8125rem] sm:text-sm font-medium leading-tight text-muted; transition: background-color 0.2s, color 0.2s; }
 .segment button[aria-pressed="true"] { @apply bg-primary text-primary-on; }
 
-/* Zahteva v živo zapolni prostor do dna obrazca. */
+/* Zahteva v živo zapolni prostor do dna obrazca. Ima vedno enajst vrstic, zato
+   med tipkanjem ne raztegne razdelka. */
 .req { @apply hidden flex-1 flex-col lg:flex; }
-.req-body { @apply flex-1 px-4 py-4 text-[0.8125rem]; line-height: 1.7rem; overflow-wrap: anywhere; color: var(--tok-cmt); }
+.req-body { @apply flex-1 px-4 py-4 text-[0.8125rem]; line-height: 1.7rem; min-height: calc(11 * 1.7rem + 2rem); overflow-wrap: anywhere; color: var(--tok-cmt); }
 .req-empty { opacity: 0.6; }
 @media (hover: hover) {
   .contact-row:hover .contact-icon { @apply bg-primary text-primary-on; }

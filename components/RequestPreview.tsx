@@ -19,7 +19,7 @@ type Props = {
 };
 
 const Row = ({ name, value, deep, last }: { name: string; value?: string; deep?: boolean; last?: boolean }) => (
-  <p className={deep ? "pl-[4ch]" : "pl-[2ch]"}>
+  <p className={`${deep ? "ml-[4ch]" : "ml-[2ch]"} ${name === "message" ? "line-clamp-2" : "truncate"}`}>
     <span className="tok-key">&quot;{name}&quot;</span>:{" "}
     {value === undefined ? <span className="req-empty">null</span> : <span className="tok-str">{JSON.stringify(value)}</span>}
     {!last && ","}
