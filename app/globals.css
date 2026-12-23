@@ -120,7 +120,7 @@
   .field:focus { @apply border-primary outline-none; box-shadow: 0 0 0 1px rgb(var(--color-primary)); }
   .field[aria-invalid="true"] { @apply border-danger; }
 
-  .band { @apply scroll-mt-16 py-20 lg:py-28 xl:scroll-mt-0; }
+  .band { @apply scroll-mt-16 py-10 lg:py-14 xl:scroll-mt-0; }
   .split { @apply grid grid-cols-[minmax(0,1fr)] gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:gap-[4vw]; }
   .heading { @apply font-semibold; }
 
@@ -274,33 +274,31 @@
   .shot-zoom:hover .shot-icon, .shot-zoom:focus-visible .shot-icon { opacity: 1; }
 }
 
-/* Polja projektov: čez celo širino, ločena samo s črto. */
-.tiles { @apply grid border-y border-border bg-border; gap: 1px; }
-.tile { @apply flex flex-col overflow-hidden; padding: clamp(1.75rem, 3.2vw, 3.5rem) 0 0 clamp(1.25rem, 4vw, 6rem); background: radial-gradient(90% 70% at 100% 100%, rgb(var(--color-primary) / 0.16), transparent), rgb(var(--color-raised)); }
-.tile-text { padding: 0 1.5rem 2.25rem 0; }
-.tile-shot { @apply mt-auto; }
-.tile-shot .pan-window { @apply rounded-tl-lg border-l border-t; }
-@media (min-width: 1024px) {
-  .tiles { @apply grid-cols-2; }
-  .tile { padding-left: clamp(1.25rem, 3.2vw, 3.5rem); }
-  .tile:first-child { @apply row-span-2; padding-left: clamp(1.25rem, 4vw, 6rem); }
-  .tile:not(:first-child) { @apply grid gap-6; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); }
-  .tile:first-child .tile-shot { @apply flex-1; }
-  .tile-shot .pan-window { aspect-ratio: auto; height: 100%; min-height: 21rem; }
-}
+/* Vrstica projekta. Stolpci slik so v razmerju posnetkov (16:10 in 390:844),
+   zato sta računalnik in telefon vedno enako visoka. */
+.tile { @apply grid items-center gap-8; padding-block: clamp(2rem, 3vw, 3.25rem); }
+.tile + .tile { @apply border-t border-border; }
+.tile:last-child { padding-bottom: 0; }
+.tile-shots { @apply grid; grid-template-columns: 1.6fr 0.4621fr; gap: clamp(0.625rem, 1.4vw, 1.5rem); }
+.tile-screen, .tile-phone { @apply relative block overflow-hidden border border-border bg-surface; transition: border-color 0.25s; }
+.tile-screen { @apply rounded-lg; aspect-ratio: 16 / 10; }
+.tile-phone { border-radius: clamp(8px, 1.3vw, 18px); }
+.tile-shots:hover > span { @apply border-primary/60; }
+.tile-shots img { object-fit: cover; object-position: top; }
+@media (min-width: 1024px) { .tile { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 4vw; } }
 
-/* Dolg posnetek v polju: 100cqh je višina okna, zato se pot izračuna sama. */
-.pan, .pan-window { display: block; }
-.pan-window { @apply overflow-hidden border-border bg-surface; aspect-ratio: 16 / 10; container-type: size; }
-.pan img { width: 100%; height: auto; transition: transform 0.7s var(--ease); }
-.pan.is-pan img { transform: translateY(calc(-100% + 100cqh)); transition: transform var(--pan) linear 0.15s; }
+/* Na dotik se dolg posnetek odpelje: 100cqh je višina okna, zato se pot izračuna sama. */
+@media (hover: none) {
+  .tile-screen { container-type: size; }
+  .tile-screen img { width: 100%; height: auto; transition: transform 0.7s var(--ease); }
+  .is-pan .tile-screen img { transform: translateY(calc(-100% + 100cqh)); transition: transform var(--pan) linear 0.15s; }
+}
 @media (prefers-reduced-motion: reduce) {
-  .pan img { transform: none !important; }
+  .tile-screen img { transform: none !important; }
 }
 
 /* ---------- Rentgen ---------- */
 .xray { @apply absolute inset-0 block overflow-hidden; border-radius: inherit; }
-.tile-shot .xray { @apply relative h-full rounded-tl-lg; }
 .xray-lens {
   @apply pointer-events-none absolute left-0 top-0 flex items-center justify-center rounded-full border border-primary/60;
   width: 16rem; height: 16rem; margin: -8rem 0 0 -8rem;

@@ -11,8 +11,9 @@ export type Project = {
   live: string; // URL delujoče strani
   github: string; // samo, če je repozitorij javen
   cover: string; // posnetek na računalniku (16:10)
+  wide: string; // posnetek v vrstici na prvi strani (16:10)
   phone: string; // posnetek na telefonu
-  long: { src: string; w: number; h: number }; // dolg posnetek za kartico
+  long: { src: string; w: number; h: number }; // dolg posnetek, ki se odpelje na telefonu
   gallery: string[]; // isti vrstni red kot "captions" v slovarju
 };
 
@@ -26,6 +27,7 @@ export const projects: Project[] = [
     live: "https://elektronovateh.onrender.com",
     github: "",
     cover: img("elektro-novateh", "cover"),
+    wide: img("elektro-novateh", "cover"),
     phone: img("elektro-novateh", "telefon"),
     long: { src: img("elektro-novateh", "dolga"), w: 1000, h: 4600 },
     gallery: ["hisa", "za-steno", "zemljevid", "kontakt"].map((n) => img("elektro-novateh", n)),
@@ -37,6 +39,7 @@ export const projects: Project[] = [
     live: "https://domen-core.onrender.com",
     github: "",
     cover: img("domen-core", "cover"),
+    wide: img("domen-core", "cover"),
     phone: img("domen-core", "telefon"),
     long: { src: img("domen-core", "dolga"), w: 1000, h: 1595 },
     gallery: ["trgovina", "izdelek"].map((n) => img("domen-core", n)),
@@ -48,6 +51,7 @@ export const projects: Project[] = [
     live: "https://aplikacijafaks.onrender.com",
     github: "https://github.com/domenarnus07-droid/aplikacijafaks",
     cover: img("studyos", "cover"),
+    wide: img("studyos", "cover"),
     phone: img("studyos", "telefon"),
     long: { src: img("studyos", "dolga"), w: 1000, h: 1319 },
     gallery: ["urnik", "naloge", "zapiski"].map((n) => img("studyos", n)),
@@ -59,6 +63,7 @@ export const projects: Project[] = [
     live: "https://qr-koda.onrender.com",
     github: "https://github.com/domenarnus07-droid/qr-koda",
     cover: img("qr-generator", "cover"),
+    wide: img("qr-generator", "izkaznice"),
     phone: img("qr-generator", "telefon"),
     long: { src: img("qr-generator", "dolga"), w: 1000, h: 1301 },
     gallery: ["orodja", "izkaznice"].map((n) => img("qr-generator", n)),

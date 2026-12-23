@@ -1,7 +1,8 @@
 "use client";
 
-// Polje projekta. Miška na sliki pokaže rentgen (XRay), na telefonu pa se dolg
-// posnetek strani odpelje navzdol, ko je polje na sredini zaslona.
+// Vrstica projekta: besedilo, ob njem enako visoka posnetka računalnika in telefona.
+// Miška na sliki pokaže rentgen (XRay), na dotik pa se dolg posnetek strani
+// odpelje navzdol, ko je vrstica na sredini zaslona.
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import Image from "next/image";
 import type { Project } from "@/data/projects";
@@ -31,14 +32,14 @@ export function ProjectTile({ project }: { project: Project }) {
   const imageId = `card-${project.id}`;
 
   return (
-    <article ref={ref} className="tile">
-      <div className="tile-text">
-        <h3 className="text-h3 font-semibold">
+    <article ref={ref} className="tile" data-reveal>
+      <div>
+        <h3 className="heading text-h3">
           <TransitionLink href={href} morph={imageId}>{project.title}</TransitionLink>
         </h3>
-        <p className="mt-3 max-w-md text-muted">{t.items[project.id].short}</p>
-        <p className="mt-3 max-w-md font-mono text-[0.8125rem] text-muted">{project.tech.filter((x) => x !== "HTML" && x !== "CSS").join(", ")}</p>
-        <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2">
+        <p className="mt-4 max-w-xl text-lg text-muted">{t.items[project.id].short}</p>
+        <p className="mt-4 max-w-xl font-mono text-[0.8125rem] leading-6 text-muted">{project.tech.filter((x) => x !== "HTML" && x !== "CSS").join(", ")}</p>
+        <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-2">
           <TransitionLink href={href} morph={imageId} className="btn btn-ghost">{t.projects.more}</TransitionLink>
           <a href={project.live} target="_blank" rel="noopener noreferrer" className="link">
             {t.projects.live} <External />
@@ -51,12 +52,16 @@ export function ProjectTile({ project }: { project: Project }) {
         </div>
       </div>
       <TransitionLink href={href} morph={imageId} tabIndex={-1} aria-hidden="true"
-        className={`tile-shot pan ${pan ? "is-pan" : ""}`} style={{ "--pan": `${seconds}s` } as CSSProperties}>
-        <XRay id={project.id}>
-          <span id={imageId} className="pan-window">
-            <Image src={long.src} alt="" width={long.w} height={long.h} sizes="(max-width: 1024px) 92vw, 42vw" />
-          </span>
-        </XRay>
+        className={`tile-shots ${pan ? "is-pan" : ""}`} style={{ "--pan": `${seconds}s` } as CSSProperties}>
+        <span id={imageId} className="tile-screen">
+          <XRay id={project.id}>
+            <Image src={project.wide} alt="" fill sizes="(max-width: 1024px) 92vw, 48vw" className="only-hover" />
+            <Image src={long.src} alt="" width={long.w} height={long.h} sizes="92vw" className="only-touch" />
+          </XRay>
+        </span>
+        <span className="tile-phone">
+          <Image src={project.phone} alt="" fill sizes="(max-width: 1024px) 24vw, 15vw" />
+        </span>
       </TransitionLink>
     </article>
   );

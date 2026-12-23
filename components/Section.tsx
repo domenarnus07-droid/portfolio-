@@ -12,7 +12,7 @@ export function Section({ id, title, desc, split, children }: {
   return (
     <section id={id} aria-labelledby={`${id}-title`} className="band">
       <div className={`container-px ${split ? "split" : ""}`} data-reveal>
-        <header className={split ? "" : "mb-10 lg:mb-14"}>
+        <header className={split ? "" : "mb-8 lg:mb-10"}>
           <h2 id={`${id}-title`} className="heading text-h2">{title}</h2>
           {desc && <p className="mt-4 max-w-xl text-lg text-muted">{desc}</p>}
         </header>

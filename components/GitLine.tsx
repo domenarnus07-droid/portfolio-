@@ -15,11 +15,6 @@ const SECTIONS = ["home", "services", "about", "changes", "contact"];
 const side = (x: number, lane: number, from: number, to: number) =>
   `M${x} ${from}C${x} ${from + 24} ${lane} ${from + 16} ${lane} ${from + 40}V${to - 40}C${lane} ${to - 16} ${x} ${to - 24} ${x} ${to}`;
 
-// Odcep čez polja projektov do desnega stolpca.
-const across = (x: number, lane: number, from: number, to: number) =>
-  `M${x} ${from - 38}Q${x} ${from - 18} ${x + 20} ${from - 18}H${lane - 20}Q${lane} ${from - 18} ${lane} ${from + 2}` +
-  `V${to - 2}Q${lane} ${to + 18} ${lane - 20} ${to + 18}H${x + 20}Q${x} ${to + 18} ${x} ${to + 38}`;
-
 function measure(root: HTMLElement): Graph | null {
   const box = root.getBoundingClientRect();
   const rect = (el: Element) => {
@@ -47,16 +42,14 @@ function measure(root: HTMLElement): Graph | null {
   dots.push({ x: wide ? lane : x, y: rect(title).mid });
   if (wide) branches.push({ d: side(x, lane, f.top + 40, f.bottom - 40), at: f.top + 40 });
 
-  const columns = rect(tiles[tiles.length - 1]).left > rect(tiles[0]).left + 10;
-  const first = rect(tiles[0]);
-  tiles.forEach((tile, i) => {
+  for (const tile of tiles) {
     const r = rect(tile);
-    const h3 = rect(tile.querySelector("h3")!);
-    const own = columns && i > 0 ? Math.round(r.left + (h3.left - r.left) * 0.45) : wide ? lane : x;
-    dots.push({ x: own, y: h3.mid });
-    if (columns && i === 1) branches.push({ d: across(x, own, first.top, first.bottom), at: first.top - 38 });
-    if (wide && !(columns && i > 0)) branches.push({ d: side(x, lane, r.top + 6, r.bottom - 6), at: r.top + 6 });
-  });
+    const y = rect(tile.querySelector("h3")!).mid;
+    // Odcep je pri naslovu že v svoji stezi, tudi ko je vrstica nizka.
+    const from = Math.min(r.top + 40, y - 46);
+    dots.push({ x: wide ? lane : x, y });
+    if (wide) branches.push({ d: side(x, lane, from, r.bottom - 40), at: from });
+  }
   return { w: box.width, h: box.height, x, top: dots[0].y, dots, branches };
 }
 
