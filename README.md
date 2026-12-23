@@ -21,7 +21,10 @@ Zgrajeno z **Next.js (App Router)**, **TypeScript** in **Tailwind CSS**. Animaci
 - QR koda v živo na strani projekta QR Generator (`lib/qr.ts`)
 - Stran 404, ki predlaga najbližji pravi naslov (`lib/suggest.ts`)
 - Zadnji commiti iz javnih repozitorijev (`lib/github.ts`, osvežijo se vsako uro)
-- Slovenščina, angleščina, hrvaščina, nemščina; temni in svetli način
+- Slovenščina na `/`, angleščina na `/en`, hrvaščina na `/hr`, nemščina na `/de` (`lib/langs.ts`, `lib/seo.ts`); temni in svetli način
+- Zamisel iz "Sestavi si stran" kot povezava za stranko (`lib/idea.ts`)
+- Poročilo PDF iz "Preveri svojo stran", narejeno v brskalniku brez knjižnice (`lib/report/`); gumb je zaenkrat zakomentiran v `components/SiteCheck.tsx`
+- Vizitka v terminalu: `curl -L <naslov strani>` (`app/vizitka`, preusmeritev v `next.config.js`)
 - Spoštuje nastavitev za omejeno gibanje in deluje na telefonu
 - SEO: opisi, sitemap, strukturirani podatki, slike za deljenje
 
@@ -49,12 +52,14 @@ CONTACT_TO=domen.arnus07@gmail.com
 Brez `RESEND_API_KEY` stran deluje, le kontaktni obrazec javi napako.
 
 ## Urejanje vsebine
-- **Besedila (vsa, v treh jezikih):** [lib/dict/sl.ts](lib/dict/sl.ts), [en.ts](lib/dict/en.ts), [hr.ts](lib/dict/hr.ts)
+- **Besedila (vsa, v štirih jezikih):** [lib/dict/sl.ts](lib/dict/sl.ts), [en.ts](lib/dict/en.ts), [hr.ts](lib/dict/hr.ts), [de.ts](lib/dict/de.ts)
 - **Projekti (slike, povezave, tehnologije):** [data/projects.ts](data/projects.ts)
 - **Ime, kontakti, povezave, CV:** [lib/siteConfig.ts](lib/siteConfig.ts). Gumb za CV se pokaže, ko dodaš `public/cv.pdf` in nastaviš `cvPath`.
 - **Barve / tema:** CSS spremenljivke v [app/globals.css](app/globals.css)
 - **Posnetki projektov:** izvirniki so v `images/<id>/` (`cover`, `telefon`, `dolga` in ostali, vsaj 2560 px široki). Po vsaki novi ali zamenjani sliki poženi `npm run images`, da se v `public/projects/` pripravijo vse velikosti
-- **Slike za deljenje:** `public/og/` (1200 × 630)
+- **Logotip:** pike so v `lib/banner.ts` (meni, e-pošta), ikono zavihka pripravi `npm run icons`
+- **Dirka nalaganja:** teža strani je v `lib/race.ts`. Po večji spremembi jo izmeri znova
+- **Slike za deljenje:** `public/og/` (1200 × 630), za ostale jezike v mapah `en`, `hr` in `de`. Po menjavi povečaj številko v `lib/seo.ts`
 
 ## Build (produkcija)
 ```bash
@@ -63,6 +68,9 @@ npm start
 ```
 
 ## Deploy
+
+### Lastna domena
+Domeno dodaj v Vercelu (Project → Settings → Domains) in stran znova objavi. Naslov v povezavah, sitemapu, vizitki in poročilu se zamenja sam (`siteUrl` v `next.config.js`). Na drugem gostovanju nastavi `SITE_URL`.
 
 ### Vercel (priporočeno za Next.js)
 1. Potisni kodo na GitHub.

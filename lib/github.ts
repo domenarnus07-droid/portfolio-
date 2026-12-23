@@ -2,7 +2,7 @@
 // Zadnji commiti iz javnih repozitorijev, prebrani na strežniku. Vir je javni
 // Atom feed, ker ima API brez prijave prenizko omejitev za skupne strežnike.
 import { projects } from "@/data/projects";
-import type { Lang } from "./i18n";
+import type { Lang } from "./langs";
 import { siteConfig } from "./siteConfig";
 
 export type Commit = { sha: string; title: string; message: string; repo: string; date: string; day: Record<Lang, string>; url: string };

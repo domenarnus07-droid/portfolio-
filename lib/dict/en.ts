@@ -2,7 +2,12 @@
 import type { Dict } from "./sl";
 
 export const en: Dict = {
-  nav: { builder: "Build", check: "Check", changes: "Changes", home: "Home", projects: "Projects", services: "Services", about: "About", contact: "Contact", main: "Main navigation", open: "Open menu", close: "Close menu", skip: "Skip to content", language: "Language", toLight: "Switch to light theme", toDark: "Switch to dark theme" },
+  site: {
+    title: "Domen Arnuš, websites and web applications",
+    description: "Web developer from Slovenia. I build websites, online shops and applications, from the design to the server. Take a look at my projects and write to me.",
+    job: "Web developer",
+  },
+  nav: { race: "Race", builder: "Build", check: "Check", changes: "Changes", home: "Home", projects: "Projects", services: "Services", about: "About", contact: "Contact", main: "Main navigation", open: "Open menu", close: "Close menu", skip: "Skip to content", language: "Language", toLight: "Switch to light theme", toDark: "Switch to dark theme" },
   hero: {
     badge: "Available for projects",
     greeting: "Hi, I'm",
@@ -76,10 +81,13 @@ export const en: Dict = {
     },
     colors: { blue: "blue", green: "green", red: "red", orange: "orange", violet: "violet", graphite: "grey" },
     tones: { light: "Light", dark: "Dark" }, fonts: { modern: "Modern", classic: "Classic" },
-    preview: "Page preview", send: "Send me this idea", note: "This is only a sketch. I design the real site just for you.",
+    preview: "Page preview", send: "Send idea", note: "This is only a sketch. I design the real site just for you.",
     message: "Idea for a site",
+    stretch: "Window width",
+    share: "Copy link", shared: "Copied", inBar: "In the address bar", made: "An idea for", edit: "Change anything you like and send it to me.",
   },
   check: {
+    report: "Download report", reporting: "Preparing …", noReport: "The report could not be prepared. Try again.",
     title: "Check your website",
     desc: "Type the address of your site. I open it once and you get eight answers in a few seconds.",
     label: "Website address", sample: "company.com", run: "Check", running: "Checking …",
@@ -98,6 +106,7 @@ export const en: Dict = {
     },
     errors: { address: "Type the address of a public site, for example company.com.", unreachable: "The site could not be opened. Check the address and try again.", asleep: "The site may still be waking up. Try again in a minute.", limit: "Too many attempts. Wait 10 minutes." },
   },
+  race: { title: "Loading race", desc: "Both pages use the same connection. The lighter one wins.", speed: "Connection speed", speeds: { weak: "Weak signal", mobile: "Mobile", home: "Home" }, again: "Race again", average: "average website", note: "The time is calculated from the weight of the first visit. Figure for the average website:" },
   about: {
     title: "About me",
     p: [
@@ -113,10 +122,12 @@ export const en: Dict = {
     welcome: "Type a command or pick one below.",
     label: "Command",
     run: "Run",
+    real: "It works in a real terminal too:", copied: "Copied",
+    score: "Score", stop: "Quit", snakeKeys: "Arrow keys or swipe, Esc to quit.", over: "Game over. Score:", retry: "Play again",
     unknown: "I don't know that command. Try: help",
     newYear: "Happy",
-    cmds: { help: "help", projects: "projects", skills: "skills", services: "services", about: "about", contact: "contact", open: "open", theme: "theme", clear: "clear" },
-    helpText: { projects: "list of projects", open: "opens a project, e.g. open studyos", skills: "what I work with", services: "what I can make for you", about: "who I am", contact: "how to reach me", theme: "switches light and dark theme", clear: "clears the window" },
+    cmds: { help: "help", projects: "projects", skills: "skills", services: "services", about: "about", contact: "contact", open: "open", theme: "theme", snake: "snake", clear: "clear" },
+    helpText: { projects: "list of projects", open: "opens a project, e.g. open studyos", skills: "what I work with", services: "what I can make for you", about: "who I am", contact: "how to reach me", theme: "switches light and dark theme", snake: "a round of snake", clear: "clears the window" },
     opening: "Opening",
     which: "Which project? Type e.g. open studyos",
     themeDone: "Theme switched.",
@@ -152,7 +163,7 @@ export const en: Dict = {
     parts: [
       { title: "Message form", text: ["Your name, email, choices and message reach me by email. I use them only to reply and to agree on the work. The site does not store them.", "The message is delivered by Resend. Write to me if you want it deleted and I will delete it."] },
       { title: "Check your website", text: ["The server opens the address you type once and reads what is public. It does not store the address or the result."] },
-      { title: "Page builder and QR code", text: ["Both work in your browser. I only get what you send with the form."] },
+      { title: "Page builder and QR code", text: ["Both work in your browser. I only get what you send with the form.", "Only the person you send a copied link to sees the name and choices in it."] },
       { title: "In your browser", text: ["The browser remembers the language, theme and colour. Clearing the site data removes them. A message draft stays only in this tab until you send it or close the tab."] },
       { title: "Hosting", text: ["The site is hosted by Vercel, which processes technical data such as the IP address to keep it running and secure. To prevent abuse, the server keeps the IP address in memory for a short time."] },
       { title: "Your rights", text: ["You can ask to see, correct or delete your data. If you think I do not handle it properly, you can complain to the Slovenian Information Commissioner."] },

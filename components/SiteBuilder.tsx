@@ -2,14 +2,16 @@
 "use client";
 
 // "Sestavi si stran": izbire na levi, predogled na računalniku in telefonu na desni.
-// Gumb odnese zamisel v kontaktni obrazec.
-import { useState, type CSSProperties, type ReactNode } from "react";
+// Gumb odnese zamisel v kontaktni obrazec, povezava pa jo odpre pri nekom drugem.
+import { useEffect, useState, type CSSProperties, type ReactNode } from "react";
 import { useI18n } from "@/lib/i18n";
-import { COLORS, FONTS, KINDS, START, TONES, address, type Design } from "@/lib/mock";
+import { ideaHash, readIdea } from "@/lib/idea";
+import { COLORS, FONTS, KINDS, NAME_MAX, START, TONES, address, type Design } from "@/lib/mock";
 import { askFor } from "@/lib/prefill";
 import { Section } from "./Section";
+import { MockWindow } from "./MockWindow";
 import { SiteMock } from "./SiteMock";
-import { Check, Moon, Sun } from "./icons";
+import { Check, Link, Moon, Sun } from "./icons";
 
 const ICONS: Record<Design["kind"], ReactNode> = {
   obrt: <><path d="m3.5 11.5 8.5-7.5 8.5 7.5" /><path d="M6 9.5V20h12V9.5" /><path d="M10 20v-5.5h4V20" /></>,
@@ -25,11 +27,49 @@ export function SiteBuilder() {
   const { t, lang } = useI18n();
   const b = t.builder;
   const [design, setDesign] = useState(START);
+  const [made, setMade] = useState(""); // ime s povezave, po kateri je obiskovalec prišel
+  const [shared, setShared] = useState<"" | "shared" | "inBar">("");
   const set = (change: Partial<Design>) => setDesign((d) => ({ ...d, ...change }));
   const name = design.name.trim() || b.sample;
   const dark = design.tone === "dark";
   const accent = COLORS[design.color][dark ? 1 : 0];
   const mock = <SiteMock design={design} text={b.kinds[design.kind]} name={name} />;
+
+  useEffect(() => {
+    const open = () => {
+      const idea = readIdea(location.hash);
+      if (!idea) return;
+      setDesign(idea);
+      setMade(idea.name);
+      document.getElementById("builder")?.scrollIntoView({ behavior: "instant" });
+    };
+    open();
+    // Ko se naložijo slike nad razdelkom, se ta lahko premakne.
+    if (document.readyState !== "complete") addEventListener("load", open, { once: true });
+    addEventListener("hashchange", open);
+    return () => {
+      removeEventListener("load", open);
+      removeEventListener("hashchange", open);
+    };
+  }, []);
+  useEffect(() => {
+    if (!shared) return;
+    const timer = setTimeout(() => setShared(""), 3000);
+    return () => clearTimeout(timer);
+  }, [shared]);
+
+  // Telefon odpre svoje okno za deljenje, računalnik povezavo kopira.
+  async function share() {
+    const url = location.origin + location.pathname + ideaHash(design);
+    if (navigator.share && matchMedia("(pointer: coarse)").matches) return void navigator.share({ url }).catch(() => {});
+    try {
+      await navigator.clipboard.writeText(url);
+      setShared("shared");
+    } catch {
+      history.replaceState(null, "", url);
+      setShared("inBar");
+    }
+  }
 
   const choice = <K extends "kind" | "tone" | "font">(key: K, values: readonly Design[K][], label: (v: Design[K]) => ReactNode, className: string) => (
     <div role="group" aria-labelledby={`d-${key}`}>
@@ -48,12 +88,12 @@ export function SiteBuilder() {
   });
 
   return (
-    <Section id="builder" title={b.title} desc={b.desc}>
+    <Section id="builder" title={b.title} desc={made ? <><b className="font-semibold text-fg">{b.made} {made}.</b> {b.edit}</> : b.desc}>
       <div className="builder">
         <div className="builder-form">
           <div>
             <label htmlFor="d-name" className="label">{b.name}</label>
-            <input id="d-name" type="text" autoComplete="organization" maxLength={34} className="field" placeholder={b.sample}
+            <input id="d-name" type="text" autoComplete="organization" maxLength={NAME_MAX} className="field" placeholder={b.sample}
               value={design.name} onChange={(e) => set({ name: e.target.value })} />
           </div>
           {choice("kind", KINDS, (v) => <>{kindIcon(v)} {b.kinds[v].label}</>, "builder-kinds")}
@@ -68,13 +108,16 @@ export function SiteBuilder() {
           </div>
           {choice("tone", TONES, (v) => <>{v === "dark" ? <Moon /> : <Sun />} {b.tones[v]}</>, "segment")}
           {choice("font", FONTS, (v) => <><span className={`font-sample is-${v}`} aria-hidden="true">Aa</span> {b.fonts[v]}</>, "segment")}
-          <a href="#contact" className="btn btn-primary min-h-12 w-full" onClick={send}>{b.send}</a>
+          <div className="builder-send">
+            <a href="#contact" className="btn btn-primary" onClick={send}>{b.send}</a>
+            <button type="button" className="btn btn-ghost" onClick={share}>{shared ? <Check /> : <Link />} <span role="status">{b[shared || "share"]}</span></button>
+          </div>
           <p className="text-sm text-muted lg:hidden">{b.note}</p>
         </div>
 
         <div className="builder-view" style={{ "--accent": accent, "--strong": COLORS[design.color][0], "--glow": COLORS[design.color][1] } as CSSProperties}>
-          <div className="builder-stage" role="img" aria-label={`${b.preview}: ${name}`}>
-            <div className="builder-screen"><p className="builder-bar"><i /><i /><i /><span>{address(name, b.end)}</span></p>{mock}</div>
+          <div className="builder-stage" role="group" aria-label={`${b.preview}: ${name}`}>
+            <MockWindow address={address(name, b.end)} label={b.stretch}>{mock}</MockWindow>
             <div className="builder-phone">{mock}</div>
           </div>
           {/* Izbire, kot jih vidi programer. */}

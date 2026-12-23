@@ -1,7 +1,12 @@
 // © 2026 Domen Arnuš. Vse pravice pridržane.
 // Slovenska besedila (privzeti jezik). Oblika te datoteke določa tip za ostale jezike.
 export const sl = {
-  nav: { builder: "Sestavi", check: "Preveri", changes: "Spremembe", home: "Domov", projects: "Projekti", services: "Ponudba", about: "O meni", contact: "Kontakt", main: "Glavna navigacija", open: "Odpri meni", close: "Zapri meni", skip: "Preskoči na vsebino", language: "Jezik", toLight: "Preklopi na svetlo temo", toDark: "Preklopi na temno temo" },
+  site: {
+    title: "Domen Arnuš, izdelava spletnih strani in aplikacij",
+    description: "Spletni razvijalec iz Slovenije. Izdelujem spletne strani, spletne trgovine in aplikacije, od videza do strežnika. Oglej si projekte in mi piši.",
+    job: "Spletni razvijalec",
+  },
+  nav: { race: "Dirka", builder: "Sestavi", check: "Preveri", changes: "Spremembe", home: "Domov", projects: "Projekti", services: "Ponudba", about: "O meni", contact: "Kontakt", main: "Glavna navigacija", open: "Odpri meni", close: "Zapri meni", skip: "Preskoči na vsebino", language: "Jezik", toLight: "Preklopi na svetlo temo", toDark: "Preklopi na temno temo" },
   hero: {
     badge: "Na voljo za projekte",
     greeting: "Živjo, sem",
@@ -75,10 +80,13 @@ export const sl = {
     },
     colors: { blue: "modra", green: "zelena", red: "rdeča", orange: "oranžna", violet: "vijolična", graphite: "siva" },
     tones: { light: "Svetlo", dark: "Temno" }, fonts: { modern: "Moderna", classic: "Klasična" },
-    preview: "Predogled strani", send: "Pošlji mi to zamisel", note: "Primer je za občutek. Pravo stran oblikujem posebej zate.",
+    preview: "Predogled strani", send: "Pošlji zamisel", note: "Primer je za občutek. Pravo stran oblikujem posebej zate.",
     message: "Zamisel za stran",
+    stretch: "Širina okna",
+    share: "Kopiraj povezavo", shared: "Kopirano", inBar: "V naslovni vrstici", made: "Zamisel za", edit: "Spremeni, kar želiš, in mi jo pošlji.",
   },
   check: {
+    report: "Prenesi poročilo", reporting: "Pripravljam …", noReport: "Poročila ni bilo mogoče pripraviti. Poskusi znova.",
     title: "Preveri svojo stran",
     desc: "Vpiši naslov svoje strani. Odprem jo enkrat in v nekaj sekundah dobiš osem odgovorov.",
     label: "Naslov strani", sample: "podjetje.si", run: "Preveri", running: "Preverjam …",
@@ -97,6 +105,7 @@ export const sl = {
     },
     errors: { address: "Vpiši naslov javne strani, na primer podjetje.si.", unreachable: "Strani ni bilo mogoče odpreti. Preveri naslov in poskusi znova.", asleep: "Stran se morda še zbuja. Poskusi znova čez minuto.", limit: "Preveč poskusov. Počakaj 10 minut." },
   },
+  race: { title: "Dirka nalaganja", desc: "Obe strani gresta po isti povezavi. Zmaga tista, ki je lažja.", speed: "Hitrost povezave", speeds: { weak: "Slab signal", mobile: "Mobilno", home: "Doma" }, again: "Ponovi dirko", average: "povprečna stran", note: "Čas je izračunan iz teže prvega obiska. Podatek za povprečno stran:" },
   about: {
     title: "O meni",
     p: [
@@ -112,10 +121,12 @@ export const sl = {
     welcome: "Vpiši ukaz ali izberi enega spodaj.",
     label: "Ukaz",
     run: "Zaženi",
+    real: "Deluje tudi v pravem terminalu:", copied: "Kopirano",
+    score: "Točke", stop: "Končaj", snakeKeys: "Puščice ali poteg s prstom, Esc konča.", over: "Konec igre. Točke:", retry: "Še enkrat",
     unknown: "Tega ukaza ne poznam. Poskusi: pomoc",
     newYear: "Srečno",
-    cmds: { help: "pomoc", projects: "projekti", skills: "znanja", services: "ponudba", about: "omeni", contact: "kontakt", open: "odpri", theme: "tema", clear: "pocisti" },
-    helpText: { projects: "seznam projektov", open: "odpre projekt, npr. odpri studyos", skills: "s čim delam", services: "kaj ti lahko naredim", about: "kdo sem", contact: "kako do mene", theme: "zamenja svetlo in temno temo", clear: "počisti okno" },
+    cmds: { help: "pomoc", projects: "projekti", skills: "znanja", services: "ponudba", about: "omeni", contact: "kontakt", open: "odpri", theme: "tema", snake: "kaca", clear: "pocisti" },
+    helpText: { projects: "seznam projektov", open: "odpre projekt, npr. odpri studyos", skills: "s čim delam", services: "kaj ti lahko naredim", about: "kdo sem", contact: "kako do mene", theme: "zamenja svetlo in temno temo", snake: "igrica s kačo", clear: "počisti okno" },
     opening: "Odpiram",
     which: "Kateri projekt? Vpiši npr. odpri studyos",
     themeDone: "Tema je zamenjana.",
@@ -151,7 +162,7 @@ export const sl = {
     parts: [
       { title: "Obrazec za sporočilo", text: ["Ime, e-pošto, izbire in sporočilo dobim po e-pošti in jih uporabim samo za odgovor in dogovor o delu. Na strani se ne shranijo.", "Sporočilo dostavi storitev Resend. Za izbris mi piši in sporočilo izbrišem."] },
       { title: "Preveri svojo stran", text: ["Strežnik enkrat odpre naslov, ki ga vpišeš, in prebere, kar je javno. Naslova in ocene ne shrani."] },
-      { title: "Sestavi si stran in QR koda", text: ["Oboje deluje v tvojem brskalniku. Meni pride samo tisto, kar pošlješ z obrazcem."] },
+      { title: "Sestavi si stran in QR koda", text: ["Oboje deluje v tvojem brskalniku. Meni pride samo tisto, kar pošlješ z obrazcem.", "Ime in izbire v kopirani povezavi vidi samo tisti, ki mu jo pošlješ."] },
       { title: "V tvojem brskalniku", text: ["Brskalnik si zapomni jezik, temo in barvo strani. To izbrišeš, ko pobrišeš podatke strani. Osnutek sporočila ostane samo v tem zavihku, dokler ga ne pošlješ ali zavihka ne zapreš."] },
       { title: "Gostovanje", text: ["Stran gostuje pri podjetju Vercel, ki za delovanje in varnost obdela tehnične podatke, na primer naslov IP. Proti zlorabi si strežnik naslov IP začasno zapomni v pomnilniku."] },
       { title: "Tvoje pravice", text: ["Zahtevaš lahko vpogled, popravek ali izbris svojih podatkov. Če misliš, da z njimi ne ravnam prav, se lahko pritožiš Informacijskemu pooblaščencu."] },

@@ -10,7 +10,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint .",
-    "images": "node scripts/images.js"
+    "images": "node scripts/images.js",
+    "icons": "node scripts/icons.js"
   },
   "dependencies": {
     "next": "16.5.3",

@@ -6,6 +6,7 @@ import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { projects } from "@/data/projects";
 import { useI18n } from "@/lib/i18n";
+import { splitLang } from "@/lib/langs";
 import { navLinks } from "@/lib/siteConfig";
 import { TransitionLink } from "./TransitionLink";
 import { File, Folder } from "./icons";
@@ -58,7 +59,7 @@ function useMark(home: boolean, current: string) {
 
 export function FileTree({ onPick }: { onPick?: () => void }) {
   const { t } = useI18n();
-  const path = usePathname();
+  const { path } = splitLang(usePathname());
   const active = useActiveSection(path === "/");
   const { nav, mark } = useMark(path === "/", active || path);
 

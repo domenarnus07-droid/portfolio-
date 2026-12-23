@@ -1,6 +1,7 @@
 // © 2026 Domen Arnuš. Vse pravice pridržane.
 // E-pošta, ki jo Domen dobi ob sporočilu iz obrazca. Poštni programi ne poznajo
 // sodobnega CSS, zato je postavitev v tabelah, slog pa v vsaki oznaki posebej.
+import { LOGO } from "./banner";
 import { BRIEF_KEYS, type Brief } from "./brief";
 import { sl } from "./dict/sl";
 import { siteConfig } from "./siteConfig";
@@ -26,6 +27,10 @@ const row = (label: string, value: string) => `
                 <td class="line muted" style="${MONO}width:92px;padding:13px 0;border-top:1px solid #dce1e9;font-size:13px;line-height:20px;color:#525d70;vertical-align:top;">${label}</td>
                 <td class="line text" style="${SANS}padding:13px 0;border-top:1px solid #dce1e9;font-size:15px;line-height:20px;color:#111827;word-break:break-word;">${value}</td>
               </tr>`;
+
+// Logotip iz celic tabele: slik poštni programi pogosto ne pokažejo.
+const DOTS = ["#94c1fd", "#6eacfc", "#5b86ff"];
+const logo = `<table role="presentation" aria-label="DA" cellpadding="0" cellspacing="0" style="border-collapse:collapse;">${LOGO.map((dots, y) => `<tr>${[...dots].map((d) => `<td width="4" height="4" style="width:4px;height:4px;padding:0;font-size:0;line-height:0;${d === "#" ? `background:${DOTS[y >> 1]};` : ""}"></td>`).join("")}</tr>`).join("")}</table>`;
 
 export function contactMail({ name, email, message, brief = {}, date = new Date() }: Message) {
   const who = name.trim().replace(/\s+/g, " ");
@@ -70,7 +75,7 @@ export function contactMail({ name, email, message, brief = {}, date = new Date(
           <td class="pad" style="background:#0b0e16;padding:20px 36px;">
             <table role="presentation" cellpadding="0" cellspacing="0">
               <tr>
-                <td style="font-family:Georgia,'Times New Roman',serif;font-size:24px;line-height:28px;font-weight:bold;color:#ffffff;padding-right:14px;border-right:1px solid #4a5570;">DA</td>
+                <td style="padding-right:14px;border-right:1px solid #4a5570;">${logo}</td>
                 <td style="${SANS}font-size:14px;line-height:28px;font-weight:600;color:#e6eaf2;padding-left:14px;">${escape(siteConfig.name)}</td>
               </tr>
             </table>

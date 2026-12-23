@@ -9,6 +9,17 @@ function commit() {
   }
 }
 
+// Naslov strani. Ko v Vercelu dodaš svojo domeno, jo ob naslednji objavi prevzame sam;
+// drugje ga nastavi SITE_URL (npr. https://www.primer.si).
+function siteUrl() {
+  if (process.env.SITE_URL) return process.env.SITE_URL.replace(/\/$/, "");
+  const own = process.env.VERCEL_PROJECT_PRODUCTION_URL;
+  return own && !own.endsWith(".vercel.app") ? `https://${own}` : "https://domen-developer.vercel.app";
+}
+
+// Kdor stran odpre v terminalu (curl), dobi vizitko iz app/vizitka.
+const terminal = [{ type: "header", key: "user-agent", value: "(?:curl|HTTPie|xh)/.*" }];
+
 // Brskalnik naloži in zažene samo tisto, kar pride s te strani. Vgrajene skripte
 // ("unsafe-inline") rabi Next.js, ker so strani pripravljene vnaprej.
 const dev = process.env.NODE_ENV === "development";
@@ -33,7 +44,24 @@ const nextConfig = {
   output: "standalone",
   reactStrictMode: true,
   poweredByHeader: false,
-  env: { NEXT_PUBLIC_COMMIT: commit(), NEXT_PUBLIC_YEAR: String(new Date().getFullYear()) },
+  env: { NEXT_PUBLIC_COMMIT: commit(), NEXT_PUBLIC_SITE_URL: siteUrl(), NEXT_PUBLIC_YEAR: String(new Date().getFullYear()) },
+  experimental: { globalNotFound: true },
+  // Slovenščina je na naslovih brez jezika, strani zanjo pa so v app/[lang] kot "/sl".
+  async redirects() {
+    return [
+      { source: "/sl", destination: "/", permanent: true },
+      { source: "/sl/:path*", destination: "/:path*", permanent: true },
+    ];
+  },
+  async rewrites() {
+    return {
+      beforeFiles: [
+        { source: "/", has: terminal, destination: "/vizitka/sl" },
+        { source: "/:lang(en|hr|de)", has: terminal, destination: "/vizitka/:lang" },
+      ],
+      afterFiles: ["/", "/projekti/:id", "/zasebnost"].map((source) => ({ source, destination: `/sl${source === "/" ? "" : source}` })),
+    };
+  },
   async headers() {
     return [
       // Slike se redko menjajo, zato jih brskalnik teden dni ne sprašuje znova.
