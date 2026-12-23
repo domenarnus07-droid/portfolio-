@@ -2,7 +2,7 @@
 
 Osebna developer portfolio stran (vizitka) z predstavitvijo projektov.
 
-Zgrajeno z **Next.js (App Router)**, **TypeScript**, **Tailwind CSS** in **next-themes** (temni/svetli način). Animacije so v CSS, brez dodatne knjižnice. Pisavi **Mona Sans** (`app/fonts`, licenca OFL) in **IBM Plex Mono**. Kontaktni obrazec pošilja e-pošto prek **Resend**.
+Zgrajeno z **Next.js (App Router)**, **TypeScript**, **Tailwind CSS** in **next-themes** (temni/svetli način). Animacije so v CSS, brez dodatne knjižnice. Pisavi **Mona Sans** in **IBM Plex Mono** sta skrajšani na znake, ki jih stran rabi (`app/fonts`, licenca OFL). Slike gredo skozi `components/Img.tsx`, okras se naloži po prikazu (`components/AfterLoad.tsx`). Kontaktni obrazec pošilja e-pošto prek **Resend**.
 
 ## Funkcije
 - Računalnik in telefon na vrhu, na katerih se menjajo posnetki pravih projektov
@@ -42,7 +42,7 @@ Brez `RESEND_API_KEY` stran deluje, le kontaktni obrazec javi napako.
 - **Projekti (slike, povezave, tehnologije):** [data/projects.ts](data/projects.ts)
 - **Ime, kontakti, povezave, CV:** [lib/siteConfig.ts](lib/siteConfig.ts). Gumb za CV se pokaže, ko dodaš `public/cv.pdf` in nastaviš `cvPath`.
 - **Barve / tema:** CSS spremenljivke v [app/globals.css](app/globals.css)
-- **Posnetki projektov:** `public/projects/<id>/` (`cover`, `telefon`, `dolga` in ostali, `.webp`)
+- **Posnetki projektov:** `public/projects/<id>/` (`cover`, `telefon`, `dolga` in ostali, `.webp`). Po vsaki novi ali zamenjani sliki poženi `npm run images`, da se pripravijo manjše velikosti
 - **Slike za deljenje:** `public/og/` (1200 × 630)
 
 ## Build (produkcija)

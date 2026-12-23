@@ -7,7 +7,8 @@
     "dev:plain": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "images": "node scripts/images.js"
   },
   "dependencies": {
     "next": "14.2.35",

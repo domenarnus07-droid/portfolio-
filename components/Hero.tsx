@@ -4,11 +4,11 @@
 // pravi projekti. Menjava se ustavi, ko je miška na njej, ko vrh ni viden,
 // ko obiskovalec sam izbere projekt ali ima vklopljeno omejeno gibanje.
 import { useEffect, useRef, useState } from "react";
-import Image from "next/image";
 import { projects } from "@/data/projects";
 import { siteConfig } from "@/lib/siteConfig";
 import { useI18n } from "@/lib/i18n";
-import { CodeField } from "./CodeField";
+import { Img } from "./Img";
+import { AfterLoad } from "./AfterLoad";
 import { HeroCode } from "./HeroCode";
 import { build } from "@/lib/build";
 import { useTilt } from "@/lib/useTilt";
@@ -74,19 +74,19 @@ export function Hero() {
       </div>
 
       <div className="hero-screen" onPointerEnter={() => setPaused(true)} onPointerLeave={() => setPaused(false)}>
-        <CodeField />
+        <AfterLoad part="code" />
         <div className="devices-fit">
           <div ref={devices} className="devices" role="img" aria-label={`${current.title}, ${t.hero.onScreen}`}>
             <div {...build(9, "Laptop")} className="device laptop"><div className="screen">
               {shown.map((p) => (
-                <Image key={p.id} src={p.cover} alt="" fill priority={p.id === projects[0].id}
+                <Img key={p.id} src={p.cover} alt="" priority={p.id === projects[0].id}
                   sizes="(max-width: 1024px) 76vw, 44vw"
                   className={`device-shot ${p.id === current.id ? "is-on" : ""}`} />
               ))}
             </div><span className="laptop-base" /></div>
             <div {...build(11, "Phone")} className="device phone"><div className="screen">
               {shown.map((p) => (
-                <Image key={p.id} src={p.phone} alt="" fill priority={p.id === projects[0].id}
+                <Img key={p.id} src={p.phone} alt="" kind="phone" priority={p.id === projects[0].id}
                   sizes="(max-width: 1024px) 18vw, 10vw"
                   className={`device-shot ${p.id === current.id ? "is-on" : ""}`} />
               ))}

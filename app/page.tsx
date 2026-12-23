@@ -6,7 +6,7 @@ import { Services } from "@/components/Services";
 import { About } from "@/components/About";
 import { Changes } from "@/components/Changes";
 import { Contact } from "@/components/Contact";
-import { GitLine } from "@/components/GitLine";
+import { AfterLoad } from "@/components/AfterLoad";
 import { latestCommits } from "@/lib/github";
 import { JsonLd, homeLd } from "@/lib/jsonLd";
 
@@ -27,7 +27,7 @@ export default async function Home() {
       <About />
       <Changes commits={commits} />
       <Contact />
-      <GitLine />
+      <AfterLoad part="git" />
     </div>
   );
 }

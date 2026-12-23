@@ -4,10 +4,10 @@
 // prstom in tipkovnico; slika "potem" se samo obreže (brez premikanja vsebine).
 // Ko pride v vidno polje, se enkrat zapelje sam, da je jasno, čemu služi.
 import { useRef, useState, type CSSProperties } from "react";
-import Image from "next/image";
 import { beforeAfter } from "@/data/projects";
 import { useI18n } from "@/lib/i18n";
 import { useSeen } from "@/lib/useSeen";
+import { Img } from "./Img";
 import { Drag } from "./icons";
 
 // Pot črte: od sredine do stare strani, nato do nove in nazaj na sredino.
@@ -36,8 +36,8 @@ export function BeforeAfter({ wide = false }: { wide?: boolean }) {
   return (
     <figure>
       <div ref={box} className={`ba ${wide ? "is-wide" : ""}`} style={{ "--pos": `${pos}%` } as CSSProperties}>
-        <Image src={beforeAfter.after} alt="" fill sizes={wide ? "92vw" : "(max-width: 1024px) 92vw, 62vw"} />
-        <Image src={beforeAfter.before} alt="" fill sizes={wide ? "92vw" : "(max-width: 1024px) 92vw, 62vw"} className="ba-before" />
+        <Img src={beforeAfter.after} alt="" sizes={wide ? "92vw" : "(max-width: 1024px) 92vw, 62vw"} />
+        <Img src={beforeAfter.before} alt="" sizes={wide ? "92vw" : "(max-width: 1024px) 92vw, 62vw"} className="ba-before" />
         <span className="ba-line" aria-hidden="true"><span className="ba-handle"><Drag /></span></span>
         <input type="range" min={0} max={100} value={pos} aria-label={t.featured.slider}
           aria-valuetext={`${t.featured.before} ${Math.round(pos)} %`}

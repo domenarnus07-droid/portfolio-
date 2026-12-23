@@ -1,9 +1,9 @@
 "use client";
 
 // Stran projekta kot zgodba: izhodišče, kaj sem naredil, rezultat.
-import Image from "next/image";
 import { projects, type ProjectId } from "@/data/projects";
 import { useI18n } from "@/lib/i18n";
+import { Img } from "./Img";
 import { BeforeAfter } from "./BeforeAfter";
 import { Gallery } from "./Gallery";
 import { TransitionLink } from "./TransitionLink";
@@ -36,7 +36,7 @@ export function ProjectStory({ id }: { id: ProjectId }) {
       <p className="mt-4 text-sm text-muted">{t.projects.slow}{!p.github && ` ${t.projects.closed}`}</p>
 
       <div className="shot mt-8 lg:aspect-[21/9]" style={{ viewTransitionName: "project-cover" } as React.CSSProperties}>
-        <XRay id={id}><Image src={p.cover} alt={p.title} fill priority sizes="92vw" /></XRay>
+        <XRay id={id}><Img src={p.cover} alt={p.title} priority sizes="92vw" /></XRay>
       </div>
 
       <div className="story mt-14">

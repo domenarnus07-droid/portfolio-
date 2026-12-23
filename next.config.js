@@ -15,13 +15,10 @@ const nextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
   env: { NEXT_PUBLIC_COMMIT: commit() },
-  images: {
-    // Samo WebP: AVIF je le malo manjši, prva obdelava slike pa traja desetkrat dlje.
-    formats: ["image/webp"],
-    minimumCacheTTL: 60 * 60 * 24 * 30,
-  },
   async headers() {
     return [
+      // Slike se redko menjajo, zato jih brskalnik teden dni ne sprašuje znova.
+      { source: "/projects/:path*", headers: [{ key: "Cache-Control", value: "public, max-age=604800, stale-while-revalidate=2592000" }] },
       {
         source: "/:path*",
         headers: [

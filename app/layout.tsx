@@ -1,5 +1,4 @@
 import type { Metadata, Viewport } from "next";
-import { IBM_Plex_Mono } from "next/font/google";
 import localFont from "next/font/local";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import { Navbar } from "@/components/Navbar";
@@ -7,7 +6,7 @@ import { Footer } from "@/components/Footer";
 import { Sidebar } from "@/components/Sidebar";
 import { PageEffects } from "@/components/PageEffects";
 import { SkipLink } from "@/components/SkipLink";
-import { I18nProvider } from "@/lib/i18n";
+import { I18nProvider } from "@/components/I18nProvider";
 import { siteConfig } from "@/lib/siteConfig";
 import "./globals.css";
 
@@ -26,14 +25,8 @@ const sansExt = localFont({
   declarations: [{ prop: "font-stretch", value: "100% 118%" }],
 });
 
-// Samo za kodo, imena datotek in terminal, zato se ne nalaga vnaprej.
-const mono = IBM_Plex_Mono({
-  subsets: ["latin", "latin-ext"],
-  weight: ["400"],
-  variable: "--font-mono",
-  display: "swap",
-  preload: false,
-});
+// IBM Plex Mono za kodo, imena datotek in terminal, skrajšana enako.
+const mono = localFont({ src: "./fonts/mono.woff2", weight: "400", variable: "--font-mono", adjustFontFallback: false });
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),

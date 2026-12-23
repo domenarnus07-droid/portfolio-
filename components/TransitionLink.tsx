@@ -1,15 +1,20 @@
 "use client";
 
 // Povezava z mehkim prehodom med stranmi. "morph" da sliki v povezavi ime,
-// da se ob kliku poveča v naslovno sliko projekta.
-import Link from "next/link";
-import type { ComponentProps, MouseEvent } from "react";
+// da se ob kliku poveča v naslovno sliko projekta. Stran se pripravi vnaprej,
+// ko gre miška na povezavo ali se je dotakne prst.
+import { useRouter } from "next/navigation";
+import type { AnchorHTMLAttributes, MouseEvent } from "react";
 import { useGo } from "@/lib/useGo";
 
-type Props = Omit<ComponentProps<typeof Link>, "href"> & { href: string; morph?: string };
+type Props = AnchorHTMLAttributes<HTMLAnchorElement> & { href: string; morph?: string };
 
 export function TransitionLink({ href, morph, onClick, ...rest }: Props) {
   const go = useGo();
+  const router = useRouter();
+  const prepare = () => {
+    if (new URL(href, location.href).pathname !== location.pathname) router.prefetch(href);
+  };
 
   function handle(e: MouseEvent<HTMLAnchorElement>) {
     onClick?.(e);
@@ -20,5 +25,5 @@ export function TransitionLink({ href, morph, onClick, ...rest }: Props) {
     go(href);
   }
 
-  return <Link href={href} onClick={handle} {...rest} />;
+  return <a href={href} onClick={handle} onPointerEnter={prepare} onFocus={prepare} {...rest} />;
 }

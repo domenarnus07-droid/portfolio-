@@ -213,8 +213,6 @@
 .tok-key { color: var(--tok-key); }
 .tok-var { color: var(--tok-var); }
 .tok-str { color: var(--tok-str); }
-.tok-fn { color: var(--tok-fn); }
-.tok-cmt { color: var(--tok-cmt); }
 
 /* ---------- Vrh strani ---------- */
 .hero { @apply relative scroll-mt-16 overflow-hidden border-b border-border; --pad: clamp(1.25rem, 4vw, 6rem); }
@@ -300,6 +298,7 @@
   .js .tile-phone.is-out { transform: none; }
 }
 .tile-shots:hover > span { @apply border-primary/60; }
+.img-fill { @apply absolute inset-0 h-full w-full; }
 .tile-shots img { object-fit: cover; object-position: top; }
 @media (min-width: 1024px) { .tile { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 4vw; } }
 

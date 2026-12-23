@@ -3,8 +3,8 @@
 // Posnetki projekta z napisi. Klik odpre povečavo v elementu <dialog>
 // (tipka Esc in zadržan fokus sta že vgrajena v brskalnik).
 import { useRef, useState, type KeyboardEvent } from "react";
-import Image from "next/image";
 import { useI18n } from "@/lib/i18n";
+import { Img } from "./Img";
 import { Close, Left, Right, Zoom } from "./icons";
 
 export function Gallery({ images, captions }: { images: string[]; captions: string[] }) {
@@ -29,7 +29,7 @@ export function Gallery({ images, captions }: { images: string[]; captions: stri
         {images.map((src, i) => (
           <li key={src}>
             <button type="button" onClick={() => show(i)} aria-label={`${t.projects.zoom}: ${captions[i]}`} className="shot shot-zoom">
-              <Image src={src} alt="" fill sizes="(max-width: 640px) 100vw, 46vw" />
+              <Img src={src} alt="" sizes="(max-width: 640px) 100vw, 46vw" />
               <span className="shot-icon"><Zoom /></span>
             </button>
             <p className="mt-2.5 text-sm text-muted">{captions[i]}</p>
@@ -41,7 +41,7 @@ export function Gallery({ images, captions }: { images: string[]; captions: stri
         onClose={() => setActive(null)} onClick={(e) => e.target === e.currentTarget && dialog.current?.close()}>
         {active !== null && (
           <figure>
-            <Image src={images[active]} alt={captions[active]} width={1600} height={1000} sizes="95vw" className="h-auto w-full rounded-lg" />
+            <Img src={images[active]} alt={captions[active]} width={1600} height={1000} sizes="95vw" className="h-auto w-full rounded-lg" />
             <figcaption className="mt-3 flex items-center justify-between gap-4">
               <span>{captions[active]}</span>
               <span className="flex shrink-0 gap-2">
