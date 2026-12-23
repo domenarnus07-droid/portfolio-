@@ -27,5 +27,7 @@ export const START: Design = { name: "", kind: "gostilna", color: "green", tone:
 export function address(name: string) {
   const plain = name.toLowerCase().replace(/đ/g, "d").normalize("NFD").replace(/[\u0300-\u036f]/g, "")
     .replace(/\b(d\.?\s?o\.?\s?o|s\.?\s?p)\b\.?/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
-  return `${plain.slice(0, 28).replace(/-+$/, "") || "podjetje"}.si`;
+  // Predolgo ime skrajša na cele besede.
+  const short = plain.length > 28 ? plain.slice(0, 29).replace(/-[^-]*$/, "").slice(0, 28) : plain;
+  return `${short || "podjetje"}.si`;
 }

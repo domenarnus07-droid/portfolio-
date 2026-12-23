@@ -485,6 +485,7 @@
 @media (hover: hover) {
   .contact-row:hover .contact-icon { @apply bg-primary text-primary-on; }
   .picks button:hover { @apply border-primary; }
+  .builder-kinds button:hover { @apply border-primary; }
   .segment button:not([aria-pressed="true"]):hover { @apply bg-primary/10 text-fg; }
 }
 
@@ -499,62 +500,128 @@
 @keyframes snow { to { transform: translate3d(0, 900px, 0); } }
 
 /* ---------- Sestavi si stran ---------- */
-.builder { @apply grid grid-cols-[minmax(0,1fr)] items-center gap-10; }
+.builder { @apply grid grid-cols-[minmax(0,1fr)] gap-8; }
 .builder-form { @apply flex flex-col gap-5; }
-@media (min-width: 1024px) { .builder { grid-template-columns: minmax(18rem, 22rem) minmax(0, 1fr); gap: 4vw; } }
+@media (min-width: 1024px) { .builder { grid-template-columns: minmax(18rem, 21rem) minmax(0, 1fr); gap: 2vw; } .builder-form { @apply justify-between; } }
+.builder-kinds { @apply grid grid-cols-2 gap-2; }
+.builder-kinds button { @apply flex min-h-12 items-center gap-2.5 rounded-md border border-border bg-surface px-3.5 text-left text-sm font-medium; transition: border-color 0.2s, background-color 0.2s, box-shadow 0.2s; }
+.builder-kinds svg { @apply shrink-0 text-muted; transition: color 0.2s; }
+.builder-kinds button[aria-pressed="true"] { @apply border-primary bg-primary/10; box-shadow: inset 0 0 0 1px rgb(var(--color-primary)); }
+.builder-kinds button[aria-pressed="true"] svg { @apply text-primary; }
+.builder-form .segment button { @apply flex basis-0 items-center justify-center gap-2; }
+.builder-form .segment svg { @apply h-4 w-4; }
+.font-sample { @apply text-base leading-none; }
+.is-classic { --serif: "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif; }
+.font-sample.is-classic { font-family: var(--serif); font-stretch: normal; }
+.swatches { @apply grid grid-cols-6 gap-2; }
+.swatches button { @apply flex h-11 items-center justify-center rounded-md; background: var(--swatch); color: var(--swatch-on); transition: box-shadow 0.2s, background-color 0.35s; }
+.swatches svg { opacity: 0; transition: opacity 0.2s; }
+.swatches button[aria-pressed="true"] { box-shadow: 0 0 0 2px rgb(var(--color-bg)), 0 0 0 4px rgb(var(--color-fg)); }
+.swatches button[aria-pressed="true"] svg { opacity: 1; }
+
+/* Oder: enako visok kot obrazec, obarva ga izbrana barva. */
+.builder-view { @apply flex min-w-0 flex-col overflow-hidden rounded-lg border border-border bg-surface; }
+.builder-stage {
+  @apply grid flex-1 content-center; padding: clamp(0.75rem, 2.2vw, 2.25rem) max(clamp(0.75rem, 2.2vw, 2.25rem), (100% - 60rem) / 2); gap: clamp(0.625rem, 1.4vw, 1.5rem); grid-template-columns: 1.6fr 0.4621fr;
+  background: radial-gradient(75% 85% at 62% 45%, color-mix(in srgb, var(--accent) 34%, transparent), transparent), radial-gradient(rgb(var(--color-fg) / 0.09) 1px, transparent 1px) 0 0 / 18px 18px;
+}
+.builder-code { @apply hidden flex-wrap items-center gap-x-6 gap-y-1 border-t border-border px-5 py-3 font-mono text-xs text-muted sm:flex; }
+.builder-code span { @apply inline-flex items-center gap-2; }
+.builder-code b { @apply font-normal text-primary; }
+.builder-code i { @apply h-3 w-3 rounded-sm; background: var(--accent); }
 /* Na telefonu predogled ostane na vrhu, da se vsaka izbira vidi takoj. */
-.builder-view { @apply min-w-0; }
 @media (max-width: 1023px) { .builder-view { @apply order-first; } }
-@media (max-width: 1023px) and (min-height: 640px) { .builder-view { @apply sticky z-10 -mx-1 self-start bg-bg px-1 py-3; top: 4rem; } }
-.swatches { @apply flex flex-wrap gap-3; }
-.swatches button { @apply h-10 w-10 rounded-full; background: var(--swatch); transition: box-shadow 0.2s, background-color 0.35s; }
-.swatches button[aria-pressed="true"] { box-shadow: 0 0 0 3px rgb(var(--color-bg)), 0 0 0 5px rgb(var(--color-fg)); }
-.builder-screen, .builder-phone { @apply relative flex flex-col overflow-hidden border border-border bg-surface; }
-.builder-screen { @apply rounded-lg; aspect-ratio: 16 / 10; }
-.builder-phone { border-radius: clamp(8px, 1.3vw, 18px); }
-.builder-bar { @apply flex shrink-0 items-center gap-1.5 border-b border-border px-3 py-1.5 font-mono text-xs text-muted; }
-.builder-bar i { @apply h-2 w-2 rounded-full bg-border; }
+@media (max-width: 639px) and (min-height: 640px), (max-width: 1023px) and (min-height: 940px) { .builder-view { @apply sticky z-10 self-start; top: 4.5rem; } }
+.builder-screen, .builder-phone { @apply relative flex flex-col overflow-hidden; box-shadow: 0 0 0 1px rgb(var(--color-border)), 0 18px 40px -18px rgb(0 0 0 / 0.55); }
+.builder-screen { @apply rounded-lg bg-raised; aspect-ratio: 16 / 11.4; }
+.builder-phone { border: clamp(2px, 0.35vw, 5px) solid #0a0c10; border-radius: clamp(9px, 1.6vw, 24px); background: #0a0c10; }
+.builder-phone .mock { border-radius: clamp(7px, 1.25vw, 19px); overflow: hidden; }
+.builder-note { @apply hidden w-full font-sans; }
+@media (min-width: 1024px) { .builder-note { @apply block; } }
+@media (min-width: 1440px) { .builder-note { @apply ml-auto w-auto; } }
+@media (min-width: 1024px) and (max-width: 1439px) { .builder-stage { grid-template-columns: 1.6fr 0.56fr; } .builder-screen { aspect-ratio: 16 / 13.5; } }
+.builder-bar { @apply flex shrink-0 items-center gap-1.5 px-3 py-1.5 font-mono text-muted; font-size: clamp(0.5rem, 0.9vw, 0.75rem); }
+.builder-bar i { @apply h-1.5 w-1.5 sm:h-2 sm:w-2 rounded-full bg-border; }
 .builder-bar span { @apply ml-2 truncate; }
 
 /* Predogled: vse mere so v deležih okvirja (cqw), zato je povsod enak. */
-.mock { @apply relative min-h-0 flex-1; container-type: size; --bg: #fff; --ink: #14181f; --soft: #5a6472; --line: #e3e7ed; --on: #fff; }
-.mock.is-dark { --bg: #14171d; --ink: #f1f4f8; --soft: #a6b0bf; --line: #2a303a; --on: #11151b; }
-.mock-page { @apply absolute inset-0 flex flex-col overflow-hidden; padding: 2.6cqw 5cqw 0; font-size: 1.75cqw; line-height: 1.45; background: var(--bg); color: var(--ink); transition: background-color 0.35s, color 0.35s; }
-.mock.is-classic .mock-name, .mock.is-classic .mock-head { font-family: Georgia, "Times New Roman", serif; font-stretch: normal; }
+.mock {
+  @apply relative min-h-0 flex-1; container-type: size;
+  --bg: #fff; --ink: #14181f; --soft: #56606e; --line: #e4e8ee; --on: #fff; --paper: #fff; --r: 1.5cqw;
+  --deep: color-mix(in srgb, var(--accent) 62%, #0b0e13);
+}
+.mock.is-dark { --bg: #14171d; --ink: #f1f4f8; --soft: #a6b0bf; --line: #2a303a; --on: #11151b; --paper: color-mix(in srgb, var(--accent) 16%, #e9edf3); --deep: color-mix(in srgb, var(--accent) 42%, #0b0e13); }
+.mock.is-classic { --r: 0.35cqw; }
+.mock-page { @apply absolute inset-0 flex flex-col overflow-hidden; padding: 2.4cqw 4cqw 3cqw; gap: 2.4cqw; font-size: 1.72cqw; line-height: 1.4; background: var(--bg); color: var(--ink); transition: background-color 0.35s, color 0.35s; }
+.mock.is-classic :is(.mock-name, .mock-head, b) { font-family: var(--serif); font-stretch: normal; }
 .mock-nav { @apply flex items-center justify-between; gap: 3cqw; }
-.mock-name { @apply flex min-w-0 items-center font-semibold; gap: 0.5em; font-size: 1.25em; }
+.mock-name { @apply flex min-w-0 items-center font-semibold; gap: 0.55em; font-size: 1.2em; }
 .mock-name span { @apply truncate; }
-.mock-name i { @apply shrink-0; width: 1em; height: 1em; border-radius: 0.28em; background: var(--accent); transition: background-color 0.35s; }
-.mock-links { @apply flex shrink-0; gap: 2.6cqw; color: var(--soft); }
-.mock-menu { @apply hidden shrink-0 flex-col; gap: 1.1cqw; }
-.mock-menu i { width: 6cqw; height: 0.7cqw; background: var(--ink); }
-.mock-hero { @apply grid flex-1 items-center; grid-template-columns: 1.15fr 1fr; gap: 4cqw; padding-block: 2cqw; }
-.mock-head { @apply font-semibold; font-size: 4.7cqw; line-height: 1.08; letter-spacing: -0.02em; text-wrap: balance; font-stretch: 110%; }
-.mock-text { margin-top: 1.4cqw; color: var(--soft); }
-.mock-button { @apply inline-block font-semibold; margin-top: 2.4cqw; padding: 0.7em 1.4em; border-radius: 0.45em; background: var(--accent); color: var(--on); transition: background-color 0.35s, color 0.35s; }
-.mock-art { @apply flex h-full items-center justify-center; max-height: 34cqw; border-radius: 1.6cqw; color: var(--accent); background: color-mix(in srgb, var(--accent) 14%, var(--bg)); transition: background-color 0.35s, color 0.35s; }
-.mock-art svg { width: 100%; height: 62%; max-height: 40cqw; }
-.mock-cards { @apply grid grid-cols-3; gap: 2cqw; }
-.mock-cards > div { @apply flex items-center; gap: 0.8em; padding: 1.5cqw 1.6cqw; border: 1px solid var(--line); border-bottom: 0; border-radius: 1cqw 1cqw 0 0; transition: border-color 0.35s; }
-.mock-cards i { @apply shrink-0; width: 1.5em; height: 1.5em; border-radius: 0.35em; background: color-mix(in srgb, var(--accent) 24%, var(--bg)); transition: background-color 0.35s; }
+.mock-name i { @apply flex shrink-0 items-center justify-center not-italic uppercase; width: 1.75em; height: 1.75em; font-size: 0.9em; line-height: 1; border-radius: max(var(--r) * 0.6, 1px); background: var(--accent); color: var(--on); }
+.mock-links { @apply flex shrink-0 items-center; gap: 2.6cqw; color: var(--soft); }
+.mock-links span:last-child { padding: 0.35em 1.1em; border: 1px solid var(--line); border-radius: 99px; color: var(--ink); }
+.mock.is-classic .mock-links span:last-child, .mock.is-classic .mock-actions span { border-radius: var(--r); }
+.mock-menu { @apply hidden shrink-0 flex-col items-end; gap: 1.8cqw; }
+.mock-menu i { width: 7cqw; height: 0.8cqw; border-radius: 1cqw; background: var(--ink); }
+.mock-menu i + i { width: 4.6cqw; }
+.mock-hero { @apply grid min-h-0 flex-1 items-center; grid-template-columns: 1fr 1.08fr; gap: 3.6cqw; }
+.mock:is(.is-trgovina, .is-salon) .mock-art { @apply order-first; }
+.mock:is(.is-trgovina, .is-salon) .mock-hero { grid-template-columns: 1.08fr 1fr; }
+.mock-head { @apply font-semibold; font-size: 4.9cqw; line-height: 1.04; letter-spacing: -0.025em; text-wrap: balance; font-stretch: 110%; }
+.mock-text { margin-top: 1.5cqw; color: var(--soft); text-wrap: pretty; }
+.mock-actions { @apply flex items-center font-semibold; margin-top: 2.3cqw; gap: 1cqw; }
+.mock-actions span { @apply whitespace-nowrap; padding: 0.7em 1.35em; border: 1px solid var(--line); border-radius: 99px; }
+.mock-actions span:first-child { background: var(--accent); border-color: var(--accent); color: var(--on); }
+.mock-art { @apply relative h-full min-h-0 overflow-hidden; border-radius: var(--r); }
+.mock.is-classic .mock-art { border-radius: 15cqw 15cqw var(--r) var(--r); }
+.mock-art svg { @apply absolute inset-0 h-full w-full; }
+.mock-cards { @apply grid grid-cols-3; gap: 1.6cqw; }
+.mock-cards > div { @apply flex min-w-0 items-center; gap: 1.3cqw; padding: 0.8cqw; border: 1px solid var(--line); border-radius: var(--r); }
+.mock-thumb { @apply shrink-0 overflow-hidden; width: 7.4cqw; aspect-ratio: 1; border-radius: max(var(--r) * 0.6, 1px); background: color-mix(in srgb, var(--accent) 20%, var(--bg)); }
+.mock-thumb svg { @apply h-full w-full; }
+.mock-cards p { @apply min-w-0; line-height: 1.3; }
+.mock-cards b { @apply block font-semibold; font-size: 1.05em; }
+.mock-cards p span { color: var(--soft); font-size: 0.86em; }
+/* Odtenki ilustracij: od stene (c1) do najtemnejše (c5), papir, les. */
+.mock svg * { transition: fill 0.35s, stroke 0.35s; }
+.mock .c1 { fill: color-mix(in srgb, var(--accent) 20%, var(--bg)); }
+.mock .c2 { fill: color-mix(in srgb, var(--accent) 34%, var(--bg)); }
+.mock .c3 { fill: color-mix(in srgb, var(--accent) 60%, var(--bg)); }
+.mock .c4 { fill: var(--accent); }
+.mock .c5 { fill: var(--deep); }
+.mock .p { fill: var(--paper); }
+.mock .w { fill: #d3a26c; }
+.mock .v { fill: #a87546; }
+.mock .glow { fill: var(--paper); opacity: 0.3; }
+.mock.is-dark .glow { opacity: 0.12; }
+.mock :is(.s4, .s5, .sp) { fill: none; stroke: var(--accent); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+.mock .s5 { stroke: var(--deep); }
+.mock .sp { stroke: var(--paper); }
 @container (max-aspect-ratio: 1/1) {
-  .mock-page { padding: 7cqw 7cqw 0; font-size: 5cqw; }
-  .mock-links { @apply hidden; }
+  .mock-page { padding: 7cqw 6.5cqw; gap: 5.5cqw; font-size: 5cqw; }
+  .mock-page { --r: 4cqw; }
+  .is-classic .mock-page { --r: 0.8cqw; }
+  .mock-links, .mock-actions span:last-child { @apply hidden; }
   .mock-menu { @apply flex; }
-  .mock-hero { grid-template-columns: 1fr; grid-template-rows: auto 1fr; gap: 7cqw; padding-block: 10cqw 7cqw; }
-  .mock-head { font-size: 10.5cqw; }
-  .mock-text { margin-top: 3cqw; }
-  .mock-button { margin-top: 5cqw; }
-  .mock-art { max-height: none; border-radius: 4cqw; }
-  .mock-cards { @apply grid-cols-1; gap: 2.5cqw; }
-  .mock-cards > div { padding: 3cqw 3.5cqw; border-radius: 2.5cqw 2.5cqw 0 0; }
+  .mock.mock .mock-hero.mock-hero { grid-template-columns: 1fr; grid-template-rows: minmax(0, 1fr) auto; gap: 5.5cqw; }
+  .mock .mock-art { @apply order-first; }
+  .mock.is-classic .mock-art { border-radius: 40cqw 40cqw var(--r) var(--r); }
+  .mock-head { font-size: 11cqw; }
+  .mock-text { margin-top: 2.6cqw; line-height: 1.35; }
+  .mock-actions { margin-top: 4.5cqw; }
+  .mock-actions span { padding: 0.65em 1.3em; }
+  .mock-cards { @apply grid-cols-1; }
+  .mock-cards > div { gap: 4cqw; padding: 2.5cqw; }
   .mock-cards > div:not(:first-child) { @apply hidden; }
+  .mock-thumb { width: 17cqw; }
 }
 @media (prefers-reduced-motion: no-preference) {
   .mock-head { animation: mock-in 0.35s var(--ease); }
-  .mock-art svg { animation: mock-in 0.45s var(--ease); }
+  .mock-art svg { animation: mock-art 0.5s var(--ease); }
+  .mock-thumb svg { animation: mock-in 0.4s var(--ease); }
 }
 @keyframes mock-in { from { opacity: 0; transform: translateY(8%); } }
+@keyframes mock-art { from { opacity: 0; transform: scale(1.05); } }
 
 /* ---------- Preveri svojo stran ---------- */
 .checks li { @apply grid items-center gap-x-3 border-t border-border px-4 py-2.5; grid-template-columns: 1.125rem 1fr; }
