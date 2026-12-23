@@ -98,7 +98,7 @@ export const en: Dict = {
       when: { takoj: ["ASAP", "Deadline: as soon as possible."], mesec: ["In two months", "Deadline: in two months."], kasneje: ["No rush", "Deadline: no rush."] },
       site: { ne: ["Not yet", "I don't have a site yet."], da: ["Yes", "I already have a site."] },
     },
-    answer: "server response", waiting: "waiting for a click",
+    server: "server", waiting: "waiting for a click",
     noAnswer: "no response",
     send: "Send message", sending: "Sending …", sent: "Sent", ok: "Your message is sent. Thank you!",
     errName: "Enter your name.", errEmail: "Enter a valid email address.", errMsg: "Write at least a short sentence.",

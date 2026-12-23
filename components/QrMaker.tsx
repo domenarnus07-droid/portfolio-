@@ -2,10 +2,12 @@
 "use client";
 
 // QR koda v živo na strani projekta QR Generator. Vse se zgodi v brskalniku.
-import { useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { assemble } from "@/lib/assemble";
 import { useI18n } from "@/lib/i18n";
 import { KINDS, QUIET, content, matrix, toPath, toSvg, type Kind, type Matrix } from "@/lib/qr";
 import { siteConfig } from "@/lib/siteConfig";
+import { useSeen } from "@/lib/useSeen";
 
 // Dokler je polje prazno, koda pelje na moje podatke.
 const SAMPLE: Record<Kind, string> = { url: siteConfig.url, tel: siteConfig.phoneHref.slice(4), mail: siteConfig.email };
@@ -58,6 +60,18 @@ export function QrMaker() {
   const same = (x: number, y: number) => before?.length === m.length && before[y][x];
   const side = m.length + 2 * QUIET;
 
+  // Prvič se koda sestavi pred očmi; vnos med letom animacijo takoj konča.
+  const out = useRef<HTMLDivElement>(null);
+  const air = useRef<HTMLCanvasElement>(null);
+  const [built, setBuilt] = useState(false);
+  const land = useRef<() => void>();
+  useSeen(out, () => {
+    const code = out.current?.querySelector("svg");
+    if (!air.current || !code) return setBuilt(true);
+    return (land.current = assemble(air.current, code, m, () => setBuilt(true)));
+  });
+  useEffect(() => () => land.current?.(), [m]);
+
   return (
     <section className="qr mt-14" aria-labelledby="qr-title">
       <div>
@@ -81,13 +95,16 @@ export function QrMaker() {
         </div>
       </div>
 
-      <figure className={`panel qr-out ${made ? "" : "is-old"}`}>
+      <div ref={out} className={`qr-out ${made ? "" : "is-old"} ${built ? "is-built" : ""}`}>
+      <figure className="panel">
         <svg viewBox={`0 0 ${side} ${side}`} shapeRendering="crispEdges" role="img" aria-label={`${q.alt}: ${data}`}>
           <path d={toPath(m, same)} />
           <path key={data} className={before ? "qr-new" : undefined} d={toPath(m, (x, y) => !same(x, y))} />
         </svg>
         <figcaption className="panel-bar"><span className="truncate">{data}</span><span className="shrink-0">{m.length} × {m.length}</span></figcaption>
       </figure>
+      {!built && <canvas ref={air} aria-hidden="true" />}
+      </div>
     </section>
   );
 }

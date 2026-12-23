@@ -23,6 +23,7 @@
     --tok-cmt: #5b6b85;
     --side: 15rem;
     --ease: cubic-bezier(0.22, 0.8, 0.3, 1);
+    --ease-move: cubic-bezier(0.77, 0, 0.175, 1);
     color-scheme: light;
   }
 
@@ -171,13 +172,14 @@
     width: var(--side); view-transition-name: site-side;
   }
 }
-.tree { @apply py-3 font-mono text-[0.8125rem]; }
+.tree { @apply relative py-3 font-mono text-[0.8125rem]; }
 .tree a { @apply relative flex min-h-9 items-center gap-2.5 px-5 text-muted; transition: color 0.15s, background-color 0.15s; }
 .tree ul ul a { @apply pl-11; }
 .tree svg { @apply shrink-0 opacity-70; }
 .tree a:hover { @apply text-fg; }
-.tree a[aria-current] { @apply bg-primary/10 text-fg; }
-.tree a[aria-current]::before { content: ""; @apply absolute inset-y-0 left-0 w-0.5 bg-primary; }
+.tree a[aria-current] { @apply text-fg; }
+.tree-mark { @apply pointer-events-none absolute inset-x-0 top-0 bg-primary/10; opacity: 0; transition: transform 0.35s var(--ease), opacity 0.2s; }
+.tree-mark::before { content: ""; @apply absolute inset-y-0 left-0 w-0.5 bg-primary; }
 .tree a:focus-visible { outline-offset: -2px; }
 .mobile-menu .tree a { @apply min-h-11 text-sm; }
 .build { @apply font-mono text-xs text-muted; }
@@ -277,6 +279,7 @@
 .shot { @apply relative block w-full overflow-hidden rounded-lg border border-border bg-surface; aspect-ratio: 16 / 10; }
 .shot img { object-fit: cover; object-position: top; }
 .shot-zoom { cursor: zoom-in; transition: border-color 0.2s; }
+.shot-zoom.is-lifted > * { visibility: hidden; }
 .shot-icon { @apply absolute bottom-3 right-3 flex h-9 w-9 items-center justify-center rounded-lg; background: rgb(8 13 30 / 0.78); color: #fff; }
 @media (hover: hover) {
   .shot-icon { opacity: 0; transition: opacity 0.2s; }
@@ -349,7 +352,8 @@
 
 /* ---------- Ponudba in znanje ---------- */
 .offer { @apply flex flex-col items-start gap-4 border-t border-border py-7; }
-@media (min-width: 768px) { .offer { @apply grid items-center gap-8; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr) auto; } }
+@media (min-width: 768px) and (max-width: 1699px) { .offer h3 { @apply gap-3; font-size: 1.25rem; } .offer .contact-icon { @apply h-10 w-10; } }
+@media (min-width: 768px) { .offer { @apply grid items-center gap-8; grid-template-columns: minmax(max-content, 1fr) minmax(0, 1.4fr) auto; } }
 .about-text { @apply space-y-5 font-medium; font-size: clamp(1.25rem, 1rem + 0.8vw, 1.75rem); line-height: 1.45; letter-spacing: -0.01em; }
 .about-text p + p { @apply text-muted; }
 .skills { @apply mt-10 border-b border-border; }
@@ -412,6 +416,47 @@
 .req { @apply hidden flex-1 flex-col lg:flex; }
 .req-body { @apply flex-1 px-4 py-4 text-[0.8125rem]; line-height: 1.7rem; min-height: calc(11 * 1.7rem + 2rem); overflow-wrap: anywhere; color: var(--tok-cmt); }
 .req-empty { opacity: 0.6; }
+/* Pošiljanje: vrstica postane niz bajtov in odteče, pika nese zahtevo in odgovor. */
+.req-line { @apply relative; }
+.req-line > p:first-child { transition: opacity 0.35s ease calc(0.4s + var(--i) * 25ms); }
+.is-sending .req-line > p:first-child { opacity: 0; transition: opacity 0.08s linear calc(var(--i) * 30ms); }
+.req-bytes { @apply absolute inset-x-0 top-0 overflow-hidden whitespace-nowrap text-primary; animation: bytes 0.6s linear calc(var(--i) * 30ms) both; }
+@keyframes bytes { from { opacity: 0; } 10%, 55% { opacity: 1; transform: none; } to { opacity: 0; transform: translateX(4rem); } }
+.req-wire { @apply items-center border-b-0 border-t; }
+.req-server { color: var(--tok-cmt); }
+.req-track { @apply relative h-px flex-1 bg-border; }
+.req-packet { @apply absolute inset-0 text-primary; opacity: 0; }
+.req-packet::before { content: ""; @apply absolute -left-1 -top-1 h-2 w-2 rounded-full; background: currentColor; box-shadow: 0 0 12px 2px currentColor; }
+.is-sending .req-packet { animation: packet-go 0.55s var(--ease-move) 0.35s both; }
+.is-sending .req-packet::before { animation: beat 0.7s ease-in-out 0.9s infinite alternate; }
+.is-back .req-packet { color: inherit; animation: packet-back 0.5s var(--ease-move) both; }
+.is-back .req-status { animation: fade 0.25s ease-out 0.42s backwards; }
+@keyframes packet-go { from { opacity: 0; transform: none; } 15% { opacity: 1; } to { opacity: 1; transform: translateX(100%); } }
+@keyframes packet-back { from { opacity: 1; transform: translateX(100%); } 85% { opacity: 1; } to { opacity: 0; transform: none; } }
+@keyframes beat { to { transform: scale(1.7); } }
+
+/* Ikone storitev (components/ServiceIcon.tsx). */
+.ico { overflow: visible; }
+.ico * { transform-box: fill-box; transform-origin: center; }
+@keyframes ico-rise { from { opacity: 0; transform: translateY(4px); } }
+@keyframes ico-drop { from { opacity: 0; transform: translateY(-9px); } 40% { opacity: 1; } }
+@keyframes ico-nudge { 40% { transform: translateY(1.5px); } }
+@keyframes ico-turn { 30% { transform: rotate(-32deg); } 70% { transform: rotate(18deg); } }
+@keyframes ico-hop { 45% { transform: translateY(-3px); } }
+.ico-1 { --late: 0.12s; }
+.ico-2 { --late: 0.24s; }
+.ico-3 { --late: 0.36s; }
+.ico-draw { stroke-dasharray: 1; }
+.ico-drop { opacity: 0; }
+.picks button[aria-pressed="true"] .ico-drop { opacity: 1; }
+@media (prefers-reduced-motion: no-preference) {
+  :is(.offer:hover, .offer:focus-within, .picks button:hover, .picks button[aria-pressed="true"]) .ico-draw { animation: draw 0.55s var(--ease-move) var(--late, 0s) backwards; }
+  :is(.offer:hover, .offer:focus-within, .picks button:hover, .picks button[aria-pressed="true"]) .ico-rise { animation: ico-rise 0.35s var(--ease) calc(0.35s + var(--late)) backwards; }
+  :is(.offer:hover, .offer:focus-within, .picks button:hover, .picks button[aria-pressed="true"]) .ico-drop { opacity: 1; animation: ico-drop 0.45s cubic-bezier(0.3, 0, 0.6, 1); }
+  :is(.offer:hover, .offer:focus-within, .picks button:hover, .picks button[aria-pressed="true"]) .ico-nudge { animation: ico-nudge 0.3s ease-out 0.4s; }
+  :is(.offer:hover, .offer:focus-within, .picks button:hover, .picks button[aria-pressed="true"]) .ico-turn { animation: ico-turn 0.8s ease-in-out; }
+  :is(.offer:hover, .offer:focus-within, .picks button:hover, .picks button[aria-pressed="true"]) .ico-hop { animation: ico-hop 0.4s ease-in-out var(--late, 0s); }
+}
 @media (hover: hover) {
   .contact-row:hover .contact-icon { @apply bg-primary text-primary-on; }
   .picks button:hover { @apply border-primary; }
@@ -421,7 +466,9 @@
 /* ---------- QR koda v živo ---------- */
 .qr { @apply grid grid-cols-[minmax(0,1fr)] items-center gap-10; }
 @media (min-width: 1024px) { .qr { grid-template-columns: minmax(0, 1fr) minmax(0, 26rem); gap: 5vw; } }
-.qr-out { @apply w-full max-w-md; transition: opacity 0.2s; }
+.qr-out { @apply relative w-full max-w-md; transition: opacity 0.2s; }
+.qr-out canvas { @apply pointer-events-none absolute; inset: -7rem; width: calc(100% + 14rem); height: calc(100% + 14rem); }
+@media (prefers-reduced-motion: no-preference) { .js .qr-out:not(.is-built) path { opacity: 0; } }
 .qr-out.is-old { opacity: 0.35; }
 .qr-out svg { @apply block w-full; background: #fff; fill: #0b0e16; }
 .qr-out .panel-bar { @apply border-b-0 border-t; }
@@ -454,14 +501,25 @@
 .story-list { @apply space-y-3.5; }
 .story-list li { @apply relative max-w-[44rem] pl-6; }
 .story-list li::before { content: ""; @apply absolute left-0 h-2 w-2 rounded-full bg-primary; top: 0.6em; }
-.next-project { @apply mt-16 flex items-center justify-between gap-6 border-y border-border py-8; transition: color 0.2s; }
-.next-project:hover { @apply text-primary; }
+/* Slika naslednjega projekta gleda izza roba, ob miški se dvigne. */
+.next-project { @apply relative mt-16 flex min-h-[11rem] items-center overflow-hidden border-y border-border lg:min-h-[14rem]; transition: color 0.2s; }
+.next-text { @apply relative z-10 max-w-[48%]; }
+.next-text svg { @apply shrink-0; transition: transform 0.3s var(--ease); }
+.next-cover { @apply absolute -bottom-3 right-0 block w-[46%] overflow-hidden rounded-t-lg border border-b-0 border-border bg-surface md:bottom-auto md:top-8 md:w-[34%]; aspect-ratio: 16 / 10; }
+.next-cover img { object-fit: cover; object-position: top; }
+@media (hover: hover) {
+  .next-cover { transform: translateY(5rem); transition: transform 0.45s var(--ease), border-color 0.2s; }
+  .next-project:hover, .next-project:focus-visible { @apply text-primary; }
+  .next-project:hover .next-cover, .next-project:focus-visible .next-cover { @apply border-primary/60; transform: none; }
+  .next-project:hover .next-text svg { transform: translateX(6px); }
+}
 
 .lightbox { width: min(94vw, 1400px); max-width: none; max-height: 94vh; margin: auto; padding: 0; background: transparent; color: #fff; }
 .lightbox::backdrop { background: rgb(4 7 18 / 0.92); }
-.lightbox[open] { animation: pop 0.22s var(--ease); }
+.lightbox[open]::backdrop, .lightbox[open] figcaption { animation: fade 0.3s ease-out; }
+.lightbox.is-closing::backdrop, .lightbox.is-closing figcaption { opacity: 0; transition: opacity 0.28s ease-out; }
 .lightbox img { max-height: calc(94vh - 5rem); object-fit: contain; }
-@keyframes pop { from { opacity: 0; transform: scale(0.98); } }
+@keyframes fade { from { opacity: 0; } }
 
 /* ---------- Mehki prehodi ---------- */
 /* Razdelki so vidni tudi brez JavaScripta (.js doda skripta v layout.tsx). */

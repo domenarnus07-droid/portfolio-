@@ -2,7 +2,7 @@
 "use client";
 
 // Navigacija kot drevo datotek: razdelki prve strani in strani projektov.
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { projects } from "@/data/projects";
 import { useI18n } from "@/lib/i18n";
@@ -33,13 +33,38 @@ function useActiveSection(home: boolean) {
   return active;
 }
 
+// Oznaka drsi k izbrani vrstici. Med razdelkoma počaka, kjer je.
+function useMark(home: boolean, current: string) {
+  const nav = useRef<HTMLElement>(null);
+  const mark = useRef<HTMLSpanElement>(null);
+  useEffect(() => {
+    if (!nav.current || !mark.current) return;
+    const { style } = mark.current;
+    const place = () => {
+      const row = nav.current?.querySelector<HTMLElement>("a[aria-current]");
+      if (row) {
+        style.transform = `translateY(${row.offsetTop}px)`;
+        style.height = `${row.offsetHeight}px`;
+      }
+      if (row || !home) style.opacity = row ? "1" : "0";
+    };
+    place();
+    const observer = new ResizeObserver(place);
+    observer.observe(nav.current);
+    return () => observer.disconnect();
+  }, [home, current]);
+  return { nav, mark };
+}
+
 export function FileTree({ onPick }: { onPick?: () => void }) {
   const { t } = useI18n();
   const path = usePathname();
   const active = useActiveSection(path === "/");
+  const { nav, mark } = useMark(path === "/", active || path);
 
   return (
-    <nav aria-label={t.nav.main} className="tree">
+    <nav ref={nav} aria-label={t.nav.main} className="tree">
+      <span ref={mark} className="tree-mark" />
       <ul>
         {navLinks.map((l) => (
           <li key={l.id}>

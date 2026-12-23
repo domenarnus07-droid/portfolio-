@@ -97,7 +97,7 @@ export const sl = {
       when: { takoj: ["Čim prej", "Rok: čim prej."], mesec: ["V dveh mesecih", "Rok: v dveh mesecih."], kasneje: ["Ne mudi se", "Rok: ne mudi se."] },
       site: { ne: ["Še ne", "Strani še nimam."], da: ["Da", "Stran že imam."] },
     },
-    answer: "odgovor strežnika", waiting: "čaka na klik",
+    server: "strežnik", waiting: "čaka na klik",
     noAnswer: "ni odgovora",
     send: "Pošlji sporočilo", sending: "Pošiljam …", sent: "Poslano", ok: "Sporočilo je poslano. Hvala!",
     errName: "Vpiši svoje ime.", errEmail: "Vpiši veljaven e-poštni naslov.", errMsg: "Napiši vsaj kratek stavek.",

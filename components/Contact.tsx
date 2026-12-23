@@ -7,16 +7,16 @@ import { BRIEF, BRIEF_KEYS, type Brief, type BriefKey } from "@/lib/brief";
 import type { Dict } from "@/lib/dict/sl";
 import { siteConfig } from "@/lib/siteConfig";
 import { useI18n } from "@/lib/i18n";
-import { onAsk } from "@/lib/prefill";
+import { onAsk, type What } from "@/lib/prefill";
 import { Section } from "./Section";
+import { ServiceIcon } from "./ServiceIcon";
 import { RequestPreview } from "./RequestPreview";
-import { Cart, Check, Chat, GitHub, LinkedIn, Mail, Page, Phone, WhatsApp, Wrench } from "./icons";
+import { Check, GitHub, LinkedIn, Mail, Phone, WhatsApp } from "./icons";
 
 type Status = "idle" | "sending" | "ok" | "limit" | "failed";
 type Field = "name" | "email" | "message";
 // Polnjenje gumba mora biti vidno tudi, ko strežnik odgovori takoj.
 const SHOW = 900;
-const ICONS = { stran: <Page />, trgovina: <Cart />, vzdrzevanje: <Wrench />, drugo: <Chat /> };
 const EMPTY = { name: "", email: "", message: "", company: "" };
 
 // Izbire v stavkih, s katerimi se začne sporočilo.
@@ -121,7 +121,7 @@ export function Contact() {
   const error = (name: Field) =>
     errors[name] && <p id={`c-${name}-err`} className="mt-1.5 text-sm text-danger">{errors[name]}</p>;
 
-  const choice = (key: BriefKey, className: string, icons?: Record<string, ReactNode>) => (
+  const choice = (key: BriefKey, className: string, icon?: (v: string) => ReactNode) => (
     <div role="group" aria-labelledby={`b-${key}`}>
       <span id={`b-${key}`} className="label">{c.brief.ask[key]}</span>
       <div className={className}>
@@ -129,7 +129,7 @@ export function Contact() {
           const on = ask.brief[key] === v;
           return (
             <button key={v} type="button" aria-pressed={on} onClick={() => choose({ ...ask.brief, [key]: on ? undefined : v })}>
-              {icons?.[v]}<span>{option(c.brief, key, v)[0]}</span>
+              {icon?.(v)}<span>{option(c.brief, key, v)[0]}</span>
             </button>
           );
         })}
@@ -168,7 +168,7 @@ export function Contact() {
           {/* Skrito polje: izpolnijo ga samo roboti. */}
           <input type="text" name="company" tabIndex={-1} autoComplete="off" aria-hidden="true"
             className="absolute -left-[9999px] h-0 w-0 opacity-0" value={form.company} onChange={(e) => set("company", e.target.value)} />
-          {choice("what", "picks", ICONS)}
+          {choice("what", "picks", (v) => <ServiceIcon id={v as What} />)}
           <div className="grid gap-6 xl:grid-cols-[3fr_2fr]">
             {choice("when", "segment")}
             {choice("site", "segment")}

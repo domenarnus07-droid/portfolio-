@@ -14,7 +14,11 @@ export function TransitionLink({ href, morph, onClick, ...rest }: Props) {
   const go = useGo();
   const router = useRouter();
   const prepare = () => {
-    if (new URL(href, location.href).pathname !== location.pathname) router.prefetch(href);
+    if (new URL(href, location.href).pathname === location.pathname) return;
+    router.prefetch(href);
+    // Velika različica slike, da je na novi strani že pripravljena.
+    const source = morph && document.getElementById(morph)?.querySelector("img");
+    if (source) Object.assign(new Image(), { sizes: "92vw", srcset: source.srcset });
   };
 
   function handle(e: MouseEvent<HTMLAnchorElement>) {
@@ -22,7 +26,11 @@ export function TransitionLink({ href, morph, onClick, ...rest }: Props) {
     if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     e.preventDefault();
     const image = morph ? document.getElementById(morph) : null;
-    if (image) image.style.setProperty("view-transition-name", "project-cover");
+    if (image) {
+      // Ime sme imeti samo en element: na strani projekta ga prevzame naslednji.
+      document.querySelectorAll<HTMLElement>("[data-cover]").forEach((el) => el.style.setProperty("view-transition-name", "none"));
+      image.style.setProperty("view-transition-name", "project-cover");
+    }
     go(href);
   }
 

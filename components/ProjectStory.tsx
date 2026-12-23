@@ -40,7 +40,7 @@ export function ProjectStory({ id }: { id: ProjectId }) {
       </header>
       <p className="mt-4 text-sm text-muted">{t.projects.slow}{!p.github && ` ${t.projects.closed}`}</p>
 
-      <div className="shot mt-8 lg:aspect-[21/9]" style={{ viewTransitionName: "project-cover" } as React.CSSProperties}>
+      <div data-cover className="shot mt-8 lg:aspect-[21/9]" style={{ viewTransitionName: "project-cover" } as React.CSSProperties}>
         <XRay id={id}><Img src={p.cover} alt={p.title} priority sizes="92vw" /></XRay>
       </div>
 
@@ -77,12 +77,12 @@ export function ProjectStory({ id }: { id: ProjectId }) {
         <Gallery images={p.gallery} captions={text.captions} />
       </section>
 
-      <TransitionLink href={`/projekti/${next.id}`} className="next-project">
-        <span>
+      <TransitionLink href={`/projekti/${next.id}`} morph="next-cover" className="next-project">
+        <span className="next-text">
           <span className="block text-sm text-muted">{t.projects.next}</span>
-          <span className="mt-1 block text-h2 font-semibold">{next.title}</span>
+          <span className="mt-1 flex items-center gap-3 text-h2 font-semibold">{next.title} <Right /></span>
         </span>
-        <Right />
+        <span id="next-cover" className="next-cover"><Img src={next.cover} alt="" sizes="(max-width: 767px) 60vw, 34vw" /></span>
       </TransitionLink>
     </article>
   );
