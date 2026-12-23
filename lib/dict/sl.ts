@@ -65,7 +65,7 @@ export const sl = {
   builder: {
     title: "Sestavi si stran",
     desc: "Vpiši ime, izberi barvo in poglej, kako bi bila videti tvoja stran.",
-    name: "Ime podjetja", sample: "Tvoje podjetje",
+    name: "Ime podjetja", end: "si", sample: "Tvoje podjetje",
     ask: { kind: "Dejavnost", color: "Barva", tone: "Ozadje", font: "Pisava" },
     kinds: {
       obrt: { label: "Obrt", nav: ["Storitve", "Dela", "Kontakt"], head: "Delo, na katero se zaneseš", text: "Povej, kaj potrebuješ, in dogovorimo se za ogled.", button: "Naroči ogled", cards: [["Novogradnje", "Od temeljev do strehe"], ["Prenove", "Staro postane novo"], ["Popravila", "Hitro in natančno"]] },
@@ -81,7 +81,7 @@ export const sl = {
   check: {
     title: "Preveri svojo stran",
     desc: "Vpiši naslov svoje strani. Odprem jo enkrat in v nekaj sekundah dobiš osem odgovorov.",
-    label: "Naslov strani", run: "Preveri", running: "Preverjam …",
+    label: "Naslov strani", sample: "podjetje.si", run: "Preveri", running: "Preverjam …",
     try: "Poskusi z mojo stranjo",
     count: "pregledov", quiet: "Naslova in ocene ne shranim.", clean: "Vse je v redu.",
     score: "je v redu", of: "od", fix: "Popravi to z mano", mine: "Naslov strani", repair: "Popravilo potrebuje",
@@ -164,18 +164,18 @@ export const sl = {
   },
   items: {
     "elektro-novateh": {
-      short: "Spletna stran za elektroinštalacije z interaktivno hišo, tremi jeziki in lastnim sistemom za termine in račune.",
+      short: "Spletna stran za elektroinštalacije z interaktivno hišo, štirimi jeziki in lastnim sistemom za termine in račune.",
       problem: "Podjetje Elektro Novateh iz Destrnika je potrebovalo stran, na kateri stranka hitro vidi, kaj podjetje dela, in odda povpraševanje. Prva različica je storitve samo naštela. Ni pa pokazala, kaj elektrikar v hiši naredi.",
       did: [
         "Narisal sem hišo, ki se odpre po sobah. Obiskovalec v njej poišče težavo, od varovalke do polnilnice za avto.",
         "Dodal sem drsnik, ki pokaže napeljavo za steno, zemljevid območja dela in obrazec, ki sprejme tudi fotografije.",
         "Za podjetje sem naredil skrbniški del s koledarjem terminov, računi v PDF in prijavo v dveh korakih.",
-        "Stran je v slovenščini, angleščini in hrvaščini ter ima svetlo in temno temo.",
+        "Stran je v slovenščini, angleščini, hrvaščini in nemščini ter ima svetlo in temno temo.",
       ],
       result: "Stran, ki storitve pokaže, namesto da jih samo našteje. Drsenje je gladko tudi z vsemi animacijami.",
       facts: [
         { value: "30 ms", label: "računanja postavitve med drsenjem, prej do 330 ms" },
-        { value: "3", label: "jeziki: slovenski, angleški, hrvaški" },
+        { value: "4", label: "jeziki: slovenski, angleški, hrvaški, nemški" },
         { value: "0", label: "sledilnih piškotkov" },
       ],
       captions: ["Odprta hiša s težavami in storitvami", "Drsnik pokaže napeljavo za steno", "Zemljevid območja dela", "Kontakt v temni temi"],

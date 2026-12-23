@@ -24,10 +24,11 @@ export type Design = {
 export const START: Design = { name: "", kind: "gostilna", color: "green", tone: "light", font: "classic" };
 
 // "Kavarna Lipa d.o.o." postane "kavarna-lipa.si".
-export function address(name: string) {
-  const plain = name.toLowerCase().replace(/đ/g, "d").normalize("NFD").replace(/[\u0300-\u036f]/g, "")
-    .replace(/\b(d\.?\s?o\.?\s?o|s\.?\s?p)\b\.?/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+export function address(name: string, end: string) {
+  const own = end === "de" ? name.replace(/[äöü]/gi, "$&e") : name; // v nemščini je "ü" v naslovu "ue"
+  const plain = own.toLowerCase().replace(/đ/g, "d").replace(/ß/g, "ss").normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+    .replace(/\b(d\.?\s?o\.?\s?o|s\.?\s?p|gmbh)\b\.?/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
   // Predolgo ime skrajša na cele besede.
   const short = plain.length > 28 ? plain.slice(0, 29).replace(/-[^-]*$/, "").slice(0, 28) : plain;
-  return `${short || "podjetje"}.si`;
+  return `${short || "podjetje"}.${end}`;
 }

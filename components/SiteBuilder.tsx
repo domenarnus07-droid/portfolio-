@@ -22,7 +22,7 @@ const kindIcon = (k: Design["kind"]) => (
 );
 
 export function SiteBuilder() {
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
   const b = t.builder;
   const [design, setDesign] = useState(START);
   const set = (change: Partial<Design>) => setDesign((d) => ({ ...d, ...change }));
@@ -44,7 +44,7 @@ export function SiteBuilder() {
 
   const send = () => askFor({
     what: design.kind === "trgovina" ? "trgovina" : "stran",
-    note: `${b.message}: ${[name, b.kinds[design.kind].label, b.colors[design.color], b.tones[design.tone], b.fonts[design.font]].map((x, i) => (i ? x.toLowerCase() : x)).join(", ")}.`,
+    note: `${b.message}: ${[name, b.kinds[design.kind].label, b.colors[design.color], b.tones[design.tone], b.fonts[design.font]].map((x, i) => (i > (lang === "de" ? 1 : 0) ? x.toLowerCase() : x)).join(", ")}.`,
   });
 
   return (
@@ -74,7 +74,7 @@ export function SiteBuilder() {
 
         <div className="builder-view" style={{ "--accent": accent, "--strong": COLORS[design.color][0], "--glow": COLORS[design.color][1] } as CSSProperties}>
           <div className="builder-stage" role="img" aria-label={`${b.preview}: ${name}`}>
-            <div className="builder-screen"><p className="builder-bar"><i /><i /><i /><span>{address(name)}</span></p>{mock}</div>
+            <div className="builder-screen"><p className="builder-bar"><i /><i /><i /><span>{address(name, b.end)}</span></p>{mock}</div>
             <div className="builder-phone">{mock}</div>
           </div>
           {/* Izbire, kot jih vidi programer. */}

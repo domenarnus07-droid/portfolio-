@@ -1,8 +1,8 @@
 // © 2026 Domen Arnuš. Vse pravice pridržane.
 "use client";
 
-// Slovenščina je v osnovnem paketu, angleščina in hrvaščina se naložita šele,
-// ko ju obiskovalec izbere.
+// Slovenščina je v osnovnem paketu, ostali jeziki se naložijo šele,
+// ko jih obiskovalec izbere.
 import { startTransition, useCallback, useEffect, useState, type ReactNode } from "react";
 import { sl, type Dict } from "@/lib/dict/sl";
 import { I18nContext, type Lang } from "@/lib/i18n";
@@ -12,6 +12,7 @@ const load: Record<Lang, () => Promise<Dict>> = {
   sl: async () => sl,
   en: async () => (await import("@/lib/dict/en")).en,
   hr: async () => (await import("@/lib/dict/hr")).hr,
+  de: async () => (await import("@/lib/dict/de")).de,
 };
 
 export function I18nProvider({ children }: { children: ReactNode }) {
@@ -32,7 +33,7 @@ export function I18nProvider({ children }: { children: ReactNode }) {
     try {
       saved = localStorage.getItem(KEY);
     } catch {}
-    if (saved === "en" || saved === "hr") setLang(saved);
+    if (saved && saved !== "sl" && saved in load) setLang(saved as Lang);
   }, [setLang]);
 
   return <I18nContext.Provider value={{ ...state, setLang }}>{children}</I18nContext.Provider>;

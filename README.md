@@ -21,7 +21,7 @@ Zgrajeno z **Next.js (App Router)**, **TypeScript** in **Tailwind CSS**. Animaci
 - QR koda v živo na strani projekta QR Generator (`lib/qr.ts`)
 - Stran 404, ki predlaga najbližji pravi naslov (`lib/suggest.ts`)
 - Zadnji commiti iz javnih repozitorijev (`lib/github.ts`, osvežijo se vsako uro)
-- Slovenščina, angleščina, hrvaščina; temni in svetli način
+- Slovenščina, angleščina, hrvaščina, nemščina; temni in svetli način
 - Spoštuje nastavitev za omejeno gibanje in deluje na telefonu
 - SEO: opisi, sitemap, strukturirani podatki, slike za deljenje
 

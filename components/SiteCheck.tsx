@@ -27,7 +27,7 @@ const lower = (s: string) => s[0].toLowerCase() + s.slice(1);
 type Problem = "address" | "unreachable" | "asleep" | "limit";
 
 export function SiteCheck() {
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
   const c = t.check;
   const [address, setAddress] = useState("");
   const [state, setState] = useState<"idle" | "running" | Problem | Report>("idle");
@@ -57,7 +57,7 @@ export function SiteCheck() {
     }
   }
 
-  const note = report && `${c.mine}: ${report.host}.${wrong.length ? ` ${c.repair}: ${wrong.map((x) => lower(c.items[x.id][0])).join(", ")}.` : ""}`;
+  const note = report && `${c.mine}: ${report.host}.${wrong.length ? ` ${c.repair}: ${wrong.map((x) => lang === "de" ? c.items[x.id][0] : lower(c.items[x.id][0])).join(", ")}.` : ""}`;
 
   return (
     <Section id="check" title={c.title} desc={c.desc}>
@@ -69,7 +69,7 @@ export function SiteCheck() {
           <span className="check-field">
             <Globe />
             <input id="check-address" type="text" inputMode="url" autoComplete="url" autoCapitalize="none" spellCheck={false} maxLength={300}
-              placeholder="podjetje.si" value={address} aria-invalid={Boolean(problem)} aria-describedby="check-problem"
+              placeholder={c.sample} value={address} aria-invalid={Boolean(problem)} aria-describedby="check-problem"
               onChange={(e) => { setAddress(e.target.value); if (problem) setState("idle"); }} />
           </span>
           <button type="submit" className="btn btn-primary" aria-disabled={state === "running"}>{state === "running" ? c.running : c.run}</button>

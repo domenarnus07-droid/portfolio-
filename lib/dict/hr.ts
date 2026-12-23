@@ -66,7 +66,7 @@ export const hr: Dict = {
   builder: {
     title: "Složi svoju stranicu",
     desc: "Upiši ime, odaberi boju i pogledaj kako bi izgledala tvoja stranica.",
-    name: "Ime tvrtke", sample: "Tvoja tvrtka",
+    name: "Ime tvrtke", end: "hr", sample: "Tvoja tvrtka",
     ask: { kind: "Djelatnost", color: "Boja", tone: "Pozadina", font: "Pismo" },
     kinds: {
       obrt: { label: "Obrt", nav: ["Usluge", "Radovi", "Kontakt"], head: "Rad na koji se možeš osloniti", text: "Reci što trebaš i dogovorit ćemo dolazak.", button: "Dogovori dolazak", cards: [["Novogradnje", "Od temelja do krova"], ["Obnove", "Staro postaje novo"], ["Popravci", "Brzo i precizno"]] },
@@ -82,7 +82,7 @@ export const hr: Dict = {
   check: {
     title: "Provjeri svoju stranicu",
     desc: "Upiši adresu svoje stranice. Otvorim je jednom i za nekoliko sekundi dobiješ osam odgovora.",
-    label: "Adresa stranice", run: "Provjeri", running: "Provjeravam …",
+    label: "Adresa stranice", sample: "tvrtka.hr", run: "Provjeri", running: "Provjeravam …",
     try: "Isprobaj s mojom stranicom",
     count: "provjera", quiet: "Adresu i ocjenu ne spremam.", clean: "Sve je u redu.",
     score: "je u redu", of: "od", fix: "Popravi to sa mnom", mine: "Adresa", repair: "Popravak treba",
@@ -165,18 +165,18 @@ export const hr: Dict = {
   },
   items: {
     "elektro-novateh": {
-      short: "Web stranica za elektroinstalacije s interaktivnom kućom, tri jezika i vlastitim sustavom za termine i račune.",
+      short: "Web stranica za elektroinstalacije s interaktivnom kućom, četiri jezika i vlastitim sustavom za termine i račune.",
       problem: "Tvrtka Elektro Novateh iz Destrnika trebala je stranicu na kojoj klijent brzo vidi čime se tvrtka bavi i pošalje upit. Prva je verzija usluge samo nabrojila. Nije pokazala što električar u kući radi.",
       did: [
         "Nacrtao sam kuću koja se otvara po sobama. Posjetitelj u njoj traži problem, od osigurača do punionice za auto.",
         "Dodao sam klizač koji pokazuje instalaciju u zidu, kartu područja rada i obrazac koji prima i fotografije.",
         "Za tvrtku sam napravio administraciju s kalendarom termina, PDF računima i prijavom u dva koraka.",
-        "Stranica je na slovenskom, engleskom i hrvatskom te ima svijetlu i tamnu temu.",
+        "Stranica je na slovenskom, engleskom, hrvatskom i njemačkom te ima svijetlu i tamnu temu.",
       ],
       result: "Stranica koja usluge pokazuje umjesto da ih samo nabraja. Pomicanje je glatko i sa svim animacijama.",
       facts: [
         { value: "30 ms", label: "računanja rasporeda tijekom pomicanja, prije do 330 ms" },
-        { value: "3", label: "jezika: slovenski, engleski, hrvatski" },
+        { value: "4", label: "jezika: slovenski, engleski, hrvatski, njemački" },
         { value: "0", label: "kolačića za praćenje" },
       ],
       captions: ["Otvorena kuća s problemima i uslugama", "Klizač pokazuje instalaciju u zidu", "Karta područja rada", "Kontakt u tamnoj temi"],

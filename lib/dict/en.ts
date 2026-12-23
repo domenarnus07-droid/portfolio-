@@ -66,7 +66,7 @@ export const en: Dict = {
   builder: {
     title: "Build your own page",
     desc: "Type a name, pick a colour and see what your website could look like.",
-    name: "Company name", sample: "Your company",
+    name: "Company name", end: "com", sample: "Your company",
     ask: { kind: "Business", color: "Colour", tone: "Background", font: "Typeface" },
     kinds: {
       obrt: { label: "Trade", nav: ["Services", "Work", "Contact"], head: "Work you can rely on", text: "Tell us what you need and we'll arrange a visit.", button: "Book a visit", cards: [["New builds", "From ground to roof"], ["Renovations", "Old becomes new"], ["Repairs", "Quick and precise"]] },
@@ -82,7 +82,7 @@ export const en: Dict = {
   check: {
     title: "Check your website",
     desc: "Type the address of your site. I open it once and you get eight answers in a few seconds.",
-    label: "Website address", run: "Check", running: "Checking …",
+    label: "Website address", sample: "company.com", run: "Check", running: "Checking …",
     try: "Try it with my site",
     count: "checks", quiet: "I don't store the address or the score.", clean: "Everything is fine.",
     score: "are fine", of: "of", fix: "Fix this with me", mine: "Address", repair: "Needs fixing",
@@ -165,18 +165,18 @@ export const en: Dict = {
   },
   items: {
     "elektro-novateh": {
-      short: "A website for an electrical company with an interactive house, three languages and its own system for appointments and invoices.",
+      short: "A website for an electrical company with an interactive house, four languages and its own system for appointments and invoices.",
       problem: "Elektro Novateh, a company from Destrnik, needed a site where customers quickly see what it does and send an enquiry. The first version only listed the services. It didn't show what an electrician does in a house.",
       did: [
         "I drew a house that opens room by room. Visitors look for their problem inside, from a blown fuse to a car charger.",
         "I added a slider that shows the wiring inside a wall, a map of the service area and a form that accepts photos.",
         "For the company I made an admin area with an appointment calendar, PDF invoices and two-step login.",
-        "The site is in Slovenian, English and Croatian, with a light and a dark theme.",
+        "The site is in Slovenian, English, Croatian and German, with a light and a dark theme.",
       ],
       result: "A site that shows the services instead of only listing them. Scrolling stays smooth with all the animations on.",
       facts: [
         { value: "30 ms", label: "of layout work while scrolling, down from up to 330 ms" },
-        { value: "3", label: "languages: Slovenian, English, Croatian" },
+        { value: "4", label: "languages: Slovenian, English, Croatian, German" },
         { value: "0", label: "tracking cookies" },
       ],
       captions: ["The open house with problems and services", "The slider shows wiring inside a wall", "Map of the service area", "Contact in the dark theme"],

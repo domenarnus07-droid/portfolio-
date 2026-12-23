@@ -10,10 +10,10 @@ export type Commit = { sha: string; title: string; message: string; repo: string
 // Datum se oblikuje tu, ker je Intl v brskalniku med odpiranjem strani počasen.
 const format = (lang: Lang) =>
   new Intl.DateTimeFormat(lang, { day: "numeric", month: "numeric", year: "numeric", timeZone: "Europe/Ljubljana" });
-const FORMATS = { sl: format("sl"), en: format("en"), hr: format("hr") };
+const FORMATS = { sl: format("sl"), en: format("en"), hr: format("hr"), de: format("de") };
 function day(date: string): Commit["day"] {
   const d = new Date(date);
-  return { sl: FORMATS.sl.format(d), en: FORMATS.en.format(d), hr: FORMATS.hr.format(d) };
+  return { sl: FORMATS.sl.format(d), en: FORMATS.en.format(d), hr: FORMATS.hr.format(d), de: FORMATS.de.format(d) };
 }
 
 const ENTITIES: Record<string, string> = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'" };
