@@ -24,7 +24,7 @@ export const en: Dict = {
   },
   projects: {
     title: "Three more projects",
-    desc: "Point at a picture and the page scrolls down.",
+    desc: "Point at a picture to see the code beneath it.",
     descTouch: "A picture moves when it is in the middle of your screen.",
     more: "Story",
     live: "Open the site",

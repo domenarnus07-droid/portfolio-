@@ -10,6 +10,8 @@ Zgrajeno z **Next.js (App Router)**, **TypeScript**, **Tailwind CSS** in **next-
 - Stran za vsak projekt (`/projekti/<id>`): izhodišče, izziv, rešitev, posnetki
 - Navigacija kot drevo datotek, terminal
 - Prava koda strani v ozadju vrha (`components/CodeField.tsx`), tema se zamenja vrstico za vrstico (`lib/viewTransition.ts`)
+- Stran se ob prvem odprtju zgradi iz obrisov (`lib/build.ts`), git veja kaže, kje si (`components/GitLine.tsx`)
+- Rentgen pokaže izsek prave kode pod sliko projekta (`components/XRay.tsx`, `data/xray.ts`)
 - Kontaktni obrazec (Resend), ki pokaže pravi odgovor strežnika
 - Zadnji commiti iz javnih repozitorijev (`lib/github.ts`, osvežijo se vsako uro)
 - Slovenščina, angleščina, hrvaščina; temni in svetli način

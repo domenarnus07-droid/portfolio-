@@ -10,6 +10,8 @@ import { siteConfig } from "@/lib/siteConfig";
 import { useI18n } from "@/lib/i18n";
 import { CodeField } from "./CodeField";
 import { HeroCode } from "./HeroCode";
+import { build } from "@/lib/build";
+import { useTilt } from "@/lib/useTilt";
 import { reducedMotion } from "@/lib/viewTransition";
 
 const STEP = 5000;
@@ -17,6 +19,8 @@ const STEP = 5000;
 export function Hero() {
   const { t } = useI18n();
   const ref = useRef<HTMLElement>(null);
+  const devices = useRef<HTMLDivElement>(null);
+  useTilt(ref, devices);
   const [active, setActive] = useState(0);
   const [auto, setAuto] = useState(false);
   const [paused, setPaused] = useState(false);
@@ -54,17 +58,17 @@ export function Hero() {
   return (
     <section id="home" ref={ref} className="hero">
       <div className="hero-text">
-        <p className="flex items-center gap-2 text-sm text-muted">
+        <p {...build(1)} className="flex w-fit items-center gap-2 text-sm text-muted">
           <span className="h-2 w-2 rounded-full bg-ok" />
           {t.hero.badge}
         </p>
-        <h1 className="mt-4 text-h1 font-semibold">
+        <h1 {...build(2, "h1")} className="mt-4 w-fit text-h1 font-semibold">
           {t.hero.greeting} <span className="block whitespace-nowrap">{siteConfig.name}</span>
         </h1>
-        <p className="mt-5 max-w-lg text-lg text-muted">{t.hero.role}</p>
+        <p {...build(4, "p")} className="mt-5 w-fit max-w-lg text-lg text-muted">{t.hero.role}</p>
         <div className="mt-7 flex flex-wrap gap-3">
-          <a href="#projects" className="btn btn-primary">{t.hero.ctaProjects}</a>
-          <a href="#contact" className="btn btn-ghost">{t.hero.ctaContact}</a>
+          <a {...build(5)} href="#projects" className="btn btn-primary">{t.hero.ctaProjects}</a>
+          <a {...build(6)} href="#contact" className="btn btn-ghost">{t.hero.ctaContact}</a>
         </div>
         <HeroCode active={active} running={running} onPick={choose} />
       </div>
@@ -72,21 +76,21 @@ export function Hero() {
       <div className="hero-screen" onPointerEnter={() => setPaused(true)} onPointerLeave={() => setPaused(false)}>
         <CodeField />
         <div className="devices-fit">
-          <div className="devices" role="img" aria-label={`${current.title}, ${t.hero.onScreen}`}>
-            <div className="laptop">
+          <div ref={devices} className="devices" role="img" aria-label={`${current.title}, ${t.hero.onScreen}`}>
+            <div {...build(9, "Laptop")} className="device laptop"><div className="screen">
               {shown.map((p) => (
                 <Image key={p.id} src={p.cover} alt="" fill priority={p.id === projects[0].id}
                   sizes="(max-width: 1024px) 76vw, 44vw"
                   className={`device-shot ${p.id === current.id ? "is-on" : ""}`} />
               ))}
-            </div>
-            <div className="phone">
+            </div></div>
+            <div {...build(11, "Phone")} className="device phone"><div className="screen">
               {shown.map((p) => (
                 <Image key={p.id} src={p.phone} alt="" fill priority={p.id === projects[0].id}
                   sizes="(max-width: 1024px) 18vw, 10vw"
                   className={`device-shot ${p.id === current.id ? "is-on" : ""}`} />
               ))}
-            </div>
+            </div></div>
           </div>
         </div>
       </div>

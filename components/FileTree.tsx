@@ -16,13 +16,15 @@ function useActiveSection(home: boolean) {
     if (!home) return setActive("");
     const observer = new IntersectionObserver(
       (entries) => entries.forEach((e) => {
-        if (e.isIntersecting) setActive(e.target.id);
-        else setActive((a) => (a === e.target.id ? "" : a));
+        // Ostali projekti so svoj razdelek, v drevesu pa spadajo v isto mapo.
+        const id = e.target.id.replace("more-", "");
+        if (e.isIntersecting) setActive(id);
+        else setActive((a) => (a === id ? "" : a));
       }),
       { rootMargin: "-45% 0px -50% 0px" }
     );
-    navLinks.forEach((l) => {
-      const el = document.getElementById(l.id);
+    ["more-projects", ...navLinks.map((l) => l.id)].forEach((id) => {
+      const el = document.getElementById(id);
       if (el) observer.observe(el);
     });
     return () => observer.disconnect();

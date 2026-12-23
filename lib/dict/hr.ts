@@ -24,7 +24,7 @@ export const hr: Dict = {
   },
   projects: {
     title: "Još tri projekta",
-    desc: "Prijeđi mišem preko slike i stranica se spusti prema dolje.",
+    desc: "Prijeđi mišem preko slike i pogledaj kakav je kod ispod nje.",
     descTouch: "Slika se pomakne kad je na sredini zaslona.",
     more: "Priča",
     live: "Otvori stranicu",

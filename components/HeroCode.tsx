@@ -5,6 +5,7 @@
 import { useEffect, useState } from "react";
 import { useTheme } from "next-themes";
 import { projects } from "@/data/projects";
+import { build } from "@/lib/build";
 import { ACCENTS, setAccent, useAccent } from "@/lib/accent";
 import { useI18n } from "@/lib/i18n";
 import { useThemeSwitch } from "./ThemeToggle";
@@ -26,7 +27,7 @@ export function HeroCode({ active, running, onPick }: { active: number; running:
   ];
 
   return (
-    <div className="panel mt-9 max-w-lg">
+    <div {...build(7, "HeroCode")} className="mt-9 max-w-lg"><div className="panel">
       <p className="panel-bar"><span>{c.name}.ts</span><span className="font-sans">{c.hint}</span></p>
       <div className="code code-lines">
         <div><span>{key(c.projects)}[</span></div>
@@ -50,6 +51,6 @@ export function HeroCode({ active, running, onPick }: { active: number; running:
           </div>
         ))}
       </div>
-    </div>
+    </div></div>
   );
 }

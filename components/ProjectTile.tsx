@@ -1,12 +1,13 @@
 "use client";
 
-// Polje projekta. Ob prehodu z miško se dolg posnetek strani odpelje
-// navzdol (samo CSS). Na telefonu se to zgodi, ko je polje na sredini zaslona.
+// Polje projekta. Miška na sliki pokaže rentgen (XRay), na telefonu pa se dolg
+// posnetek strani odpelje navzdol, ko je polje na sredini zaslona.
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import Image from "next/image";
 import type { Project } from "@/data/projects";
 import { useI18n } from "@/lib/i18n";
 import { TransitionLink } from "./TransitionLink";
+import { XRay } from "./XRay";
 import { External, GitHub } from "./icons";
 
 export function ProjectTile({ project }: { project: Project }) {
@@ -51,9 +52,11 @@ export function ProjectTile({ project }: { project: Project }) {
       </div>
       <TransitionLink href={href} morph={imageId} tabIndex={-1} aria-hidden="true"
         className={`tile-shot pan ${pan ? "is-pan" : ""}`} style={{ "--pan": `${seconds}s` } as CSSProperties}>
-        <span id={imageId} className="pan-window">
-          <Image src={long.src} alt="" width={long.w} height={long.h} sizes="(max-width: 1024px) 92vw, 42vw" />
-        </span>
+        <XRay id={project.id}>
+          <span id={imageId} className="pan-window">
+            <Image src={long.src} alt="" width={long.w} height={long.h} sizes="(max-width: 1024px) 92vw, 42vw" />
+          </span>
+        </XRay>
       </TransitionLink>
     </article>
   );

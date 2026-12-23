@@ -7,6 +7,7 @@ import { useI18n } from "@/lib/i18n";
 import { BeforeAfter } from "./BeforeAfter";
 import { Gallery } from "./Gallery";
 import { TransitionLink } from "./TransitionLink";
+import { XRay } from "./XRay";
 import { External, GitHub, Left, Right } from "./icons";
 
 export function ProjectStory({ id }: { id: ProjectId }) {
@@ -35,7 +36,7 @@ export function ProjectStory({ id }: { id: ProjectId }) {
       <p className="mt-4 text-sm text-muted">{t.projects.slow}{!p.github && ` ${t.projects.closed}`}</p>
 
       <div className="shot mt-8 lg:aspect-[21/9]" style={{ viewTransitionName: "project-cover" } as React.CSSProperties}>
-        <Image src={p.cover} alt={p.title} fill priority sizes="92vw" />
+        <XRay id={id}><Image src={p.cover} alt={p.title} fill priority sizes="92vw" /></XRay>
       </div>
 
       <div className="story mt-14">

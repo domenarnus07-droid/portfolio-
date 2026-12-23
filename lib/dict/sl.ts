@@ -23,7 +23,7 @@ export const sl = {
   },
   projects: {
     title: "Še trije projekti",
-    desc: "Pojdi z miško na sliko in stran se odpelje navzdol.",
+    desc: "Pojdi z miško na sliko in poglej, kakšna koda je pod njo.",
     descTouch: "Slika se premakne, ko jo imaš na sredini zaslona.",
     more: "Zgodba",
     live: "Odpri stran",

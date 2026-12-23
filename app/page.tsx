@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { Intro } from "@/components/Intro";
 import { Hero } from "@/components/Hero";
 import { Featured } from "@/components/Featured";
 import { Projects } from "@/components/Projects";
@@ -7,6 +6,7 @@ import { Services } from "@/components/Services";
 import { About } from "@/components/About";
 import { Changes } from "@/components/Changes";
 import { Contact } from "@/components/Contact";
+import { GitLine } from "@/components/GitLine";
 import { latestCommits } from "@/lib/github";
 import { JsonLd, homeLd } from "@/lib/jsonLd";
 
@@ -18,9 +18,8 @@ export const revalidate = 3600;
 export default async function Home() {
   const commits = await latestCommits();
   return (
-    <>
+    <div className="relative">
       <JsonLd data={homeLd} />
-      <Intro />
       <Hero />
       <Featured />
       <Projects />
@@ -28,6 +27,7 @@ export default async function Home() {
       <About />
       <Changes commits={commits} />
       <Contact />
-    </>
+      <GitLine />
+    </div>
   );
 }

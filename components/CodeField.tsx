@@ -4,13 +4,13 @@
 // pa se osvetli v barvah urejevalnika. Besedilo se nariše enkrat,
 // potem se premika samo okno z mehkim robom.
 import { useEffect, useRef } from "react";
+import { tokens } from "@/lib/tokens";
 import { reducedMotion } from "@/lib/viewTransition";
 
 const SIZE = 14;
 const LINE = 26;
 const RADIUS = 340;
 const INDENT = 9; // prazen rob ob besedilu, v znakih
-const TOKEN = /(\/\/.*)|("[^"]*"|`[^`]*`)|\b(import|from|export|function|const|let|return|if|new|for|of|typeof|type|async|await|true|false|null)\b|([A-Za-z_]\w*(?=\())/g;
 
 type Piece = { text: string; x: number; y: number; color: string };
 
@@ -18,18 +18,12 @@ function layout(code: string, width: number, height: number, char: number): Piec
   const lines = code.split("\n").filter((l) => l.trim());
   const columns = Math.floor(width / char) - INDENT;
   return Array.from({ length: Math.ceil(height / LINE) }, (_, row) => {
-    const line = lines[row % lines.length].slice(0, columns);
     const pieces: Piece[] = [];
-    let at = 0;
-    const add = (text: string, color: string) => {
-      if (text.trim()) pieces.push({ text, x: (at + INDENT) * char, y: row * LINE + LINE / 2, color });
+    let at = INDENT;
+    for (const { text, color } of tokens(lines[row % lines.length].slice(0, columns))) {
+      if (text.trim()) pieces.push({ text, x: at * char, y: row * LINE + LINE / 2, color });
       at += text.length;
-    };
-    for (const m of line.matchAll(TOKEN)) {
-      add(line.slice(at, m.index), "--tok-var");
-      add(m[0], m[1] ? "--tok-cmt" : m[2] ? "--tok-str" : m[3] ? "--tok-key" : "--tok-fn");
     }
-    add(line.slice(at), "--tok-var");
     return pieces;
   }).flat();
 }

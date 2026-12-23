@@ -57,9 +57,10 @@ export const viewport: Viewport = {
   ],
 };
 
-// Teče pred izrisom: označi, da JavaScript deluje, in uvod pokaže samo enkrat
-// na sejo, samo na prvi strani in samo, če gibanje ni omejeno. Vrne tudi izbrano barvo.
-const boot = `(function(){var c=document.documentElement.classList;c.add('js');try{var a=localStorage.getItem('dc-accent');if(a)document.documentElement.dataset.accent=a}catch(e){}try{var s=sessionStorage;if(s.getItem('dc-intro')||location.pathname!=='/'||location.hash||matchMedia('(prefers-reduced-motion: reduce)').matches)c.add('no-intro');s.setItem('dc-intro','1')}catch(e){c.add('no-intro')}})()`;
+// Teče pred izrisom: označi, da JavaScript deluje, vrne izbrano barvo in sproži
+// gradnjo strani (.building, 3 s). Ta teče enkrat na sejo, samo na vrhu prve strani
+// in samo, če gibanje ni omejeno. Klik, tipka ali drsenje jo takoj zaključi.
+const boot = `(function(){var d=document.documentElement,c=d.classList;c.add('js');try{var a=localStorage.getItem('dc-accent');if(a)d.dataset.accent=a}catch(e){}try{var s=sessionStorage;if(!s.getItem('dc-intro')&&location.pathname==='/'&&!location.hash&&!matchMedia('(prefers-reduced-motion: reduce)').matches){c.add('building');var n=['pointerdown','keydown','wheel','touchmove'],f=function(){c.remove('building');n.forEach(function(x){removeEventListener(x,f)})};n.forEach(function(x){addEventListener(x,f,{passive:true})});setTimeout(f,3100)}s.setItem('dc-intro','1')}catch(e){}})()`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
