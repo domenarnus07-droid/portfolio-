@@ -106,7 +106,7 @@ export const en: Dict = {
     errSend: "The message could not be sent. Write directly to",
   },
   changes: { title: "Latest changes", desc: "The latest commits from my public GitHub repositories." },
-  build: { loaded: "Loaded in" },
+  build: { loaded: "Loaded in", weight: "Page weight", parts: { html: "HTML", code: "Code", font: "Fonts", image: "Images" } },
   footer: { rights: "All rights reserved.", source: "Source of this site", top: "To top" },
   notFound: {
     title: "This page doesn't exist", text: "The link is wrong or the page was removed.", back: "Go to the home page",

@@ -105,7 +105,7 @@ export const sl = {
     errSend: "Sporočila ni bilo mogoče poslati. Piši neposredno na",
   },
   changes: { title: "Zadnje spremembe", desc: "Zadnji commiti iz mojih javnih repozitorijev na GitHubu." },
-  build: { loaded: "Naloženo v" },
+  build: { loaded: "Naloženo v", weight: "Teža strani", parts: { html: "HTML", code: "Koda", font: "Pisava", image: "Slike" } },
   footer: { rights: "Vse pravice pridržane.", source: "Koda te strani", top: "Na vrh" },
   notFound: {
     title: "Te strani ni", text: "Povezava je napačna ali pa je stran umaknjena.", back: "Na prvo stran",

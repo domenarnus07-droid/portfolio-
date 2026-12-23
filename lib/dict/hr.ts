@@ -106,7 +106,7 @@ export const hr: Dict = {
     errSend: "Poruku nije bilo moguće poslati. Piši izravno na",
   },
   changes: { title: "Zadnje promjene", desc: "Zadnji commiti iz mojih javnih repozitorija na GitHubu." },
-  build: { loaded: "Učitano za" },
+  build: { loaded: "Učitano za", weight: "Težina", parts: { html: "HTML", code: "Kod", font: "Font", image: "Slike" } },
   footer: { rights: "Sva prava pridržana.", source: "Kod ove stranice", top: "Na vrh" },
   notFound: {
     title: "Ova stranica ne postoji", text: "Poveznica je pogrešna ili je stranica uklonjena.", back: "Na početnu stranicu",

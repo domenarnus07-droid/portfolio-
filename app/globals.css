@@ -185,6 +185,17 @@
 .build { @apply font-mono text-xs text-muted; }
 .build a { @apply inline-flex min-h-8 items-center gap-2; }
 .build a:hover { @apply text-fg; }
+.weight { @apply inline-flex min-h-8 items-center gap-1.5; }
+.weight:hover:enabled { @apply text-fg; }
+.weight svg { transform: rotate(180deg); transition: transform 0.25s var(--ease); }
+.weight[aria-expanded="true"] svg { transform: none; }
+.weight-parts { @apply invisible grid scroll-mb-5; grid-template-rows: 0fr; transition: grid-template-rows 0.25s var(--ease), visibility 0s 0.25s; }
+.weight-parts.is-open { @apply visible; grid-template-rows: 1fr; transition-delay: 0s; }
+.weight-parts dl { @apply min-h-0 overflow-hidden; max-width: 15rem; }
+.weight-parts dl > div { @apply grid items-center gap-2 leading-6; grid-template-columns: 3.25rem 1fr; }
+.weight-parts dd { @apply grid items-center gap-2; grid-template-columns: 1fr 3.75rem; }
+.weight-bar { @apply h-1.5 rounded-sm bg-primary; transform-origin: left; }
+.weight-size { @apply text-right; }
 
 /* ---------- Gradnja strani ob prvem odprtju ---------- */
 /* ::after prekrije element: najprej se narišejo robovi, nato se odgrne vsebina.
