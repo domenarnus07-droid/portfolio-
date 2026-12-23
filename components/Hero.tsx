@@ -83,7 +83,7 @@ export function Hero() {
                   sizes="(max-width: 1024px) 76vw, 44vw"
                   className={`device-shot ${p.id === current.id ? "is-on" : ""}`} />
               ))}
-            </div></div>
+            </div><span className="laptop-base" /></div>
             <div {...build(11, "Phone")} className="device phone"><div className="screen">
               {shown.map((p) => (
                 <Image key={p.id} src={p.phone} alt="" fill priority={p.id === projects[0].id}

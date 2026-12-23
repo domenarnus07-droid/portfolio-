@@ -210,8 +210,8 @@
 /* ---------- Vrh strani ---------- */
 .hero { @apply relative scroll-mt-16 overflow-hidden border-b border-border; --pad: clamp(1.25rem, 4vw, 6rem); }
 .hero-text { padding: 3rem var(--pad) 2.5rem; }
-.hero-screen { @apply relative; padding: 5rem var(--pad) 0; }
-.devices-fit { @apply relative; container-type: size; aspect-ratio: 2.04; }
+.hero-screen { @apply relative; padding: 5rem var(--pad) clamp(2.5rem, 4.5vw, 5rem); }
+.devices-fit { @apply relative; container-type: inline-size; }
 @media (min-width: 1024px) {
   .hero { @apply grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); min-height: calc(100svh - 4rem); }
   .hero-text { @apply flex flex-col justify-center; padding-right: 0; }
@@ -228,20 +228,21 @@
 .code-lens { @apply absolute left-0 top-0 overflow-hidden; width: 680px; height: 680px; opacity: 0; will-change: transform; mask-image: radial-gradient(closest-side, #000, rgb(0 0 0 / 0.7) 50%, transparent); -webkit-mask-image: radial-gradient(closest-side, #000, rgb(0 0 0 / 0.7) 50%, transparent); }
 .code-lens canvas { will-change: transform; }
 
-/* Zaslona rasteta iz spodnjega roba in stojita v prostoru: vrti ju lib/useTilt.ts.
-   Spodaj segata čez rob, da se ob vrtenju ne pokaže reža. */
-.devices-fit { perspective: 1500px; perspective-origin: 50% 30%; }
-.devices { @apply absolute inset-0 flex items-end justify-between; bottom: -1.75rem; transform-style: preserve-3d; transform-origin: 50% 100%; }
+/* Računalnik in telefon sta vidna v celoti in stojita v prostoru: vrti ju lib/useTilt.ts. */
+.devices-fit { perspective: 1500px; perspective-origin: 50% 50%; }
+.devices { @apply flex items-end justify-between; transform-style: preserve-3d; transform-origin: 50% 60%; }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .devices { transform: rotateX(3deg) rotateY(-7deg); will-change: transform; }
   .device { transform-style: preserve-3d; }
   .phone { transform: translateZ(70px); }
 }
-.laptop { width: 77cqw; --edge: clamp(5px, 1.1cqw, 10px); --round: clamp(9px, 1.8cqw, 18px); }
-.phone { width: 18cqw; --edge: clamp(3px, 0.7cqw, 6px); --round: clamp(9px, 2.4cqw, 22px); }
-.screen { @apply relative overflow-hidden; background: #0b1226; border: solid #1b2333; border-width: var(--edge) var(--edge) 0; border-radius: var(--round) var(--round) 0 0; box-shadow: 0 0 0 1px rgb(var(--color-border)), 0 -20px 80px rgb(var(--color-primary) / 0.14); transition: box-shadow 0.4s; }
-.laptop .screen { aspect-ratio: 16 / 10; }
-.phone .screen { aspect-ratio: 390 / 800; }
+.laptop { width: 80cqw; --edge: clamp(5px, 1.1cqw, 10px); --round: clamp(9px, 1.8cqw, 18px); }
+.phone { width: 16.5cqw; --edge: clamp(3px, 0.7cqw, 6px); --round: clamp(9px, 2.4cqw, 22px); }
+.screen { @apply relative overflow-hidden; background: #0b1226; border: var(--edge) solid #1b2333; border-radius: var(--round); box-shadow: 0 0 0 1px rgb(var(--color-border)), 0 0 80px rgb(var(--color-primary) / 0.14); transition: box-shadow 0.4s; }
+.laptop .screen { @apply mx-[3cqw]; aspect-ratio: 16 / 10; border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
+.laptop-base { @apply relative block; height: clamp(7px, 1.7cqw, 15px); margin-top: 1px; border-radius: 2px 2px 1.6cqw 1.6cqw; background: linear-gradient(#36415a, #1b2333 45%, #121929); box-shadow: 0 0 0 1px rgb(var(--color-border)), 0 24px 50px rgb(4 7 18 / 0.35); }
+.laptop-base::before { content: ""; @apply absolute left-1/2 top-0 h-2/5 -translate-x-1/2; width: 11cqw; border-radius: 0 0 6px 6px; background: #121929; }
+.phone .screen { aspect-ratio: 390 / 844; }
 .device-shot { object-fit: cover; object-position: top; opacity: 0; transition: opacity 0.7s ease; }
 .device-shot.is-on { opacity: 1; }
 
