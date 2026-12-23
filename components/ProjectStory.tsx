@@ -8,9 +8,10 @@ import { useI18n } from "@/lib/i18n";
 import { Img } from "./Img";
 import { BeforeAfter } from "./BeforeAfter";
 import { Gallery } from "./Gallery";
+import { NextProject } from "./NextProject";
 import { TransitionLink } from "./TransitionLink";
 import { XRay } from "./XRay";
-import { External, GitHub, Left, Right } from "./icons";
+import { External, GitHub, Left } from "./icons";
 
 // Naloži se samo na strani tega projekta.
 const QrMaker = dynamic(() => import("./QrMaker").then((m) => m.QrMaker));
@@ -77,13 +78,7 @@ export function ProjectStory({ id }: { id: ProjectId }) {
         <Gallery images={p.gallery} captions={text.captions} />
       </section>
 
-      <TransitionLink href={`/projekti/${next.id}`} morph="next-cover" className="next-project">
-        <span className="next-text">
-          <span className="block text-sm text-muted">{t.projects.next}</span>
-          <span className="mt-1 flex items-center gap-3 text-h2 font-semibold">{next.title} <Right /></span>
-        </span>
-        <span id="next-cover" className="next-cover"><Img src={next.cover} alt="" sizes="(max-width: 767px) 60vw, 34vw" /></span>
-      </TransitionLink>
+      <NextProject key={next.id} project={next} />
     </article>
   );
 }

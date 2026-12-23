@@ -502,18 +502,31 @@
 .story-list { @apply space-y-3.5; }
 .story-list li { @apply relative max-w-[44rem] pl-6; }
 .story-list li::before { content: ""; @apply absolute left-0 h-2 w-2 rounded-full bg-primary; top: 0.6em; }
-/* Slika naslednjega projekta gleda izza roba, ob miški se dvigne. */
-.next-project { @apply relative mt-16 flex min-h-[11rem] items-center overflow-hidden border-y border-border lg:min-h-[14rem]; transition: color 0.2s; }
-.next-text { @apply relative z-10 max-w-[48%]; }
-.next-text svg { @apply shrink-0; transition: transform 0.3s var(--ease); }
-.next-cover { @apply absolute -bottom-3 right-0 block w-[46%] overflow-hidden rounded-t-lg border border-b-0 border-border bg-surface md:bottom-auto md:top-8 md:w-[34%]; aspect-ratio: 16 / 10; }
-.next-cover img { object-fit: cover; object-position: top; }
+/* Naslednji projekt: ukaz zgoraj, spodaj besedilo in cela posnetka. */
+.next-project { @apply mt-16 block overflow-hidden rounded-xl border border-border bg-surface lg:mt-20; }
+.next-bar { @apply flex items-center gap-3 border-b border-border px-5 py-3 font-mono text-[0.8125rem] text-muted sm:px-8; }
+.next-bar svg { @apply shrink-0 text-primary; }
+.next-command { @apply relative whitespace-nowrap; width: calc(var(--n) * 1ch); }
+.next-command > span { @apply block; }
+.next-command::after { content: ""; @apply absolute left-full top-1/2 ml-1 bg-primary; width: 0.6ch; height: 1.25em; margin-top: -0.625em; }
+.next-body { @apply grid gap-8 p-5 sm:p-8 lg:items-center; }
+.next-title { @apply mt-1 block font-semibold tracking-tight; font-size: clamp(2rem, 3.4vw, 3.75rem); line-height: 1.08; transition: color 0.2s; }
+.next-project .btn svg { transition: transform 0.3s var(--ease); }
+@media (min-width: 1024px) { .next-body { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 4vw; padding: clamp(2rem, 3vw, 3.5rem); } }
 @media (hover: hover) {
-  .next-cover { transform: translateY(5rem); transition: transform 0.45s var(--ease), border-color 0.2s; }
-  .next-project:hover, .next-project:focus-visible { @apply text-primary; }
-  .next-project:hover .next-cover, .next-project:focus-visible .next-cover { @apply border-primary/60; transform: none; }
-  .next-project:hover .next-text svg { transform: translateX(6px); }
+  .next-project { transition: border-color 0.25s; }
+  .next-project:hover, .next-project:focus-visible { @apply border-primary/60; }
+  .next-project:hover .next-title, .next-project:focus-visible .next-title { @apply text-primary; }
+  .next-project:hover .btn svg { transform: translateX(4px); }
 }
+@media (prefers-reduced-motion: no-preference) {
+  .js .next-project.in .tile-phone { transform: none; transition-delay: 0.5s, 0s; }
+  .js .next-command > span { clip-path: inset(0 100% 0 0); }
+  .js .next-project.in .next-command > span { clip-path: none; animation: type-text 1s steps(var(--n)) 0.35s backwards; }
+  .js .next-project.in .next-command::after { animation: type-caret 1s steps(var(--n)) 0.35s backwards; }
+}
+@keyframes type-text { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+@keyframes type-caret { from { transform: translateX(calc(var(--n) * -1ch)); } }
 
 .lightbox { width: min(94vw, 1400px); max-width: none; max-height: 94vh; margin: auto; padding: 0; background: transparent; color: #fff; }
 .lightbox::backdrop { background: rgb(4 7 18 / 0.92); }
