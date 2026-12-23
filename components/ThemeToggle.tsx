@@ -1,40 +1,17 @@
+// © 2026 Domen Arnuš. Vse pravice pridržane.
 "use client";
 
-// Gumb za preklop med temno in svetlo temo.
-import { useEffect, useState } from "react";
-import { useTheme } from "next-themes";
+// Preklop med temno in svetlo temo s prehodom, ki novo temo izpiše po vrsticah.
+import { useI18n } from "@/lib/i18n";
+import { switchTheme, useTheme } from "@/lib/theme";
+import { Moon, Sun } from "./icons";
 
 export function ThemeToggle() {
-  const { resolvedTheme, setTheme } = useTheme();
-  const [mounted, setMounted] = useState(false);
-
-  // Počakamo na hidracijo, da preprečimo neujemanje strežnik/odjemalec.
-  useEffect(() => setMounted(true), []);
-
-  const isDark = resolvedTheme === "dark";
-
+  const { t } = useI18n();
+  const dark = useTheme() === "dark";
   return (
-    <button
-      type="button"
-      aria-label={isDark ? "Preklopi na svetlo temo" : "Preklopi na temno temo"}
-      onClick={() => setTheme(isDark ? "light" : "dark")}
-      className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-border bg-surface text-fg transition-colors hover:border-primary hover:text-primary"
-    >
-      {/* Pred hidracijo prikažemo nevtralno ikono, da ni flasha */}
-      {!mounted ? (
-        <span className="h-5 w-5" />
-      ) : isDark ? (
-        // Sonce
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-          <circle cx="12" cy="12" r="4" />
-          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
-        </svg>
-      ) : (
-        // Luna
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
-        </svg>
-      )}
+    <button type="button" onClick={switchTheme} aria-label={dark ? t.nav.toLight : t.nav.toDark} className="icon-btn">
+      {dark ? <Sun /> : <Moon />}
     </button>
   );
 }

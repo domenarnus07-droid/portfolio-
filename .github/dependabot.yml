@@ -1,0 +1,18 @@
+# © 2026 Domen Arnuš. Vse pravice pridržane.
+# Dependabot pripravi zahtevek za združitev samo, ko ima paket znano ranljivost.
+# Deluje, ko je v nastavitvah repozitorija vklopljeno "Dependabot security updates".
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      time: "08:00"
+      timezone: Europe/Ljubljana
+    # 0 izklopi navadne posodobitve, varnostnih ne omeji.
+    open-pull-requests-limit: 0
+    groups:
+      varnost:
+        applies-to: security-updates
+        patterns: ["*"]

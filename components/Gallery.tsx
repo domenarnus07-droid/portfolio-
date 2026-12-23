@@ -1,101 +1,104 @@
+// © 2026 Domen Arnuš. Vse pravice pridržane.
 "use client";
 
-// Galerija posnetkov projekta — lepa mreža + povečava ob kliku (lightbox).
-import { useState } from "react";
-import Image from "next/image";
-import { AnimatePresence, motion } from "framer-motion";
+// Posnetki projekta z napisi. Klik odpre povečavo v elementu <dialog>
+// (tipka Esc in zadržan fokus sta že vgrajena v brskalnik). Slika zraste iz
+// svojega mesta na strani in se ob zapiranju vrne vanj.
+import { useRef, useState, type KeyboardEvent } from "react";
+import { flushSync } from "react-dom";
+import { useI18n } from "@/lib/i18n";
+import { reducedMotion } from "@/lib/viewTransition";
+import { Img } from "./Img";
+import { Close, Left, Right, Zoom } from "./icons";
 
-export function Gallery({ images, title }: { images: string[]; title: string }) {
+const RATIO = 1.6; // vsi posnetki so 16:10
+const EASE = "cubic-bezier(0.32, 0.72, 0, 1)";
+
+export function Gallery({ images, captions }: { images: string[]; captions: string[] }) {
+  const { t } = useI18n();
+  const dialog = useRef<HTMLDialogElement>(null);
+  const thumbs = useRef<(HTMLButtonElement | null)[]>([]);
+  const closing = useRef(false);
   const [active, setActive] = useState<number | null>(null);
+  const many = images.length > 1;
+
+  // Premik velike slike na mesto male, ali null, kadar male ni na zaslonu.
+  function toThumb(i: number) {
+    const from = thumbs.current[i]?.getBoundingClientRect();
+    const big = dialog.current?.querySelector("img");
+    if (!from || !big || reducedMotion() || from.bottom < 0 || from.top > innerHeight) return null;
+    const box = big.getBoundingClientRect();
+    const scale = from.width / Math.min(box.width, box.height * RATIO);
+    const x = from.left + from.width / 2 - box.left - box.width / 2;
+    const y = from.top + from.height / 2 - box.top - box.height / 2;
+    return { big, small: `translate(${x}px, ${y}px) scale(${scale})` };
+  }
+
+  function show(i: number) {
+    flushSync(() => setActive(i));
+    dialog.current?.showModal();
+    const m = toThumb(i);
+    m?.big.animate({ transform: [m.small, "none"] }, { duration: 420, easing: EASE });
+  }
+
+  function close() {
+    if (closing.current || active === null) return;
+    const m = toThumb(active);
+    if (!m) return dialog.current?.close();
+    closing.current = true;
+    dialog.current?.classList.add("is-closing");
+    m.big.animate({ transform: ["none", m.small] }, { duration: 300, easing: EASE, fill: "forwards" })
+      .finished.finally(() => dialog.current?.close());
+  }
+
+  function closed() {
+    closing.current = false;
+    dialog.current?.classList.remove("is-closing");
+    setActive(null);
+  }
+
+  const move = (step: number) => {
+    if (!closing.current) setActive((a) => ((a ?? 0) + step + images.length) % images.length);
+  };
+  const onKey = (e: KeyboardEvent) => {
+    if (e.key === "ArrowRight") move(1);
+    if (e.key === "ArrowLeft") move(-1);
+  };
+  // Mala slika je že naložena, zato je pod veliko, dokler se ta ne prenese.
+  const small = active === null ? "" : thumbs.current[active]?.querySelector("img")?.currentSrc;
 
   return (
     <>
-      <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <ul className={`grid gap-8 sm:grid-cols-2 ${images.length === 3 ? "lg:grid-cols-3" : ""}`}>
         {images.map((src, i) => (
-          <button
-            key={src}
-            type="button"
-            onClick={() => setActive(i)}
-            className="group relative aspect-[16/10] overflow-hidden rounded-xl border border-border bg-bg shadow-sm transition-all hover:-translate-y-1 hover:border-primary/60 hover:shadow-xl hover:shadow-primary/5"
-          >
-            <Image
-              src={src}
-              alt={`${title} — posnetek ${i + 1}`}
-              fill
-              sizes="(max-width: 768px) 100vw, 33vw"
-              className="object-cover object-top transition-transform duration-500 group-hover:scale-105"
-            />
-            <span className="absolute right-2 top-2 rounded-md bg-black/50 px-2 py-1 text-xs text-white opacity-0 transition-opacity group-hover:opacity-100">
-              🔍
-            </span>
-          </button>
+          <li key={src}>
+            <button ref={(el) => { thumbs.current[i] = el; }} type="button" onClick={() => show(i)}
+              aria-label={`${t.projects.zoom}: ${captions[i]}`} className={`shot shot-zoom ${active === i ? "is-lifted" : ""}`}>
+              <Img src={src} alt="" sizes="(max-width: 640px) 100vw, 46vw" />
+              <span className="shot-icon"><Zoom /></span>
+            </button>
+            <p className="mt-2.5 text-sm text-muted">{captions[i]}</p>
+          </li>
         ))}
-      </div>
+      </ul>
 
-      {/* Lightbox z navigacijo */}
-      <AnimatePresence>
+      <dialog ref={dialog} className="lightbox" aria-label={t.projects.gallery} onKeyDown={onKey} onClose={closed}
+        onCancel={(e) => { e.preventDefault(); close(); }} onClick={(e) => e.target === e.currentTarget && close()}>
         {active !== null && (
-          <motion.div
-            className="fixed inset-0 z-[90] flex items-center justify-center bg-black/85 p-4 backdrop-blur-sm"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            onClick={() => setActive(null)}
-            role="dialog"
-            aria-modal="true"
-          >
-            <button
-              type="button"
-              onClick={() => setActive(null)}
-              aria-label="Zapri"
-              className="absolute right-4 top-4 inline-flex h-10 w-10 items-center justify-center rounded-full bg-white/10 text-white hover:bg-white/20"
-            >
-              ✕
-            </button>
-
-            {/* Prejšnja */}
-            <button
-              type="button"
-              onClick={(e) => { e.stopPropagation(); setActive((a) => (a! - 1 + images.length) % images.length); }}
-              aria-label="Prejšnja"
-              className="absolute left-3 inline-flex h-11 w-11 items-center justify-center rounded-full bg-white/10 text-white hover:bg-white/20 sm:left-6"
-            >
-              ‹
-            </button>
-
-            <motion.div
-              key={active}
-              className="relative max-h-[85vh] w-full max-w-5xl overflow-hidden rounded-xl"
-              initial={{ scale: 0.95, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              onClick={(e) => e.stopPropagation()}
-            >
-              <Image
-                src={images[active]}
-                alt={`${title} — posnetek ${active + 1}`}
-                width={1280}
-                height={800}
-                className="h-auto w-full object-contain"
-              />
-            </motion.div>
-
-            {/* Naslednja */}
-            <button
-              type="button"
-              onClick={(e) => { e.stopPropagation(); setActive((a) => (a! + 1) % images.length); }}
-              aria-label="Naslednja"
-              className="absolute right-3 inline-flex h-11 w-11 items-center justify-center rounded-full bg-white/10 text-white hover:bg-white/20 sm:right-6"
-            >
-              ›
-            </button>
-
-            {/* Števec */}
-            <span className="absolute bottom-5 left-1/2 -translate-x-1/2 rounded-full bg-white/10 px-3 py-1 text-sm text-white">
-              {active + 1} / {images.length}
-            </span>
-          </motion.div>
+          <figure>
+            <Img key={active} src={images[active]} alt={captions[active]} width={1600} height={1000} sizes="95vw" className="h-auto w-full rounded-lg"
+              style={small ? { background: `url("${small}") center / contain no-repeat` } : undefined} />
+            <figcaption className="mt-3 flex items-center justify-between gap-4">
+              <span>{captions[active]}</span>
+              <span className="flex shrink-0 gap-2">
+                {many && <button type="button" onClick={() => move(-1)} aria-label={t.projects.prevImg} className="icon-btn"><Left /></button>}
+                {many && <button type="button" onClick={() => move(1)} aria-label={t.projects.nextImg} className="icon-btn"><Right /></button>}
+                <button type="button" onClick={close} aria-label={t.projects.close} className="icon-btn"><Close /></button>
+              </span>
+            </figcaption>
+          </figure>
         )}
-      </AnimatePresence>
+      </dialog>
     </>
   );
 }

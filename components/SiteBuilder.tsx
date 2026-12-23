@@ -1,0 +1,91 @@
+// © 2026 Domen Arnuš. Vse pravice pridržane.
+"use client";
+
+// "Sestavi si stran": izbire na levi, predogled na računalniku in telefonu na desni.
+// Gumb odnese zamisel v kontaktni obrazec.
+import { useState, type CSSProperties, type ReactNode } from "react";
+import { useI18n } from "@/lib/i18n";
+import { COLORS, FONTS, KINDS, START, TONES, address, type Design } from "@/lib/mock";
+import { askFor } from "@/lib/prefill";
+import { Section } from "./Section";
+import { SiteMock } from "./SiteMock";
+import { Check, Moon, Sun } from "./icons";
+
+const ICONS: Record<Design["kind"], ReactNode> = {
+  obrt: <><path d="m3.5 11.5 8.5-7.5 8.5 7.5" /><path d="M6 9.5V20h12V9.5" /><path d="M10 20v-5.5h4V20" /></>,
+  trgovina: <><path d="M5.5 8h13l1 12h-15z" /><path d="M8.5 10.5V7a3.5 3.5 0 0 1 7 0v3.5" /></>,
+  gostilna: <><path d="M4.5 10h12v5a5 5 0 0 1-5 5h-2a5 5 0 0 1-5-5z" /><path d="M16.5 11.5h1.7a2.3 2.3 0 0 1 0 4.6h-1.9" /><path d="M8.5 7c-1-1.2 1-1.8 0-3M12.5 7c-1-1.2 1-1.8 0-3" /></>,
+  salon: <><circle cx="6.5" cy="6.5" r="2.5" /><circle cx="6.5" cy="17.5" r="2.5" /><path d="M8.6 8 20 17.5M8.6 16 20 6.5" /></>,
+};
+const kindIcon = (k: Design["kind"]) => (
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{ICONS[k]}</svg>
+);
+
+export function SiteBuilder() {
+  const { t } = useI18n();
+  const b = t.builder;
+  const [design, setDesign] = useState(START);
+  const set = (change: Partial<Design>) => setDesign((d) => ({ ...d, ...change }));
+  const name = design.name.trim() || b.sample;
+  const dark = design.tone === "dark";
+  const accent = COLORS[design.color][dark ? 1 : 0];
+  const mock = <SiteMock design={design} text={b.kinds[design.kind]} name={name} />;
+
+  const choice = <K extends "kind" | "tone" | "font">(key: K, values: readonly Design[K][], label: (v: Design[K]) => ReactNode, className: string) => (
+    <div role="group" aria-labelledby={`d-${key}`}>
+      <span id={`d-${key}`} className="label">{b.ask[key]}</span>
+      <div className={className}>
+        {values.map((v) => (
+          <button key={v} type="button" aria-pressed={design[key] === v} onClick={() => set({ [key]: v } as Partial<Design>)}>{label(v)}</button>
+        ))}
+      </div>
+    </div>
+  );
+
+  const send = () => askFor({
+    what: design.kind === "trgovina" ? "trgovina" : "stran",
+    note: `${b.message}: ${[name, b.kinds[design.kind].label, b.colors[design.color], b.tones[design.tone], b.fonts[design.font]].map((x, i) => (i ? x.toLowerCase() : x)).join(", ")}.`,
+  });
+
+  return (
+    <Section id="builder" title={b.title} desc={b.desc}>
+      <div className="builder">
+        <div className="builder-form">
+          <div>
+            <label htmlFor="d-name" className="label">{b.name}</label>
+            <input id="d-name" type="text" autoComplete="organization" maxLength={34} className="field" placeholder={b.sample}
+              value={design.name} onChange={(e) => set({ name: e.target.value })} />
+          </div>
+          {choice("kind", KINDS, (v) => <>{kindIcon(v)} {b.kinds[v].label}</>, "builder-kinds")}
+          <div role="group" aria-labelledby="d-color">
+            <span id="d-color" className="label">{b.ask.color}</span>
+            <div className="swatches">
+              {(Object.keys(COLORS) as Design["color"][]).map((c) => (
+                <button key={c} type="button" aria-label={b.colors[c]} title={b.colors[c]} aria-pressed={design.color === c}
+                  style={{ "--swatch": COLORS[c][dark ? 1 : 0], "--swatch-on": dark ? "#11151b" : "#fff" } as CSSProperties} onClick={() => set({ color: c })}><Check /></button>
+              ))}
+            </div>
+          </div>
+          {choice("tone", TONES, (v) => <>{v === "dark" ? <Moon /> : <Sun />} {b.tones[v]}</>, "segment")}
+          {choice("font", FONTS, (v) => <><span className={`font-sample is-${v}`} aria-hidden="true">Aa</span> {b.fonts[v]}</>, "segment")}
+          <a href="#contact" className="btn btn-primary min-h-12 w-full" onClick={send}>{b.send}</a>
+          <p className="text-sm text-muted lg:hidden">{b.note}</p>
+        </div>
+
+        <div className="builder-view" style={{ "--accent": accent } as CSSProperties}>
+          <div className="builder-stage" role="img" aria-label={`${b.preview}: ${name}`}>
+            <div className="builder-screen"><p className="builder-bar"><i /><i /><i /><span>{address(name)}</span></p>{mock}</div>
+            <div className="builder-phone">{mock}</div>
+          </div>
+          {/* Izbire, kot jih vidi programer. */}
+          <div className="builder-code">
+            <span><b>--accent</b> <i />{accent}</span>
+            <span><b>--bg</b> {dark ? "#14171d" : "#ffffff"}</span>
+            <span><b>font</b> {design.font === "classic" ? "Palatino" : "Mona Sans"}</span>
+            <p className="builder-note">{b.note}</p>
+          </div>
+        </div>
+      </div>
+    </Section>
+  );
+}

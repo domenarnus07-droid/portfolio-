@@ -1,44 +1,38 @@
-import { Navbar } from "@/components/Navbar";
-import { ScrollProgress } from "@/components/ScrollProgress";
+// © 2026 Domen Arnuš. Vse pravice pridržane.
+import type { Metadata } from "next";
 import { Hero } from "@/components/Hero";
-import { TechMarquee } from "@/components/TechMarquee";
-import { Stats } from "@/components/Stats";
+import { Featured } from "@/components/Featured";
 import { Projects } from "@/components/Projects";
-import { Skills } from "@/components/Skills";
+import { Services } from "@/components/Services";
+import { SiteBuilder } from "@/components/SiteBuilder";
+import { SiteCheck } from "@/components/SiteCheck";
 import { About } from "@/components/About";
-import { Now } from "@/components/Now";
-import { Timeline } from "@/components/Timeline";
-import { FAQ } from "@/components/FAQ";
+import { Changes } from "@/components/Changes";
 import { Contact } from "@/components/Contact";
-import { CTA } from "@/components/CTA";
-import { Footer } from "@/components/Footer";
-import { ChatBot } from "@/components/ChatBot";
-import { WhatsAppButton } from "@/components/WhatsAppButton";
-import { CookieConsent } from "@/components/CookieConsent";
+import { AfterLoad } from "@/components/AfterLoad";
+import { latestCommits } from "@/lib/github";
+import { JsonLd, homeLd } from "@/lib/jsonLd";
 
-// Single-page portfolio.
-export default function Home() {
+export const metadata: Metadata = { alternates: { canonical: "/" } };
+
+// Commiti z GitHuba se osvežijo največ enkrat na uro.
+export const revalidate = 3600;
+
+export default async function Home() {
+  const commits = await latestCommits();
   return (
-    <>
-      <ScrollProgress />
-      <Navbar />
-      <main>
-        <Hero />
-        <TechMarquee />
-        <Stats />
-        <Projects />
-        <Skills />
-        <About />
-        <Now />
-        <Timeline />
-        <FAQ />
-        <Contact />
-        <CTA />
-      </main>
-      <Footer />
-      <ChatBot />
-      <WhatsAppButton />
-      <CookieConsent />
-    </>
+    <div className="relative">
+      <JsonLd data={homeLd} />
+      <Hero />
+      <Featured />
+      <Projects />
+      <Services />
+      <SiteBuilder />
+      <SiteCheck />
+      <About />
+      <Changes commits={commits} />
+      <Contact />
+      <AfterLoad part="git" />
+    </div>
   );
 }

@@ -1,3 +1,4 @@
+// © 2026 Domen Arnuš. Vse pravice pridržane.
 /*
   Lasten zagon dev strežnika z "brutalnim" bannerjem.
   Banner se izpiše SAMO ENKRAT (ob zagonu): URL, dan, datum, ura.

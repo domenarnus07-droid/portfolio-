@@ -2,15 +2,34 @@
 
 Osebna developer portfolio stran (vizitka) z predstavitvijo projektov.
 
-Zgrajeno z **Next.js (App Router)**, **TypeScript**, **Tailwind CSS**, **Framer Motion** in **next-themes** (temni/svetli način). Pisava **Poppins**. Kontaktni obrazec pošilja e-pošto prek **Resend**.
+Zgrajeno z **Next.js (App Router)**, **TypeScript** in **Tailwind CSS**. Animacije so v CSS, brez dodatne knjižnice. Pisavi **Mona Sans** in **IBM Plex Mono** sta skrajšani na znake, ki jih stran rabi (`app/fonts`, licenca OFL). Slike gredo skozi `components/Img.tsx`, okras se naloži po prikazu (`components/AfterLoad.tsx`). Kontaktni obrazec pošilja e-pošto prek **Resend**.
 
 ## Funkcije
-- Single-page z navigacijo (Domov, Projekti, O meni, Kontakt)
-- Temno modri (navy) dark mode + svetli način, brez "flasha"
-- Subtilne animacije ob scrollanju (fade-in / slide-up)
-- Polno odziven (mobile-first)
-- SEO + Open Graph metapodatki
-- Kontaktni obrazec z validacijo (Resend)
+- Računalnik in telefon na vrhu, na katerih se menjajo posnetki pravih projektov
+- Elektro Novateh kot glavni projekt z drsnikom prej/zdaj
+- Stran za vsak projekt (`/projekti/<id>`): izhodišče, izziv, rešitev, posnetki
+- Navigacija kot drevo datotek, terminal
+- Prava koda strani v ozadju vrha (`components/CodeField.tsx`), tema se zamenja vrstico za vrstico (`lib/viewTransition.ts`)
+- Stran se ob prvem odprtju zgradi iz obrisov (`lib/build.ts`), git veja kaže, kje si (`components/GitLine.tsx`)
+- Animacije, ki se enkrat sprožijo same (drsnik, telefon, terminal, commiti), gredo skozi `lib/useSeen.ts`
+- Videz e-pošte iz obrazca je v `lib/contactMail.ts`
+- Rentgen pokaže izsek prave kode pod sliko projekta (`components/XRay.tsx`, `data/xray.ts`)
+- Kontaktni obrazec (Resend) s tremi kliki za povpraševanje, ki pokaže pravi odgovor strežnika
+- Sestavi si stran: obiskovalec izbere ime, dejavnost in barvo ter vidi predogled (`components/SiteBuilder.tsx`, `lib/mock.ts`)
+- Preveri svojo stran: strežnik enkrat odpre vpisani naslov in oceni osem stvari (`lib/siteCheck.ts`; `lib/publicFetch.ts` ne spusti v zasebna omrežja)
+- Praznična koda od 1. decembra do 6. januarja (`components/CodeSnow.tsx`)
+- QR koda v živo na strani projekta QR Generator (`lib/qr.ts`)
+- Stran 404, ki predlaga najbližji pravi naslov (`lib/suggest.ts`)
+- Zadnji commiti iz javnih repozitorijev (`lib/github.ts`, osvežijo se vsako uro)
+- Slovenščina, angleščina, hrvaščina; temni in svetli način
+- Spoštuje nastavitev za omejeno gibanje in deluje na telefonu
+- SEO: opisi, sitemap, strukturirani podatki, slike za deljenje
+
+## Varnost
+- Glave, med njimi Content-Security-Policy, so v `next.config.js`. Nov zunanji vir (skripta, slika, API) je treba tam dovoliti.
+- Oba API-ja sprejmeta samo zahteve s te strani, v JSON in do 32 kB (`lib/guard.ts`), z omejitvijo poskusov
+- Ranljivosti v paketih spremlja Dependabot (`.github/dependabot.yml`): ko jo najde, pripravi zahtevek za združitev
+- Stran o zasebnosti je `/zasebnost`, besedilo je v slovarju pod `privacy`. Dopolni ga, ko dodaš kaj, kar zbira ali pošilja podatke
 
 ## Zagon (razvoj)
 ```bash
@@ -30,11 +49,12 @@ CONTACT_TO=domen.arnus07@gmail.com
 Brez `RESEND_API_KEY` stran deluje, le kontaktni obrazec javi napako.
 
 ## Urejanje vsebine
-- **Projekti:** [data/projects.ts](data/projects.ts)
-- **Ime, slogan, povezave, "O meni", skills:** [lib/siteConfig.ts](lib/siteConfig.ts)
+- **Besedila (vsa, v treh jezikih):** [lib/dict/sl.ts](lib/dict/sl.ts), [en.ts](lib/dict/en.ts), [hr.ts](lib/dict/hr.ts)
+- **Projekti (slike, povezave, tehnologije):** [data/projects.ts](data/projects.ts)
+- **Ime, kontakti, povezave, CV:** [lib/siteConfig.ts](lib/siteConfig.ts). Gumb za CV se pokaže, ko dodaš `public/cv.pdf` in nastaviš `cvPath`.
 - **Barve / tema:** CSS spremenljivke v [app/globals.css](app/globals.css)
-- **Screenshoti projektov:** `public/projects/` (zamenjaj `.svg` placeholderje)
-- **Maskot:** prostor v [components/Hero.tsx](components/Hero.tsx); **CV:** `public/cv.pdf` + `cvPath` v siteConfig
+- **Posnetki projektov:** `public/projects/<id>/` (`cover`, `telefon`, `dolga` in ostali, `.webp`). Po vsaki novi ali zamenjani sliki poženi `npm run images`, da se pripravijo manjše velikosti
+- **Slike za deljenje:** `public/og/` (1200 × 630)
 
 ## Build (produkcija)
 ```bash
@@ -67,13 +87,14 @@ Odpri http://localhost:3000.
 
 ## Struktura
 ```
-app/            # App Router (layout, page, globals.css, api/contact)
-components/      # Navbar, Hero, Projects, About, Contact, Footer, ui/
-data/projects.ts# Podatki o projektih
-lib/siteConfig.ts# Konfiguracija strani
-public/projects/ # Screenshoti
-scripts/dev.js  # Dev zagon z banerjem
+app/              # strani, api/contact, koda.txt, sitemap
+components/       # deli strani
+data/projects.ts  # projekti
+lib/dict/         # besedila SL, EN, HR
+lib/siteConfig.ts # kontakti in povezave
+public/projects/  # posnetki projektov
+scripts/dev.js    # razvojni zagon z banerjem
 ```
 
 ---
-© Domen Arnuš
+© 2026 Domen Arnuš. Vse pravice pridržane, pogoji so v datoteki [LICENSE](LICENSE).

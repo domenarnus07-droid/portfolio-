@@ -1,84 +1,37 @@
-import Image from "next/image";
-import Link from "next/link";
-import { notFound } from "next/navigation";
+// © 2026 Domen Arnuš. Vse pravice pridržane.
 import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { ProjectStory } from "@/components/ProjectStory";
 import { projects } from "@/data/projects";
-import { siteConfig } from "@/lib/siteConfig";
-import { Badge } from "@/components/ui/Badge";
-import { Gallery } from "@/components/Gallery";
+import { sl } from "@/lib/dict/sl";
+import { JsonLd, projectLd } from "@/lib/jsonLd";
 
-// Generiraj statične poti za vse projekte.
-export function generateStaticParams() {
-  return projects.map((p) => ({ id: p.id }));
-}
+type Props = { params: Promise<{ id: string }> };
+const find = (id: string) => projects.find((p) => p.id === id);
 
-export function generateMetadata({ params }: { params: { id: string } }): Metadata {
-  const project = projects.find((p) => p.id === params.id);
+export const dynamicParams = false;
+export const generateStaticParams = () => projects.map((p) => ({ id: p.id }));
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const project = find((await params).id);
   if (!project) return {};
+  const description = sl.items[project.id].short;
+  const image = { url: `/og/${project.id}.jpg?v=2`, width: 1200, height: 630, alt: project.title };
   return {
     title: project.title,
-    description: project.description,
-    openGraph: { title: project.title, description: project.description },
+    description,
+    alternates: { canonical: `/projekti/${project.id}` },
+    openGraph: { type: "article", title: project.title, description, images: [image] },
   };
 }
 
-export default function ProjectPage({ params }: { params: { id: string } }) {
-  const project = projects.find((p) => p.id === params.id);
+export default async function ProjectPage({ params }: Props) {
+  const project = find((await params).id);
   if (!project) notFound();
-
   return (
-    <main className="container-px py-16 sm:py-24">
-      <Link href="/#projects" className="text-sm text-muted transition-colors hover:text-primary">
-        ← Nazaj na projekte
-      </Link>
-
-      <h1 className="mt-6 text-3xl font-bold tracking-tight sm:text-4xl">{project.title}</h1>
-      <p className="mt-3 max-w-2xl text-base leading-relaxed text-muted">{project.description}</p>
-
-      <div className="mt-5 flex flex-wrap gap-2">
-        {project.tech.map((t) => (
-          <Badge key={t}>{t}</Badge>
-        ))}
-      </div>
-
-      <div className="mt-7 flex flex-wrap gap-3">
-        {project.live && (
-          <a
-            href={project.live}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="rounded-full bg-primary px-6 py-3 text-sm font-semibold text-white transition-transform hover:-translate-y-0.5"
-          >
-            Live demo ↗
-          </a>
-        )}
-        {project.github && (
-          <a
-            href={project.github}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="rounded-full border border-border px-6 py-3 text-sm font-semibold text-fg transition-colors hover:border-accent hover:text-accent"
-          >
-            Koda
-          </a>
-        )}
-      </div>
-
-      <div className="mt-10 overflow-hidden rounded-2xl border border-border">
-        <Image
-          src={project.image}
-          alt={`Predogled projekta ${project.title}`}
-          width={1280}
-          height={800}
-          className="h-auto w-full object-cover"
-        />
-      </div>
-
-      {/* Galerija dodatnih posnetkov */}
-      <Gallery
-        title={project.title}
-        images={[1, 2, 3].map((n) => `/projects/${project.id}-${n}.png`)}
-      />
-    </main>
+    <>
+      <JsonLd data={projectLd(project)} />
+      <ProjectStory id={project.id} />
+    </>
   );
 }

@@ -1,55 +1,86 @@
-// Podatki o projektih — uredi tukaj (dodaj/odstrani/popravi).
-// Prazna povezava ("") pomeni, da se gumb ("Live demo" / "Koda") ne prikaže.
-// Sliko daj v public/projects/ in vpiši pot (npr. "/projects/domen-core.png").
+// © 2026 Domen Arnuš. Vse pravice pridržane.
+// Podatki o projektih, ki so enaki v vseh jezikih. Besedila (opis, zgodba,
+// napisi pod slikami) so v lib/dict/*.ts pod ključem "items".
+// Prazna povezava ("") pomeni, da se gumb ne prikaže.
+
+export type ProjectId = "elektro-novateh" | "domen-core" | "studyos" | "qr-generator";
 
 export type Project = {
-  id: string;
+  id: ProjectId;
   title: string;
-  description: string;
   tech: string[];
-  live: string; // URL delujoče strani ali "" če (še) ni online
-  github: string; // URL repozitorija ali "" če ni javno
-  image: string; // pot do screenshota v /public
+  live: string; // URL delujoče strani
+  github: string; // samo, če je repozitorij javen
+  cover: string; // posnetek na računalniku (16:10)
+  wide: string; // posnetek v vrstici na prvi strani (16:10)
+  phone: string; // posnetek na telefonu
+  long: { src: string; w: number; h: number }; // dolg posnetek, ki se odpelje na telefonu
+  gallery: string[]; // isti vrstni red kot "captions" v slovarju
 };
+
+const img = (id: ProjectId, name: string) => `/projects/${id}/${name}.webp`;
 
 export const projects: Project[] = [
   {
-    id: "domen-core",
-    title: "Domen Core",
-    description:
-      "Premium spletna trgovina s čevlji: prijava, košarica, naročila, admin plošča in klepet v realnem času. Hkrati moj maturitetni projekt.",
-    tech: ["Node.js", "Express", "MongoDB", "Socket.io"],
-    live: "https://domen-core.onrender.com",
-    github: "https://github.com/domenarnus07-droid/domen-core",
-    image: "/projects/domen-core.png",
-  },
-  {
-    id: "qr-generator",
-    title: "QR Generator — Elektro Novateh",
-    description: "Spletni generator QR kod in izkaznic za podjetje Elektro Novateh.",
-    tech: ["HTML", "JavaScript", "Framer Motion"],
-    live: "https://qr-koda.onrender.com",
-    github: "https://github.com/domenarnus07-droid/qr-koda",
-    image: "/projects/qr-generator.png",
-  },
-  {
     id: "elektro-novateh",
     title: "Elektro Novateh",
-    description:
-      "Spletna stran s celovitim backendom: koledar, PDF dokumenti, push obvestila in 2FA prijava.",
-    tech: ["Node.js", "Express", "MongoDB", "PDFKit"],
+    tech: ["HTML", "CSS", "JavaScript", "Node.js", "Express", "MongoDB", "PDFKit"],
     live: "https://elektronovateh.onrender.com",
-    github: "https://github.com/domenarnus07-droid/elektronovateh",
-    image: "/projects/elektro-novateh.png",
+    github: "",
+    cover: img("elektro-novateh", "cover"),
+    wide: img("elektro-novateh", "cover"),
+    phone: img("elektro-novateh", "telefon"),
+    long: { src: img("elektro-novateh", "dolga"), w: 1000, h: 4600 },
+    gallery: ["hisa", "za-steno", "zemljevid", "kontakt"].map((n) => img("elektro-novateh", n)),
+  },
+  {
+    id: "domen-core",
+    title: "Domen Core",
+    tech: ["HTML", "CSS", "JavaScript", "Node.js", "Express", "MongoDB", "Socket.io"],
+    live: "https://domen-core.onrender.com",
+    github: "",
+    cover: img("domen-core", "cover"),
+    wide: img("domen-core", "cover"),
+    phone: img("domen-core", "telefon"),
+    long: { src: img("domen-core", "dolga"), w: 1000, h: 1595 },
+    gallery: ["trgovina", "izdelek"].map((n) => img("domen-core", n)),
   },
   {
     id: "studyos",
     title: "StudyOS",
-    description:
-      "Namizni delovni prostor za študente FERI — branje dokumentov, organizacija in prijava.",
-    tech: ["React", "Vite", "Express", "MongoDB"],
+    tech: ["React", "Vite", "JavaScript", "Node.js", "Express", "MongoDB"],
     live: "https://aplikacijafaks.onrender.com",
     github: "https://github.com/domenarnus07-droid/aplikacijafaks",
-    image: "/projects/studyos.png",
+    cover: img("studyos", "cover"),
+    wide: img("studyos", "cover"),
+    phone: img("studyos", "telefon"),
+    long: { src: img("studyos", "dolga"), w: 1000, h: 1319 },
+    gallery: ["urnik", "naloge", "zapiski"].map((n) => img("studyos", n)),
+  },
+  {
+    id: "qr-generator",
+    title: "QR Generator",
+    tech: ["HTML", "CSS", "JavaScript"],
+    live: "https://qr-koda.onrender.com",
+    github: "https://github.com/domenarnus07-droid/qr-koda",
+    cover: img("qr-generator", "cover"),
+    wide: img("qr-generator", "izkaznice"),
+    phone: img("qr-generator", "telefon"),
+    long: { src: img("qr-generator", "dolga"), w: 1000, h: 1301 },
+    gallery: ["orodja", "izkaznice"].map((n) => img("qr-generator", n)),
   },
 ];
+
+// Stara (junij 2026) in nova stran Elektro Novateh za drsnik prej/potem.
+export const beforeAfter = {
+  before: img("elektro-novateh", "prej"),
+  after: img("elektro-novateh", "cover"),
+};
+
+
+// Veščine po skupinah. Kje so uporabljene, se izračuna iz polja "tech" zgoraj.
+export const skillGroups = {
+  front: ["HTML", "CSS", "JavaScript", "TypeScript", "React", "Next.js", "Tailwind CSS"],
+  back: ["Node.js", "Express", "MongoDB", "Socket.io", "PDFKit"],
+  tools: ["Git", "Vite"],
+};
