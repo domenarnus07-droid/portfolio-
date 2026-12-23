@@ -5,6 +5,8 @@ import type { Dict } from "@/lib/dict/sl";
 import type { Design } from "@/lib/mock";
 import { Scene, Thumb } from "./MockArt";
 
+const SLOTS = ["9.00", "10.30", "13.00"];
+
 export function SiteMock({ design, text, name }: { design: Design; text: Dict["builder"]["kinds"]["obrt"]; name: string }) {
   return (
     <div className={`mock is-${design.tone} is-${design.font} is-${design.kind}`}>
@@ -18,6 +20,7 @@ export function SiteMock({ design, text, name }: { design: Design; text: Dict["b
           <div className="mock-copy">
             <p key={text.head} className="mock-head">{text.head}</p>
             <p className="mock-text">{text.text}</p>
+            {design.kind === "salon" && <p className="mock-slots">{SLOTS.map((x, i) => <span key={x} className={i === 1 ? "is-on" : undefined}>{x}</span>)}</p>}
             <p className="mock-actions"><span>{text.button}</span><span>{text.nav[0]}</span></p>
           </div>
           <div className="mock-art"><Scene kind={design.kind} /></div>

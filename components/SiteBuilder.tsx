@@ -72,7 +72,7 @@ export function SiteBuilder() {
           <p className="text-sm text-muted lg:hidden">{b.note}</p>
         </div>
 
-        <div className="builder-view" style={{ "--accent": accent } as CSSProperties}>
+        <div className="builder-view" style={{ "--accent": accent, "--strong": COLORS[design.color][0], "--glow": COLORS[design.color][1] } as CSSProperties}>
           <div className="builder-stage" role="img" aria-label={`${b.preview}: ${name}`}>
             <div className="builder-screen"><p className="builder-bar"><i /><i /><i /><span>{address(name)}</span></p>{mock}</div>
             <div className="builder-phone">{mock}</div>

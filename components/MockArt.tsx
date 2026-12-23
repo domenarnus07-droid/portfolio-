@@ -110,8 +110,8 @@ const THUMBS: Record<Kind, ReactNode[]> = {
     <><path className="p" d="M14 20h24c1 16-3 25-10 26v14h7v5H17v-5h7V46c-7-1-11-10-10-26Z" /><path className="c4" d="M15 29h22c-1 8-4 13-11 13s-10-5-11-13Z" /><path className="c5" d="M50 65V38c0-6 4-7 4-13V12h9v13c0 6 4 7 4 13v27Z" /><path className="p" d="M50 44h17v11H50z" /></>,
   ],
   obrt: [
-    <><path className="c2" d="M0 62h80v18H0z" /><path className="p" d="M18 64V38l22-18 22 18v26Z" /><path className="c4" d="m12 42-4-6 32-26 32 26-4 6-28-23Z" /><path className="c5" d="M34 64V46h12v18z" /></>,
-    <><path className="c3" d="M0 0h44v52H0z" /><rect className="p" x="18" y="16" width="46" height="18" rx="4" /><rect className="c4" x="18" y="16" width="46" height="9" rx="4" /><path className="s5" d="M64 25h7v14H44v8" /><path className="w" d="M40 46h8v24h-8z" /></>,
+    <><path className="c2" d="M-80 62h240v18H-80z" /><path className="p" d="M18 64V38l22-18 22 18v26Z" /><path className="c4" d="m12 42-4-6 32-26 32 26-4 6-28-23Z" /><path className="c5" d="M34 64V46h12v18z" /></>,
+    <><path className="c3" d="M-80 0h124v52H-80z" /><rect className="p" x="18" y="16" width="46" height="18" rx="4" /><rect className="c4" x="18" y="16" width="46" height="9" rx="4" /><path className="s5" d="M64 25h7v14H44v8" /><path className="w" d="M40 46h8v24h-8z" /></>,
     <><path className="w" d="m20 66 32-34 7 7-32 34c-5 3-10-2-7-7Z" /><path className="c5" d="m42 22 12-10c8 0 14 4 18 10l-6 4 4 5-10 10Z" /><path className="c4" d="M12 14h10v10H12zM56 56h12v12H56z" /></>,
   ],
   trgovina: [
@@ -126,6 +126,6 @@ const THUMBS: Record<Kind, ReactNode[]> = {
   ],
 };
 
-const draw = (kind: Kind, box: string, art: ReactNode) => <svg key={kind} viewBox={box} preserveAspectRatio="xMidYMid slice" aria-hidden="true">{art}</svg>;
+const draw = (kind: Kind, box: string, art: ReactNode, fit = "slice") => <svg key={kind} viewBox={box} preserveAspectRatio={`xMidYMid ${fit}`} aria-hidden="true">{art}</svg>;
 export const Scene = ({ kind }: { kind: Kind }) => draw(kind, "0 0 400 320", SCENES[kind]);
-export const Thumb = ({ kind, i }: { kind: Kind; i: number }) => draw(kind, "0 0 80 80", THUMBS[kind][i]);
+export const Thumb = ({ kind, i }: { kind: Kind; i: number }) => draw(kind, "0 0 80 80", THUMBS[kind][i], "meet");
