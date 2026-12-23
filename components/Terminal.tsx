@@ -20,15 +20,15 @@ type Cmd = "help" | "projects" | "skills" | "services" | "about" | "contact" | "
 type Entry = { id: number; input: string; output: ReactNode };
 
 const ALIASES: Record<string, Cmd> = {
-  pomoc: "help", help: "help", "?": "help",
-  projekti: "projects", projects: "projects", ls: "projects",
-  znanja: "skills", vescine: "skills", skills: "skills",
-  ponudba: "services", ponuda: "services", services: "services",
-  omeni: "about", "o meni": "about", about: "about", whoami: "about",
+  pomoc: "help", hilfe: "help", help: "help", "?": "help",
+  projekti: "projects", projekte: "projects", projects: "projects", ls: "projects",
+  znanja: "skills", vescine: "skills", kenntnisse: "skills", skills: "skills",
+  ponudba: "services", ponuda: "services", angebot: "services", services: "services",
+  omeni: "about", "o meni": "about", about: "about", ueber: "about", uber: "about", whoami: "about",
   kontakt: "contact", contact: "contact",
-  odpri: "open", otvori: "open", open: "open", cd: "open",
-  tema: "theme", theme: "theme",
-  pocisti: "clear", ocisti: "clear", clear: "clear", cls: "clear",
+  odpri: "open", otvori: "open", oeffne: "open", offne: "open", open: "open", cd: "open",
+  tema: "theme", theme: "theme", design: "theme",
+  pocisti: "clear", ocisti: "clear", leeren: "clear", clear: "clear", cls: "clear",
   "git tag": "tag", git: "tag",
 };
 

@@ -21,7 +21,7 @@ Zgrajeno z **Next.js (App Router)**, **TypeScript** in **Tailwind CSS**. Animaci
 - QR koda v živo na strani projekta QR Generator (`lib/qr.ts`)
 - Stran 404, ki predlaga najbližji pravi naslov (`lib/suggest.ts`)
 - Zadnji commiti iz javnih repozitorijev (`lib/github.ts`, osvežijo se vsako uro)
-- Slovenščina, angleščina, hrvaščina; temni in svetli način
+- Slovenščina, angleščina, hrvaščina, nemščina; temni in svetli način
 - Spoštuje nastavitev za omejeno gibanje in deluje na telefonu
 - SEO: opisi, sitemap, strukturirani podatki, slike za deljenje
 
@@ -53,7 +53,7 @@ Brez `RESEND_API_KEY` stran deluje, le kontaktni obrazec javi napako.
 - **Projekti (slike, povezave, tehnologije):** [data/projects.ts](data/projects.ts)
 - **Ime, kontakti, povezave, CV:** [lib/siteConfig.ts](lib/siteConfig.ts). Gumb za CV se pokaže, ko dodaš `public/cv.pdf` in nastaviš `cvPath`.
 - **Barve / tema:** CSS spremenljivke v [app/globals.css](app/globals.css)
-- **Posnetki projektov:** `public/projects/<id>/` (`cover`, `telefon`, `dolga` in ostali, `.webp`). Po vsaki novi ali zamenjani sliki poženi `npm run images`, da se pripravijo manjše velikosti
+- **Posnetki projektov:** izvirniki so v `images/<id>/` (`cover`, `telefon`, `dolga` in ostali, vsaj 2560 px široki). Po vsaki novi ali zamenjani sliki poženi `npm run images`, da se v `public/projects/` pripravijo vse velikosti
 - **Slike za deljenje:** `public/og/` (1200 × 630)
 
 ## Build (produkcija)
