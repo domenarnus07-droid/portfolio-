@@ -6,7 +6,8 @@ import { fetchPage, plainRedirect, publicUrl } from "@/lib/publicFetch";
 import { createRateLimit } from "@/lib/rateLimit";
 import { inspect, type Report } from "@/lib/siteCheck";
 
-export const maxDuration = 20;
+export const maxDuration = 30;
+const ASLEEP = [502, 503, 504];
 const limited = createRateLimit(10, 10 * 60 * 1000);
 
 export async function POST(request: Request) {
@@ -16,8 +17,13 @@ export async function POST(request: Request) {
     const start = typeof address === "string" ? publicUrl(address) : null;
     if (!start) throw new Refused(400);
 
-    const page = await fetchPage(start);
-    if (page.status >= 400) throw new Refused(502);
+    let page = await fetchPage(start);
+    // Brezplačno gostovane strani spijo in prvi odgovor je napaka, zato poskusimo še enkrat.
+    if (ASLEEP.includes(page.status)) {
+      await new Promise((r) => setTimeout(r, 4000));
+      page = await fetchPage(start);
+    }
+    if (page.status >= 400) throw new Refused(ASLEEP.includes(page.status) ? 503 : 502);
     const report: Report = {
       host: page.url.hostname,
       checks: inspect({ ...page, https: page.url.protocol === "https:", redirect: await plainRedirect(page.url.hostname) }),

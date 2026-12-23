@@ -11,7 +11,7 @@ import { Section } from "./Section";
 import { Check, Close } from "./icons";
 
 const lower = (s: string) => s[0].toLowerCase() + s.slice(1);
-type Problem = "address" | "unreachable" | "limit";
+type Problem = "address" | "unreachable" | "asleep" | "limit";
 
 export function SiteCheck() {
   const { t } = useI18n();
@@ -33,7 +33,7 @@ export function SiteCheck() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ address }),
       });
-      setState(res.ok ? await res.json() : res.status === 400 ? "address" : res.status === 429 ? "limit" : "unreachable");
+      setState(res.ok ? await res.json() : res.status === 400 ? "address" : res.status === 429 ? "limit" : res.status === 503 ? "asleep" : "unreachable");
     } catch {
       setState("unreachable");
     }

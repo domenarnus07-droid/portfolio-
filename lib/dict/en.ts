@@ -94,7 +94,7 @@ export const en: Dict = {
       gzip: ["Compression", "The data is compressed.", "The data travels uncompressed."],
       headers: ["Protection headers", "The site is well protected.", "Out of four protections it has"],
     },
-    errors: { address: "Type the address of a public site, for example company.com.", unreachable: "The site could not be opened. Check the address and try again.", limit: "Too many attempts. Wait 10 minutes." },
+    errors: { address: "Type the address of a public site, for example company.com.", unreachable: "The site could not be opened. Check the address and try again.", asleep: "The site may still be waking up. Try again in a minute.", limit: "Too many attempts. Wait 10 minutes." },
   },
   about: {
     title: "About me",

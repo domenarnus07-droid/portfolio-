@@ -93,7 +93,7 @@ export const sl = {
       gzip: ["Stiskanje", "Podatki so stisnjeni.", "Podatki potujejo nestisnjeni."],
       headers: ["Zaščitne glave", "Stran ima dobro zaščito.", "Od štirih zaščit jih ima"],
     },
-    errors: { address: "Vpiši naslov javne strani, na primer podjetje.si.", unreachable: "Strani ni bilo mogoče odpreti. Preveri naslov in poskusi znova.", limit: "Preveč poskusov. Počakaj 10 minut." },
+    errors: { address: "Vpiši naslov javne strani, na primer podjetje.si.", unreachable: "Strani ni bilo mogoče odpreti. Preveri naslov in poskusi znova.", asleep: "Stran se morda še zbuja. Poskusi znova čez minuto.", limit: "Preveč poskusov. Počakaj 10 minut." },
   },
   about: {
     title: "O meni",

@@ -94,7 +94,7 @@ export const hr: Dict = {
       gzip: ["Sažimanje", "Podaci su sažeti.", "Podaci putuju nesažeti."],
       headers: ["Zaštitna zaglavlja", "Stranica ima dobru zaštitu.", "Od četiri zaštite ima ih"],
     },
-    errors: { address: "Upiši adresu javne stranice, na primjer tvrtka.hr.", unreachable: "Stranicu nije bilo moguće otvoriti. Provjeri adresu i pokušaj ponovno.", limit: "Previše pokušaja. Pričekaj 10 minuta." },
+    errors: { address: "Upiši adresu javne stranice, na primjer tvrtka.hr.", unreachable: "Stranicu nije bilo moguće otvoriti. Provjeri adresu i pokušaj ponovno.", asleep: "Stranica se možda još budi. Pokušaj ponovno za minutu.", limit: "Previše pokušaja. Pričekaj 10 minuta." },
   },
   about: {
     title: "O meni",
