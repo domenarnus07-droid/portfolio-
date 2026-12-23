@@ -24,7 +24,7 @@ export function ProjectStory({ id }: { id: ProjectId }) {
   const text = t.items[id];
 
   return (
-    <article className="container-px pb-20 pt-10 sm:pt-14">
+    <article className="container-px overflow-x-clip pb-20 pt-10 sm:pt-14">
       <TransitionLink href="/#projects" className="link text-sm"><Left /> {t.projects.back}</TransitionLink>
 
       <header className="mt-6 grid gap-6 lg:grid-cols-[1fr_auto] lg:items-end">
