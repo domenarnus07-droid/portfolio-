@@ -2,12 +2,14 @@
 
 // Mali terminal: obiskovalec vpiše ukaz (ali ga izbere) in dobi odgovor.
 // Ukazi so v slovarju (t.terminal.cmds); razume tudi ukaze ostalih jezikov.
+// Prvi ukaz se enkrat natipka sam, razen če je obiskovalec hitrejši.
 import { useEffect, useRef, useState, type FormEvent, type KeyboardEvent, type ReactNode } from "react";
 import { projects, skillGroups } from "@/data/projects";
 import { siteConfig } from "@/lib/siteConfig";
 import { useI18n } from "@/lib/i18n";
 import { plain } from "@/lib/text";
 import { useGo } from "@/lib/useGo";
+import { useSeen } from "@/lib/useSeen";
 import { useThemeSwitch } from "./ThemeToggle";
 
 type Cmd = "help" | "projects" | "skills" | "services" | "about" | "contact" | "open" | "theme" | "clear";
@@ -35,6 +37,14 @@ export function Terminal() {
   const cursor = useRef(0);
   const nextId = useRef(0);
   const screen = useRef<HTMLDivElement>(null);
+  const box = useRef<HTMLDivElement>(null);
+  const [typing, setTyping] = useState(false);
+  const touched = useRef(false);
+  const take = () => {
+    if (typing) setValue("");
+    touched.current = true;
+    setTyping(false);
+  };
 
   useEffect(() => {
     screen.current?.scrollTo({ top: screen.current.scrollHeight });
@@ -106,6 +116,25 @@ export function Terminal() {
     setLog((l) => [...l.slice(-19), { id: nextId.current++, input: input.trim(), output }]);
   }
 
+  const latestRun = useRef(run);
+  latestRun.current = run;
+  useSeen(box, () => {
+    if (touched.current) return;
+    const word = t.terminal.cmds.projects;
+    let n = 0;
+    setTyping(true);
+    const timer = setInterval(() => {
+      if (touched.current) return clearInterval(timer);
+      n += 1;
+      if (n <= word.length) return setValue(word.slice(0, n));
+      if (n < word.length + 4) return; // kratek premor pred "Enter"
+      clearInterval(timer);
+      setTyping(false);
+      latestRun.current(word);
+    }, 95);
+    return () => clearInterval(timer);
+  }, 0.6);
+
   function submit(e: FormEvent) {
     e.preventDefault();
     run(value);
@@ -122,7 +151,7 @@ export function Terminal() {
   const quick = [t.terminal.cmds.projects, t.terminal.cmds.skills, t.terminal.cmds.contact, t.terminal.cmds.help];
 
   return (
-    <div className="lg:self-start">
+    <div ref={box} className="lg:self-start" onPointerDown={take} onFocus={take}>
       <div className="term">
         <h3 className="panel-bar">{t.terminal.title}</h3>
         <div ref={screen} className="term-screen" role="log" aria-live="polite" tabIndex={0} aria-label={t.terminal.title}>
@@ -137,8 +166,11 @@ export function Terminal() {
         </div>
         <form onSubmit={submit} className="term-form">
           <span className="tok-key" aria-hidden="true">$</span>
+          <span className="term-field">
           <input value={value} onChange={(e) => setValue(e.target.value)} onKeyDown={browse} aria-label={t.terminal.label}
             autoComplete="off" autoCapitalize="none" autoCorrect="off" spellCheck={false} enterKeyHint="go" />
+          {typing && <span className="term-caret" aria-hidden="true" style={{ translate: `${value.length}ch -50%` }} />}
+          </span>
           <button type="submit">{t.terminal.run}</button>
         </form>
       </div>

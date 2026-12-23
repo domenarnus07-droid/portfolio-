@@ -6,10 +6,12 @@ import { siteConfig } from "@/lib/siteConfig";
 import { useI18n } from "@/lib/i18n";
 import { onPrefill } from "@/lib/prefill";
 import { Section } from "./Section";
-import { GitHub, LinkedIn, Mail, Phone, WhatsApp } from "./icons";
+import { Check, GitHub, LinkedIn, Mail, Phone, WhatsApp } from "./icons";
 
 type Status = "idle" | "sending" | "ok" | "limit" | "failed";
 type Field = "name" | "email" | "message";
+// Polnjenje gumba mora biti vidno tudi, ko strežnik odgovori takoj.
+const SHOW = 900;
 // Kratek opis kode HTTP; HTTP/2 ga ne pošilja več.
 const REASON: Record<number, string> = { 200: "OK", 400: "Bad Request", 429: "Too Many Requests", 500: "Internal Server Error", 502: "Bad Gateway" };
 const EMPTY = { name: "", email: "", message: "", company: "" };
@@ -21,7 +23,14 @@ export function Contact() {
   const [errors, setErrors] = useState<Partial<Record<Field, string>>>({});
   const [status, setStatus] = useState<Status>("idle");
   const [reply, setReply] = useState<{ code: number; ms: number } | null>(null);
+  const [sent, setSent] = useState(false); // kljukica na gumbu
   const formRef = useRef<HTMLFormElement>(null);
+
+  useEffect(() => {
+    if (!sent) return;
+    const timer = setTimeout(() => setSent(false), 4000);
+    return () => clearTimeout(timer);
+  }, [sent]);
 
   // Gumb "Povprašaj" v ponudbi pripravi začetek sporočila,
   // a nikoli ne prepiše tega, kar je obiskovalec že napisal.
@@ -41,6 +50,7 @@ export function Contact() {
 
   async function submit(e: FormEvent) {
     e.preventDefault();
+    if (status === "sending") return;
     const found: Partial<Record<Field, string>> = {};
     if (form.name.trim().length < 2) found.name = c.errName;
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(form.email)) found.email = c.errEmail;
@@ -53,6 +63,7 @@ export function Contact() {
     }
     setStatus("sending");
     setReply(null);
+    setSent(false);
     const start = performance.now();
     try {
       const res = await fetch("/api/contact", {
@@ -60,9 +71,12 @@ export function Contact() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(form),
       });
-      setReply({ code: res.status, ms: Math.round(performance.now() - start) });
+      const ms = Math.round(performance.now() - start);
+      await new Promise((r) => setTimeout(r, SHOW - ms));
+      setReply({ code: res.status, ms });
       if (!res.ok) return setStatus(res.status === 429 ? "limit" : "failed");
       setStatus("ok");
+      setSent(true);
       setForm(EMPTY);
     } catch {
       setReply({ code: 0, ms: 0 });
@@ -127,8 +141,9 @@ export function Contact() {
             {error("message")}
           </div>
           <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
-            <button type="submit" disabled={status === "sending"} className="btn btn-primary w-full sm:w-auto">
-              {status === "sending" ? c.sending : c.send}
+            <button type="submit" aria-disabled={status === "sending"}
+              className={`btn btn-primary btn-send ${status === "sending" ? "is-sending" : ""} ${sent ? "is-sent" : ""}`}>
+              {sent ? <><Check /> {c.sent}</> : status === "sending" ? c.sending : c.send}
             </button>
             {/* Prava zahteva: koda in čas prideta iz odgovora strežnika. */}
             <p className="font-mono text-[0.8125rem] text-muted">

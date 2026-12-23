@@ -2,6 +2,7 @@
 // Okoljski spremenljivki: RESEND_API_KEY in CONTACT_TO (prejemnik).
 import { NextResponse } from "next/server";
 import { Resend } from "resend";
+import { contactMail } from "@/lib/contactMail";
 import { createRateLimit } from "@/lib/rateLimit";
 import { siteConfig } from "@/lib/siteConfig";
 
@@ -40,8 +41,7 @@ export async function POST(request: Request) {
       from: process.env.CONTACT_FROM || "Portfolio <onboarding@resend.dev>",
       to: [process.env.CONTACT_TO || siteConfig.email],
       reply_to: email,
-      subject: `Novo sporočilo s portfolia: ${name.replace(/[\r\n]+/g, " ")}`,
-      text: `Ime: ${name}\nE-pošta: ${email}\n\nSporočilo:\n${message}`,
+      ...contactMail({ name, email, message }),
     });
     if (error) {
       console.error("Resend:", error);

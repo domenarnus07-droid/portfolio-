@@ -83,7 +83,7 @@ export const en: Dict = {
     name: "Name", email: "Email", message: "Message",
     namePh: "Your name", emailPh: "your@email.com", messagePh: "What do you need?",
     noAnswer: "no response",
-    send: "Send message", sending: "Sending …", ok: "Your message is sent. Thank you!",
+    send: "Send message", sending: "Sending …", sent: "Sent", ok: "Your message is sent. Thank you!",
     errName: "Enter your name.", errEmail: "Enter a valid email address.", errMsg: "Write at least a short sentence.",
     errLimit: "Too many attempts. Wait 10 minutes or call me.",
     errSend: "The message could not be sent. Write directly to",

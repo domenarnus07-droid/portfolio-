@@ -2,10 +2,13 @@
 
 // Git veja ob levem robu prve strani: glavna črta teče od vrha do dna, projekti
 // so odcepi. Osvetli se do mesta, do katerega je obiskovalec prišel.
+// Ob skoku iz menija po njej steče svetloba do izbranega razdelka.
 // Mere se preberejo samo ob spremembi velikosti, med drsenjem se bere le scrollY.
 import { useEffect, useRef, useState } from "react";
+import { JUMP } from "@/lib/useGo";
+import { reducedMotion } from "@/lib/viewTransition";
 
-type Dot = { x: number; y: number };
+type Dot = { x: number; y: number; id?: string };
 type Branch = { d: string; at: number };
 type Graph = { w: number; h: number; x: number; top: number; dots: Dot[]; branches: Branch[] };
 
@@ -33,13 +36,13 @@ function measure(root: HTMLElement): Graph | null {
   const wide = gutter >= 40;
   const dots: Dot[] = SECTIONS.flatMap((id) => {
     const el = heading(id);
-    return el ? [{ x, y: rect(el).mid }] : [];
+    return el ? [{ x, y: rect(el).mid, id }] : [];
   });
   const branches: Branch[] = [];
 
   const f = rect(featured);
   const title = featured.querySelector("h2")!;
-  dots.push({ x: wide ? lane : x, y: rect(title).mid });
+  dots.push({ x: wide ? lane : x, y: rect(title).mid, id: "projects" });
   if (wide) branches.push({ d: side(x, lane, f.top + 40, f.bottom - 40), at: f.top + 40 });
 
   for (const tile of tiles) {
@@ -90,12 +93,59 @@ export function GitLine() {
     };
   }, [graph]);
 
+  // Svetloba je vezana na drsenje strani, zato je ves čas vidna in prispe hkrati z njo.
+  useEffect(() => {
+    const el = ref.current;
+    if (!graph || !el || reducedMotion()) return;
+    const light = el.querySelector<HTMLElement>(".git-light")!;
+    let frame = 0;
+
+    function jump(e: Event) {
+      const id = (e as CustomEvent<string>).detail;
+      const i = graph!.dots.findIndex((d) => d.id === id);
+      const section = document.getElementById(id);
+      if (i < 0 || !section) return;
+      const dot = el!.querySelectorAll<HTMLElement>(".git-dot")[i];
+      const margin = parseFloat(getComputedStyle(section).scrollMarginTop) || 0;
+      const max = document.documentElement.scrollHeight - innerHeight;
+      const from = scrollY;
+      const to = Math.min(max, Math.max(0, section.getBoundingClientRect().top + from - margin));
+      const top = el!.getBoundingClientRect().top + from;
+      const y0 = Math.max(graph!.top, from - top + innerHeight / 2);
+      const y1 = graph!.dots[i].y;
+      const started = performance.now();
+      const turn = y1 < y0 ? " scaleY(-1)" : "";
+
+      function step(now: number) {
+        const p = Math.abs(to - from) < 2 ? 1 : Math.min(1, Math.max(0, (scrollY - from) / (to - from)));
+        light.style.transform = `translateY(${(y0 + (y1 - y0) * p).toFixed(1)}px)${turn}`;
+        light.style.opacity = "1";
+        if (p < 0.995 && now - started < 2500) {
+          frame = requestAnimationFrame(step);
+          return;
+        }
+        light.style.opacity = "0";
+        if (p >= 0.995) dot.animate(
+          [{ boxShadow: "0 0 0 0 rgb(var(--color-primary) / 0.7)" }, { boxShadow: "0 0 0 22px rgb(var(--color-primary) / 0)" }],
+          { duration: 750, easing: "ease-out" });
+      }
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(step);
+    }
+    addEventListener(JUMP, jump);
+    return () => {
+      cancelAnimationFrame(frame);
+      removeEventListener(JUMP, jump);
+    };
+  }, [graph]);
+
   return (
     <div ref={ref} className="git" aria-hidden="true">
       {graph && (
         <>
           <span className="git-main" style={{ left: graph.x - 1, top: graph.top }} />
           <span className="git-main git-lit" style={{ left: graph.x - 1, top: graph.top }} />
+          <span className="git-light" style={{ left: graph.x }} />
           <svg width={graph.w} height={graph.h} fill="none">
             {graph.branches.map((b) => (
               <g key={b.d}>

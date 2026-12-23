@@ -95,6 +95,15 @@
   .btn-primary { @apply bg-primary text-primary-on; }
   .btn-ghost { @apply border border-border bg-surface; }
 
+  /* Pošiljanje: gumb se polni, na koncu se nariše kljukica. */
+  .btn-send { @apply relative w-full overflow-hidden sm:w-auto sm:min-w-[11.5rem]; isolation: isolate; }
+  .btn-send::before { content: ""; @apply absolute inset-0; z-index: -1; background: rgb(0 0 0 / 0.28); transform: scaleX(0); transform-origin: left; transition: transform 0.35s var(--ease), opacity 0.4s 0.2s; opacity: 0; }
+  .dark .btn-send::before { background: rgb(255 255 255 / 0.4); }
+  .btn-send.is-sending { cursor: progress; }
+  .btn-send.is-sending::before { opacity: 1; transform: scaleX(0.9); transition: transform 2.5s cubic-bezier(0.1, 0.7, 0.3, 1); }
+  .btn-send.is-sent::before { transform: none; }
+  .btn-send svg path { stroke-dasharray: 1; animation: draw 0.45s ease-out 0.1s backwards; }
+
   .icon-btn {
     @apply inline-flex h-11 w-11 items-center justify-center rounded-md border border-border bg-surface text-fg;
     transition: border-color 0.2s, color 0.2s;
@@ -257,6 +266,7 @@
 .code-pick:focus-visible { outline-offset: -2px; }
 .code-run { @apply absolute bottom-0 left-0 h-0.5 w-full bg-primary; }
 .code-run.is-running { transform-origin: left; animation: fill 5s linear; }
+@keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
 @keyframes fill { from { transform: scaleX(0); } }
 .code-edit { @apply inline-flex items-center gap-1.5 rounded px-1; margin-left: -0.25rem; color: var(--tok-str); transition: background-color 0.15s; }
 .code-edit svg { @apply text-muted; }
@@ -284,6 +294,11 @@
 .tile-screen, .tile-phone { @apply relative block overflow-hidden border border-border bg-surface; transition: border-color 0.25s; }
 .tile-screen { @apply rounded-lg; aspect-ratio: 16 / 10; }
 .tile-phone { border-radius: clamp(8px, 1.3vw, 18px); }
+.tile-screen { z-index: 1; }
+@media (prefers-reduced-motion: no-preference) {
+  .js .tile-phone { transform: translateX(calc(-100% - clamp(0.625rem, 1.4vw, 1.5rem))); transition: transform 1.1s var(--ease) 0.15s, border-color 0.25s; }
+  .js .tile-phone.is-out { transform: none; }
+}
 .tile-shots:hover > span { @apply border-primary/60; }
 .tile-shots img { object-fit: cover; object-position: top; }
 @media (min-width: 1024px) { .tile { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 4vw; } }
@@ -313,6 +328,8 @@
 .git { @apply pointer-events-none absolute inset-0 overflow-hidden; transition: opacity 0.8s; }
 .git-main { @apply absolute bottom-0 w-0.5 bg-border; }
 .git-lit { @apply bg-primary; transform: scaleY(0); transform-origin: top; will-change: transform; }
+/* Svetloba s svetlo glavo spodaj; navzgor se obrne s scaleY(-1). */
+.git-light { @apply absolute top-0 rounded-full; width: 4px; height: 140px; margin: -140px 0 0 -2px; transform-origin: 50% 100%; opacity: 0; transition: opacity 0.25s; will-change: transform; background: linear-gradient(transparent, rgb(var(--color-primary)) 70%, rgb(var(--color-fg))); filter: drop-shadow(0 0 8px rgb(var(--color-primary))); }
 .git svg { @apply absolute inset-0; stroke: rgb(var(--color-border)); stroke-width: 2; }
 .git-branch { stroke: rgb(var(--color-primary)); stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.1s var(--ease); }
 .git-branch.is-on { stroke-dashoffset: 0; }
@@ -324,8 +341,9 @@
 .ba.is-wide { @apply lg:aspect-[2/1]; }
 .ba img { object-fit: cover; object-position: top; }
 .ba-before { clip-path: inset(0 calc(100% - var(--pos)) 0 0); }
-.ba-line { @apply pointer-events-none absolute inset-y-0 flex w-0.5 items-center justify-center bg-white; left: var(--pos); margin-left: -1px; }
-.ba-handle { @apply flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-white; color: #0f172a; }
+.ba-line { @apply pointer-events-none absolute inset-0 flex items-center; transform: translateX(var(--pos)); }
+.ba-line::before { content: ""; @apply absolute inset-y-0 w-0.5 -translate-x-1/2 bg-white; }
+.ba-handle { @apply relative flex h-12 w-12 shrink-0 -translate-x-1/2 items-center justify-center rounded-full bg-white; color: #0f172a; }
 .ba input { @apply absolute inset-0 m-0 h-full w-full opacity-0; cursor: ew-resize; touch-action: pan-y; }
 .ba:has(input:focus-visible) .ba-handle { outline: 3px solid rgb(var(--color-primary)); outline-offset: 2px; }
 
@@ -338,6 +356,11 @@
 .skills > div { @apply grid gap-x-6 border-t border-border py-4 sm:grid-cols-[8rem_1fr]; }
 .skills dt { @apply font-mono text-sm leading-7 text-muted; }
 
+.commits { @apply self-start border-b border-border; }
+@media (prefers-reduced-motion: no-preference) {
+  .js .commit > * { opacity: 0; }
+  .js .is-log .commit > * { opacity: 1; transition: opacity 0.35s ease var(--wait); }
+}
 /* Zadnje spremembe: ena vrstica na commit, na telefonu dve. */
 .commit { @apply grid grid-cols-2 items-baseline gap-x-6 gap-y-1 border-t border-border py-3; }
 .commit-text { @apply order-last col-span-2 line-clamp-2; }
@@ -358,6 +381,8 @@
 .term-form { @apply flex items-center gap-2.5 border-t border-border pl-4; }
 .term-form input { @apply min-h-12 min-w-0 flex-1 bg-transparent text-base text-fg; caret-color: rgb(var(--color-primary)); outline: none; }
 .term-form:focus-within { box-shadow: inset 0 2px 0 rgb(var(--color-primary)); }
+.term-field { @apply relative flex min-w-0 flex-1 text-base; }
+.term-caret { @apply absolute left-0 top-1/2 bg-primary; width: 0.6ch; height: 1.3em; }
 .term-form button { @apply min-h-12 px-4 text-sm text-primary; }
 
 /* ---------- Stran projekta ---------- */

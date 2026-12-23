@@ -83,7 +83,7 @@ export const hr: Dict = {
     name: "Ime", email: "E-pošta", message: "Poruka",
     namePh: "Tvoje ime", emailPh: "tvoj@email.com", messagePh: "Što ti treba?",
     noAnswer: "nema odgovora",
-    send: "Pošalji poruku", sending: "Šaljem …", ok: "Poruka je poslana. Hvala!",
+    send: "Pošalji poruku", sending: "Šaljem …", sent: "Poslano", ok: "Poruka je poslana. Hvala!",
     errName: "Upiši svoje ime.", errEmail: "Upiši valjanu e-mail adresu.", errMsg: "Napiši barem kratku rečenicu.",
     errLimit: "Previše pokušaja. Pričekaj 10 minuta ili nazovi.",
     errSend: "Poruku nije bilo moguće poslati. Piši izravno na",

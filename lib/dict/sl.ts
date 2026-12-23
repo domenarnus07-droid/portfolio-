@@ -82,7 +82,7 @@ export const sl = {
     name: "Ime", email: "E-pošta", message: "Sporočilo",
     namePh: "Tvoje ime", emailPh: "tvoj@email.com", messagePh: "Kaj potrebuješ?",
     noAnswer: "ni odgovora",
-    send: "Pošlji sporočilo", sending: "Pošiljam …", ok: "Sporočilo je poslano. Hvala!",
+    send: "Pošlji sporočilo", sending: "Pošiljam …", sent: "Poslano", ok: "Sporočilo je poslano. Hvala!",
     errName: "Vpiši svoje ime.", errEmail: "Vpiši veljaven e-poštni naslov.", errMsg: "Napiši vsaj kratek stavek.",
     errLimit: "Preveč poskusov. Počakaj 10 minut ali pokliči.",
     errSend: "Sporočila ni bilo mogoče poslati. Piši neposredno na",

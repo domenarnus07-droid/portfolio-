@@ -11,6 +11,8 @@ Zgrajeno z **Next.js (App Router)**, **TypeScript**, **Tailwind CSS** in **next-
 - Navigacija kot drevo datotek, terminal
 - Prava koda strani v ozadju vrha (`components/CodeField.tsx`), tema se zamenja vrstico za vrstico (`lib/viewTransition.ts`)
 - Stran se ob prvem odprtju zgradi iz obrisov (`lib/build.ts`), git veja kaže, kje si (`components/GitLine.tsx`)
+- Animacije, ki se enkrat sprožijo same (drsnik, telefon, terminal, commiti), gredo skozi `lib/useSeen.ts`
+- Videz e-pošte iz obrazca je v `lib/contactMail.ts`
 - Rentgen pokaže izsek prave kode pod sliko projekta (`components/XRay.tsx`, `data/xray.ts`)
 - Kontaktni obrazec (Resend), ki pokaže pravi odgovor strežnika
 - Zadnji commiti iz javnih repozitorijev (`lib/github.ts`, osvežijo se vsako uro)
