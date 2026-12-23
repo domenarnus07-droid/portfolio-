@@ -169,12 +169,21 @@
   .shell { padding: 0 0 0 var(--side); }
   .side {
     @apply fixed inset-y-0 left-0 flex flex-col overflow-y-auto border-r border-border bg-raised;
-    width: var(--side); view-transition-name: site-side;
+    width: var(--side); view-transition-name: site-side; scrollbar-width: none;
   }
 }
 .tree { @apply relative py-3 font-mono text-[0.8125rem]; }
 .tree a { @apply relative flex min-h-9 items-center gap-2.5 px-5 text-muted; transition: color 0.15s, background-color 0.15s; }
 .tree ul ul a { @apply pl-11; }
+/* Na nizkem zaslonu so vrstice nižje, da je meni viden cel. */
+@media (min-width: 1280px) and (max-height: 46rem) {
+  .side .tree { @apply py-1; }
+  .side .tree a { min-height: clamp(1.75rem, 4.6dvh, 2.25rem); }
+}
+/* Razčlenitev teže odpre štiri vrstice več, zato drevo naredi prostor. */
+@media (min-width: 1280px) and (max-height: 50rem) {
+  .side:has(.weight[aria-expanded="true"]) .tree a { min-height: 1.75rem; }
+}
 .tree svg { @apply shrink-0 opacity-70; }
 .tree a:hover { @apply text-fg; }
 .tree a[aria-current] { @apply text-fg; }
