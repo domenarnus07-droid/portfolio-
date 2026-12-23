@@ -10,8 +10,22 @@ import { routeRendered } from "@/lib/viewTransition";
 
 const useIsoLayoutEffect = typeof window === "undefined" ? useEffect : useLayoutEffect;
 
+// Prehod na stran v drugem jeziku zamenja celoten <html>, zato temo in barvo prenesemo.
+let kept: { className: string; accent?: string } | null = null;
+
 export function PageEffects() {
   const path = usePathname();
+
+  useIsoLayoutEffect(() => {
+    const root = document.documentElement;
+    if (kept) {
+      root.className = kept.className;
+      if (kept.accent) root.dataset.accent = kept.accent;
+    }
+    return () => {
+      kept = { className: root.className, accent: root.dataset.accent };
+    };
+  }, []);
 
   useIsoLayoutEffect(() => {
     routeRendered();

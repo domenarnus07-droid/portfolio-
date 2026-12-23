@@ -12,17 +12,23 @@ import { Contact } from "@/components/Contact";
 import { AfterLoad } from "@/components/AfterLoad";
 import { latestCommits } from "@/lib/github";
 import { JsonLd, homeLd } from "@/lib/jsonLd";
+import { asLang } from "@/lib/langs";
+import { alternates } from "@/lib/seo";
 
-export const metadata: Metadata = { alternates: { canonical: "/" } };
+type Props = { params: Promise<{ lang: string }> };
+const langOf = async (params: Props["params"]) => asLang((await params).lang) ?? "sl";
+
+export const generateMetadata = async ({ params }: Props): Promise<Metadata> => ({ alternates: alternates(await langOf(params), "/") });
 
 // Commiti z GitHuba se osvežijo največ enkrat na uro.
 export const revalidate = 3600;
 
-export default async function Home() {
+export default async function Home({ params }: Props) {
+  const lang = await langOf(params);
   const commits = await latestCommits();
   return (
     <div className="relative">
-      <JsonLd data={homeLd} />
+      <JsonLd data={homeLd(lang)} />
       <Hero />
       <Featured />
       <Projects />

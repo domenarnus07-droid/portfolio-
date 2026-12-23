@@ -2,6 +2,11 @@
 import type { Dict } from "./sl";
 
 export const hr: Dict = {
+  site: {
+    title: "Domen Arnuš, izrada web stranica i aplikacija",
+    description: "Web programer iz Slovenije. Izrađujem web stranice, web trgovine i aplikacije, od izgleda do poslužitelja. Pogledaj projekte i piši mi.",
+    job: "Web programer",
+  },
   nav: { builder: "Složi", check: "Provjeri", changes: "Promjene", home: "Početna", projects: "Projekti", services: "Ponuda", about: "O meni", contact: "Kontakt", main: "Glavna navigacija", open: "Otvori izbornik", close: "Zatvori izbornik", skip: "Preskoči na sadržaj", language: "Jezik", toLight: "Prebaci na svijetlu temu", toDark: "Prebaci na tamnu temu" },
   hero: {
     badge: "Dostupan za projekte",
@@ -76,10 +81,12 @@ export const hr: Dict = {
     },
     colors: { blue: "plava", green: "zelena", red: "crvena", orange: "narančasta", violet: "ljubičasta", graphite: "siva" },
     tones: { light: "Svijetlo", dark: "Tamno" }, fonts: { modern: "Moderno", classic: "Klasično" },
-    preview: "Pregled stranice", send: "Pošalji mi ovu ideju", note: "Primjer služi za osjećaj. Pravu stranicu oblikujem posebno za tebe.",
+    preview: "Pregled stranice", send: "Pošalji ideju", note: "Primjer služi za osjećaj. Pravu stranicu oblikujem posebno za tebe.",
     message: "Ideja za stranicu",
+    share: "Kopiraj poveznicu", shared: "Kopirano", inBar: "U adresnoj traci", made: "Ideja za", edit: "Promijeni što želiš i pošalji mi je.",
   },
   check: {
+    report: "Preuzmi izvještaj", reporting: "Pripremam …", noReport: "Izvještaj nije bilo moguće pripremiti. Pokušaj ponovno.",
     title: "Provjeri svoju stranicu",
     desc: "Upiši adresu svoje stranice. Otvorim je jednom i za nekoliko sekundi dobiješ osam odgovora.",
     label: "Adresa stranice", sample: "tvrtka.hr", run: "Provjeri", running: "Provjeravam …",
@@ -113,6 +120,7 @@ export const hr: Dict = {
     welcome: "Upiši naredbu ili odaberi jednu ispod.",
     label: "Naredba",
     run: "Pokreni",
+    real: "Radi i u pravom terminalu:", copied: "Kopirano",
     unknown: "Tu naredbu ne poznajem. Pokušaj: pomoc",
     newYear: "Sretna",
     cmds: { help: "pomoc", projects: "projekti", skills: "znanja", services: "ponuda", about: "omeni", contact: "kontakt", open: "otvori", theme: "tema", clear: "ocisti" },
@@ -152,7 +160,7 @@ export const hr: Dict = {
     parts: [
       { title: "Obrazac za poruku", text: ["Ime, e-poštu, odabire i poruku dobijem e-poštom i koristim ih samo za odgovor i dogovor o poslu. Na stranici se ne spremaju.", "Poruku dostavlja usluga Resend. Za brisanje mi piši i poruku ću izbrisati."] },
       { title: "Provjeri svoju stranicu", text: ["Poslužitelj jednom otvori adresu koju upišeš i pročita ono što je javno. Adresu i ocjenu ne sprema."] },
-      { title: "Složi svoju stranicu i QR kod", text: ["Oboje radi u tvojem pregledniku. Meni stiže samo ono što pošalješ obrascem."] },
+      { title: "Složi svoju stranicu i QR kod", text: ["Oboje radi u tvojem pregledniku. Meni stiže samo ono što pošalješ obrascem.", "Ime i izbore u kopiranoj poveznici vidi samo onaj kome je pošalješ."] },
       { title: "U tvojem pregledniku", text: ["Preglednik pamti jezik, temu i boju stranice. To se briše kad izbrišeš podatke stranice. Nacrt poruke ostaje samo u ovoj kartici dok ga ne pošalješ ili ne zatvoriš karticu."] },
       { title: "Hosting", text: ["Stranica je smještena kod tvrtke Vercel, koja za rad i sigurnost obrađuje tehničke podatke, na primjer IP adresu. Protiv zlouporabe poslužitelj IP adresu privremeno pamti u memoriji."] },
       { title: "Tvoja prava", text: ["Možeš zatražiti uvid, ispravak ili brisanje svojih podataka. Ako misliš da s njima ne postupam ispravno, možeš se žaliti slovenskom Povjereniku za informacije."] },

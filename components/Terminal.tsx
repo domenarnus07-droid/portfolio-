@@ -13,6 +13,7 @@ import { plain } from "@/lib/text";
 import { useGo } from "@/lib/useGo";
 import { switchTheme } from "@/lib/theme";
 import { newYear } from "@/lib/season";
+import { Check, Copy } from "./icons";
 import { useSeen } from "@/lib/useSeen";
 import { reducedMotion } from "@/lib/viewTransition";
 
@@ -33,7 +34,7 @@ const ALIASES: Record<string, Cmd> = {
 };
 
 export function Terminal() {
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
   const go = useGo();
   const [log, setLog] = useState<Entry[]>([]);
   const [value, setValue] = useState("");
@@ -42,6 +43,7 @@ export function Terminal() {
   const nextId = useRef(0);
   const screen = useRef<HTMLDivElement>(null);
   const box = useRef<HTMLDivElement>(null);
+  const [copied, setCopied] = useState(false);
   const [typing, setTyping] = useState(false);
   const touched = useRef(false);
   const take = () => {
@@ -163,6 +165,15 @@ export function Terminal() {
     setValue(past[cursor.current] ?? "");
   }
 
+  // Isti naslov v pravem terminalu izpiše vizitko (app/vizitka).
+  const command = `curl -L ${new URL(siteConfig.url).host}${lang === "sl" ? "" : `/${lang}`}`;
+  const copy = () => navigator.clipboard.writeText(command).then(() => setCopied(true), () => {});
+  useEffect(() => {
+    if (!copied) return;
+    const timer = setTimeout(() => setCopied(false), 2000);
+    return () => clearTimeout(timer);
+  }, [copied]);
+
   const quick = [t.terminal.cmds.projects, t.terminal.cmds.skills, t.terminal.cmds.contact, t.terminal.cmds.help];
 
   return (
@@ -192,6 +203,10 @@ export function Terminal() {
       <div className="mt-3 flex flex-wrap gap-2">
         {quick.map((q) => <button key={q} type="button" className="chip" onClick={() => run(q)}>{q}</button>)}
       </div>
+      <p className="mt-4 hidden text-sm text-muted sm:block">
+        {t.terminal.real} <button type="button" className="term-copy" onClick={copy}>{command} {copied ? <Check /> : <Copy />}</button>
+        <span role="status" className="sr-only">{copied && t.terminal.copied}</span>
+      </p>
     </div>
   );
 }

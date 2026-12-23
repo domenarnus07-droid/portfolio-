@@ -6,11 +6,14 @@
 // ko gre miška na povezavo ali se je dotakne prst.
 import { useRouter } from "next/navigation";
 import type { AnchorHTMLAttributes, MouseEvent } from "react";
+import { useI18n } from "@/lib/i18n";
+import { localHref } from "@/lib/langs";
 import { useGo } from "@/lib/useGo";
 
 type Props = AnchorHTMLAttributes<HTMLAnchorElement> & { href: string; morph?: string };
 
-export function TransitionLink({ href, morph, onClick, ...rest }: Props) {
+export function TransitionLink({ href: path, morph, onClick, ...rest }: Props) {
+  const href = localHref(useI18n().lang, path);
   const go = useGo();
   const router = useRouter();
   const prepare = () => {

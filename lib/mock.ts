@@ -13,6 +13,8 @@ export const COLORS = {
   graphite: ["#374151", "#c3ccdb"],
 } as const;
 
+export const NAME_MAX = 34;
+
 export type Design = {
   name: string;
   kind: (typeof KINDS)[number];

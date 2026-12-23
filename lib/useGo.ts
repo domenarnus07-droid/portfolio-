@@ -4,13 +4,17 @@
 // Premik na drugo stran z mehkim prehodom ali na razdelek iste strani.
 import { useCallback } from "react";
 import { useRouter } from "next/navigation";
+import { useI18n } from "./i18n";
+import { localHref } from "./langs";
 import { waitForRoute, withTransition } from "./viewTransition";
 
 export const JUMP = "git-jump"; // posluša ga components/GitLine.tsx
 
 export function useGo() {
   const router = useRouter();
-  return useCallback((href: string) => {
+  const { lang } = useI18n();
+  return useCallback((path: string) => {
+    const href = localHref(lang, path);
     const url = new URL(href, location.href);
     if (url.pathname === location.pathname) {
       // Ista stran: prehoda ni, zato se samo zapeljemo do razdelka.
@@ -25,5 +29,5 @@ export function useGo() {
       router.push(href);
       return ready;
     });
-  }, [router]);
+  }, [router, lang]);
 }

@@ -2,10 +2,7 @@
 // Osrednja konfiguracija strani: podatki, ki so enaki v vseh jezikih.
 export const siteConfig = {
   name: "Domen Arnuš",
-  title: "Domen Arnuš, izdelava spletnih strani in aplikacij",
-  description:
-    "Spletni razvijalec iz Slovenije. Izdelujem spletne strani, spletne trgovine in aplikacije, od videza do strežnika. Oglej si projekte in mi piši.",
-  url: "https://domen-developer.vercel.app",
+  url: process.env.NEXT_PUBLIC_SITE_URL!, // določi ga next.config.js, tudi ko pride lastna domena
   email: "domen.arnus07@gmail.com",
   phone: "031 859 165",
   phoneHref: "tel:+38631859165",

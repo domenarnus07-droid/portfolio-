@@ -5,6 +5,8 @@
 import { useEffect, useState } from "react";
 import { TransitionLink } from "@/components/TransitionLink";
 import { useI18n } from "@/lib/i18n";
+import { splitLang } from "@/lib/langs";
+import { siteConfig } from "@/lib/siteConfig";
 import { suggest } from "@/lib/suggest";
 
 // Naslov, kot ga je vpisal obiskovalec. Prava pot je znana šele v brskalniku.
@@ -16,12 +18,15 @@ function readPath() {
   return path.length > 60 ? `${path.slice(0, 57)}...` : path;
 }
 
-export default function NotFound() {
+export function NotFound() {
   const { t } = useI18n();
   const n = t.notFound;
   const [path, setPath] = useState("");
   useEffect(() => setPath(readPath()), []);
-  const better = path && suggest(path, t.nav);
+  useEffect(() => {
+    document.title = `${n.title} | ${siteConfig.name}`;
+  }, [n]);
+  const better = path && suggest(splitLang(path).path, t.nav);
   const open = t.terminal.cmds.open;
 
   return (

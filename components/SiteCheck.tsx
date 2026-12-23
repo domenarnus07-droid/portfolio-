@@ -2,14 +2,14 @@
 "use client";
 
 // "Preveri svojo stran": naslov pošlje na /api/check, odgovor je krog z oceno
-// ocena in osem ploščic. Gumb na koncu odnese najdene težave v kontaktni obrazec.
+// in osem ploščic. Gumba spodaj odneseta težave v kontaktni obrazec ali v poročilo PDF.
 import { useState, type CSSProperties, type FormEvent, type ReactNode } from "react";
 import { useI18n } from "@/lib/i18n";
 import { askFor } from "@/lib/prefill";
 import { CHECKS, type CheckId, type Report } from "@/lib/siteCheck";
 import { siteConfig } from "@/lib/siteConfig";
 import { Section } from "./Section";
-import { Check, Close, Globe } from "./icons";
+import { Check, Close, Download, Globe } from "./icons";
 
 const ICONS: Record<CheckId, ReactNode> = {
   https: <><rect x="5" y="11" width="14" height="9" rx="2" /><path d="M8 11V8a4 4 0 0 1 8 0v3M12 14.5v2" /></>,
@@ -31,6 +31,7 @@ export function SiteCheck() {
   const c = t.check;
   const [address, setAddress] = useState("");
   const [state, setState] = useState<"idle" | "running" | Problem | Report>("idle");
+  const [paper, setPaper] = useState<"" | "making" | "failed">("");
   const report = typeof state === "object" ? state : null;
   const problem = typeof state === "string" && state !== "idle" && state !== "running" ? state : null;
   const result = (id: CheckId) => report?.checks.find((x) => x.id === id);
@@ -45,6 +46,7 @@ export function SiteCheck() {
     if (state === "running") return;
     if (!address.includes(".")) return setState("address");
     setState("running");
+    setPaper("");
     try {
       const res = await fetch("/api/check", {
         method: "POST",
@@ -54,6 +56,18 @@ export function SiteCheck() {
       setState(res.ok ? await res.json() : res.status === 400 ? "address" : res.status === 429 ? "limit" : res.status === 503 ? "asleep" : "unreachable");
     } catch {
       setState("unreachable");
+    }
+  }
+
+  // Pisec PDF, njegovi pisavi in razlage se naložijo šele ob kliku.
+  async function download() {
+    if (!report || paper === "making") return;
+    setPaper("making");
+    try {
+      await (await import("@/lib/report")).downloadReport(report, lang, c.items);
+      setPaper("");
+    } catch {
+      setPaper("failed");
     }
   }
 
@@ -95,6 +109,8 @@ export function SiteCheck() {
             {report && (wrong.length > 0
               ? <a href="#contact" className="btn btn-primary w-full" onClick={() => askFor({ what: "vzdrzevanje", site: "da", note: note! })}>{c.fix}</a>
               : <p className="text-ok">{c.clean}</p>)}
+            {report && <button type="button" className="btn btn-ghost -mt-1 w-full" aria-disabled={paper === "making"} onClick={download}><Download /> {paper === "making" ? c.reporting : c.report}</button>}
+            {paper === "failed" && <p role="status" className="text-sm text-danger">{c.noReport}</p>}
           </div>
 
           <ul className="check-tiles" key={report ? "done" : "wait"}>
