@@ -28,6 +28,7 @@ Zgrajeno z **Next.js (App Router)**, **TypeScript** in **Tailwind CSS**. Animaci
 ## Varnost
 - Glave, med njimi Content-Security-Policy, so v `next.config.js`. Nov zunanji vir (skripta, slika, API) je treba tam dovoliti.
 - Oba API-ja sprejmeta samo zahteve s te strani, v JSON in do 32 kB (`lib/guard.ts`), z omejitvijo poskusov
+- Ranljivosti v paketih spremlja Dependabot (`.github/dependabot.yml`): ko jo najde, pripravi zahtevek za združitev
 - Stran o zasebnosti je `/zasebnost`, besedilo je v slovarju pod `privacy`. Dopolni ga, ko dodaš kaj, kar zbira ali pošilja podatke
 
 ## Zagon (razvoj)

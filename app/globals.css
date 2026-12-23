@@ -402,6 +402,10 @@
 .term-screen { @apply h-[26rem] overflow-y-auto overscroll-contain break-words p-4; }
 .term-input { color: var(--tok-var); }
 .term-grid { display: grid; grid-template-columns: auto 1fr; gap: 0.25rem 1.25rem; }
+/* Novoletno voščilo dvakrat nežno zasveti in ostane rahlo osvetljeno. */
+.term-year { @apply relative isolate -mx-3 mb-3 rounded px-3 py-2 text-base text-fg; }
+.term-year::before { content: ""; @apply pointer-events-none absolute inset-0 -z-10 rounded; background: rgb(var(--color-primary) / 0.32); box-shadow: 0 0 22px rgb(var(--color-primary) / 0.45); opacity: 0.35; animation: year-glow 2.4s ease-in-out 2; }
+@keyframes year-glow { from { opacity: 0; } 50% { opacity: 1; } to { opacity: 0.35; } }
 .term-link { color: var(--tok-str); text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; }
 .term-form { @apply flex items-center gap-2.5 border-t border-border pl-4; }
 .term-form input { @apply min-h-12 min-w-0 flex-1 bg-transparent text-base text-fg; caret-color: rgb(var(--color-primary)); outline: none; }

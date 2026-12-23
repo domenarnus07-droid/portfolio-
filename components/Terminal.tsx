@@ -4,6 +4,7 @@
 // Mali terminal: obiskovalec vpiše ukaz (ali ga izbere) in dobi odgovor.
 // Ukazi so v slovarju (t.terminal.cmds); razume tudi ukaze ostalih jezikov.
 // Prvi ukaz se enkrat natipka sam, razen če je obiskovalec hitrejši.
+// Za novo leto (31. 12. in 1. 1.) je to "git tag 2027" z voščilom.
 import { useEffect, useRef, useState, type FormEvent, type KeyboardEvent, type ReactNode } from "react";
 import { projects, skillGroups } from "@/data/projects";
 import { siteConfig } from "@/lib/siteConfig";
@@ -11,9 +12,11 @@ import { useI18n } from "@/lib/i18n";
 import { plain } from "@/lib/text";
 import { useGo } from "@/lib/useGo";
 import { switchTheme } from "@/lib/theme";
+import { newYear } from "@/lib/season";
 import { useSeen } from "@/lib/useSeen";
+import { reducedMotion } from "@/lib/viewTransition";
 
-type Cmd = "help" | "projects" | "skills" | "services" | "about" | "contact" | "open" | "theme" | "clear";
+type Cmd = "help" | "projects" | "skills" | "services" | "about" | "contact" | "open" | "theme" | "clear" | "tag";
 type Entry = { id: number; input: string; output: ReactNode };
 
 const ALIASES: Record<string, Cmd> = {
@@ -26,6 +29,7 @@ const ALIASES: Record<string, Cmd> = {
   odpri: "open", otvori: "open", open: "open", cd: "open",
   tema: "theme", theme: "theme",
   pocisti: "clear", ocisti: "clear", clear: "clear", cls: "clear",
+  "git tag": "tag", git: "tag",
 };
 
 export function Terminal() {
@@ -97,6 +101,11 @@ export function Terminal() {
       case "theme":
         switchTheme();
         return t.terminal.themeDone;
+      case "tag": {
+        const year = newYear();
+        if (!year) return t.terminal.unknown;
+        return <><p className="term-year">{t.terminal.newYear} {year}!</p>{help}</>;
+      }
       default:
         return t.terminal.unknown;
     }
@@ -120,7 +129,8 @@ export function Terminal() {
   latestRun.current = run;
   useSeen(box, () => {
     if (touched.current) return;
-    const word = t.terminal.cmds.projects;
+    const year = newYear();
+    const word = year ? `git tag ${year}` : t.terminal.cmds.projects;
     let n = 0;
     setTyping(true);
     const timer = setInterval(() => {
@@ -134,6 +144,11 @@ export function Terminal() {
     }, 95);
     return () => clearInterval(timer);
   }, 0.6);
+
+  // Ob omejenem gibanju se nič ne tipka, voščilo pa je vseeno tam.
+  useEffect(() => {
+    if (reducedMotion() && newYear()) latestRun.current(`git tag ${newYear()}`);
+  }, []);
 
   function submit(e: FormEvent) {
     e.preventDefault();

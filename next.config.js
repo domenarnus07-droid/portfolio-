@@ -33,7 +33,7 @@ const nextConfig = {
   output: "standalone",
   reactStrictMode: true,
   poweredByHeader: false,
-  env: { NEXT_PUBLIC_COMMIT: commit() },
+  env: { NEXT_PUBLIC_COMMIT: commit(), NEXT_PUBLIC_YEAR: String(new Date().getFullYear()) },
   async headers() {
     return [
       // Slike se redko menjajo, zato jih brskalnik teden dni ne sprašuje znova.

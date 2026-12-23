@@ -5,6 +5,7 @@
 // Znaki se enkrat narišejo na ploščico, ki se ponavlja; premikata se samo dve
 // plasti (transform), zato sneženje ne obremeni drsenja.
 import { useEffect, useRef } from "react";
+import { isHoliday } from "@/lib/season";
 import { reducedMotion } from "@/lib/viewTransition";
 
 // Drobni znaki so videti kot snežinke in se ne mešajo s kodo in besedilom.
@@ -14,8 +15,6 @@ const LAYERS = [
   { count: 21, size: 19, alpha: 0.6 },
   { count: 36, size: 13, alpha: 0.4 },
 ];
-
-const inSeason = (d = new Date()) => d.getMonth() === 11 || (d.getMonth() === 0 && d.getDate() <= 6);
 
 // Vsak znak dobi svoje polje v mreži, da se med seboj ne prekrivajo.
 function drawTile(count: number, size: number, family: string, color: string) {
@@ -48,7 +47,7 @@ export function CodeSnow() {
 
   useEffect(() => {
     const el = ref.current!;
-    if (!inSeason() || reducedMotion()) return;
+    if (!isHoliday() || reducedMotion()) return;
     const family = getComputedStyle(el).fontFamily;
     const paint = () => {
       const color = `rgb(${getComputedStyle(el).getPropertyValue("--color-primary").trim().replace(/\s+/g, ",")})`;

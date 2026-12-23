@@ -4,6 +4,7 @@
 // Kontakt: neposredne povezave, zahteva v živo in obrazec (/api/contact, prek Resend).
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { BRIEF, BRIEF_KEYS, type Brief, type BriefKey } from "@/lib/brief";
+import { readDraft, saveDraft } from "@/lib/draft";
 import type { Dict } from "@/lib/dict/sl";
 import { siteConfig } from "@/lib/siteConfig";
 import { useI18n } from "@/lib/i18n";
@@ -39,10 +40,26 @@ export function Contact() {
   const [status, setStatus] = useState<Status>("idle");
   const [reply, setReply] = useState<{ code: number; ms: number } | null>(null);
   const [sent, setSent] = useState(false); // kljukica na gumbu
+  const [kept, setKept] = useState(false); // osnutek od prej
   const opened = useRef(0);
   const formRef = useRef<HTMLFormElement>(null);
 
-  useEffect(() => { opened.current = performance.now(); }, []);
+  useEffect(() => {
+    opened.current = performance.now();
+    const draft = readDraft();
+    if (!draft) return;
+    const { name, email, message, ...rest } = draft;
+    setForm({ ...EMPTY, name, email, message });
+    setAsk(rest);
+    setKept(true);
+    opened.current -= 60_000; // obrazec je bil izpolnjen že prej, zato ni prehiter
+  }, []);
+  // Prazen začetni obrazec ne sme povoziti osnutka, ki se šele bere.
+  useEffect(() => {
+    if (form === EMPTY && ask === NOTHING) return;
+    const { name, email, message } = form;
+    saveDraft({ name, email, message, ...ask });
+  }, [form, ask]);
   useEffect(() => {
     if (!sent) return;
     const timer = setTimeout(() => setSent(false), 4000);
@@ -65,6 +82,13 @@ export function Contact() {
   function set(field: keyof typeof EMPTY, value: string) {
     setForm((f) => ({ ...f, [field]: value }));
     if (field !== "company") setErrors((e) => ({ ...e, [field]: undefined }));
+  }
+
+  function reset() {
+    setForm(EMPTY);
+    setAsk(NOTHING);
+    setKept(false);
+    saveDraft({ ...EMPTY, ...NOTHING });
   }
 
   async function submit(e: FormEvent) {
@@ -96,8 +120,7 @@ export function Contact() {
       if (!res.ok) return setStatus(res.status === 429 ? "limit" : "failed");
       setStatus("ok");
       setSent(true);
-      setForm(EMPTY);
-      setAsk(NOTHING);
+      reset();
     } catch {
       setReply({ code: 0, ms: 0 });
       setStatus("failed");
@@ -200,6 +223,9 @@ export function Contact() {
               className={`btn btn-primary btn-send ${status === "sending" ? "is-sending" : ""} ${sent ? "is-sent" : ""}`}>
               {sent ? <><Check /> {c.sent}</> : status === "sending" ? c.sending : c.send}
             </button>
+            {kept && (
+              <p className="mt-3 text-sm text-muted">{c.draft} <button type="button" className="link" onClick={() => { reset(); setErrors({}); }}>{c.draftClear}</button></p>
+            )}
             <p className="mt-3 text-sm text-muted">{c.privacy} <TransitionLink href="/zasebnost" className="link">{c.privacyLink}</TransitionLink></p>
             <div role="status" className="text-sm font-medium [&>p]:mt-4">
               {status === "ok" && <p className="text-ok">{c.ok}</p>}

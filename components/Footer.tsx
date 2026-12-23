@@ -1,18 +1,23 @@
 // © 2026 Domen Arnuš. Vse pravice pridržane.
 "use client";
 
+import { useSyncExternalStore } from "react";
 import { siteConfig } from "@/lib/siteConfig";
 import { useI18n } from "@/lib/i18n";
 import { BuildInfo } from "./BuildInfo";
 import { TransitionLink } from "./TransitionLink";
 import { Up } from "./icons";
 
+// Stran je zgrajena vnaprej, zato se letnica gradnje v brskalniku popravi na trenutno.
+const useYear = () => useSyncExternalStore(() => () => {}, () => String(new Date().getFullYear()), () => process.env.NEXT_PUBLIC_YEAR);
+
 export function Footer() {
   const { t } = useI18n();
+  const year = useYear();
   return (
     <footer className="border-t border-border">
       <div className="container-px flex flex-wrap items-center justify-between gap-x-8 gap-y-4 py-5 text-sm text-muted">
-        <p>© {new Date().getFullYear()} {siteConfig.name}. {t.footer.rights}</p>
+        <p>© {year} {siteConfig.name}. {t.footer.rights}</p>
         {/* Na širokem zaslonu je to že v stranskem stolpcu. */}
         <div className="order-last w-full sm:order-none sm:w-auto xl:hidden"><BuildInfo /></div>
         <div className="flex items-center gap-6">
