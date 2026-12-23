@@ -7,7 +7,7 @@ export type CheckId = (typeof CHECKS)[number];
 export type Check = { id: CheckId; ok: boolean; value?: number };
 export type Report = { host: string; checks: Check[] };
 
-const FAST = 800; // ms do prvega odgovora, meja za "dobro" po web.dev (TTFB)
+export const FAST = 800; // ms do prvega odgovora, meja za "dobro" po web.dev (TTFB)
 const PROTECTION = ["strict-transport-security", "content-security-policy", "x-content-type-options", "x-frame-options"];
 
 type Input = { https: boolean; redirect: string | null; ms: number; html: string; headers: IncomingHttpHeaders };

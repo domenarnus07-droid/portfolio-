@@ -53,7 +53,7 @@ Brez `RESEND_API_KEY` stran deluje, le kontaktni obrazec javi napako.
 - **Projekti (slike, povezave, tehnologije):** [data/projects.ts](data/projects.ts)
 - **Ime, kontakti, povezave, CV:** [lib/siteConfig.ts](lib/siteConfig.ts). Gumb za CV se pokaže, ko dodaš `public/cv.pdf` in nastaviš `cvPath`.
 - **Barve / tema:** CSS spremenljivke v [app/globals.css](app/globals.css)
-- **Posnetki projektov:** `public/projects/<id>/` (`cover`, `telefon`, `dolga` in ostali, `.webp`). Po vsaki novi ali zamenjani sliki poženi `npm run images`, da se pripravijo manjše velikosti
+- **Posnetki projektov:** izvirniki so v `images/<id>/` (`cover`, `telefon`, `dolga` in ostali, vsaj 2560 px široki). Po vsaki novi ali zamenjani sliki poženi `npm run images`, da se v `public/projects/` pripravijo vse velikosti
 - **Slike za deljenje:** `public/og/` (1200 × 630)
 
 ## Build (produkcija)

@@ -32,7 +32,7 @@ export const metadata: Metadata = {
     type: "website",
     locale: "sl_SI",
     siteName: siteConfig.name,
-    images: [{ url: "/og/home.jpg?v=2", width: 1200, height: 630, alt: siteConfig.title }],
+    images: [{ url: "/og/home.jpg?v=3", width: 1200, height: 630, alt: siteConfig.title }],
   },
   twitter: { card: "summary_large_image" },
 };

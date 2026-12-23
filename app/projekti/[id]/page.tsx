@@ -16,7 +16,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const project = find((await params).id);
   if (!project) return {};
   const description = sl.items[project.id].short;
-  const image = { url: `/og/${project.id}.jpg?v=2`, width: 1200, height: 630, alt: project.title };
+  const image = { url: `/og/${project.id}.jpg?v=3`, width: 1200, height: 630, alt: project.title };
   return {
     title: project.title,
     description,

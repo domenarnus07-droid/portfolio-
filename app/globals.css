@@ -535,7 +535,7 @@
 .builder-code i { @apply h-3 w-3 rounded-sm; background: var(--accent); }
 /* Na telefonu predogled ostane na vrhu, da se vsaka izbira vidi takoj. */
 @media (max-width: 1023px) { .builder-view { @apply order-first; } }
-@media (max-width: 639px) and (min-height: 640px), (max-width: 1023px) and (min-height: 940px) { .builder-view { @apply sticky z-10 self-start; top: 4.5rem; } }
+@media (max-width: 639px) and (min-height: 640px), (max-width: 1023px) and (min-height: 940px) { .builder-view { @apply sticky z-10 self-start; top: 4.5rem; } .builder-form * { scroll-margin-top: 24rem; } }
 .builder-screen, .builder-phone { @apply relative flex flex-col overflow-hidden; box-shadow: 0 0 0 1px rgb(var(--color-border)), 0 18px 40px -18px rgb(0 0 0 / 0.55); }
 .builder-screen { @apply rounded-lg bg-raised; aspect-ratio: 16 / 11.4; }
 @media (min-width: 1024px) and (max-width: 1439px) { .builder-stage { grid-template-columns: 1.6fr 0.62fr; padding-inline: 1.25rem; } .builder-screen { aspect-ratio: 16 / 13.5; } }
@@ -772,7 +772,7 @@ li.is-bad .check-mark { @apply text-danger; }
 @keyframes type-text { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
 @keyframes type-caret { from { transform: translateX(calc(var(--n) * -1ch)); } }
 
-.lightbox { width: min(94vw, 1400px); max-width: none; max-height: 94vh; margin: auto; padding: 0; background: transparent; color: #fff; }
+.lightbox { width: min(94vw, 1600px, (94vh - 5rem) * 1.6); max-width: none; max-height: 94vh; margin: auto; padding: 0; background: transparent; color: #fff; }
 .lightbox::backdrop { background: rgb(4 7 18 / 0.92); }
 .lightbox[open]::backdrop, .lightbox[open] figcaption { animation: fade 0.3s ease-out; }
 .lightbox.is-closing::backdrop, .lightbox.is-closing figcaption { opacity: 0; transition: opacity 0.28s ease-out; }
