@@ -27,7 +27,7 @@ export const de: Dict = {
     title: "Drei weitere Projekte",
     desc: "Fahr mit der Maus über ein Bild und sieh den Code darunter.",
     descTouch: "Ein Bild bewegt sich, sobald es in der Mitte deines Bildschirms ist.",
-    more: "Geschichte",
+    more: "Mehr zum Projekt",
     live: "Website öffnen",
     code: "Code",
     zoom: "Bild vergrößern",
@@ -37,7 +37,7 @@ export const de: Dict = {
     did: "Was ich gemacht habe",
     result: "Ergebnis",
     gallery: "Screenshots",
-    tech: "Gemacht mit",
+    tech: "Umgesetzt mit",
     closed: "Der Code dieses Projekts ist nicht öffentlich.",
     slow: "Die Website läuft auf kostenlosem Hosting, deshalb dauert der erste Aufruf bis zu einer Minute.",
     close: "Schließen",
@@ -46,7 +46,7 @@ export const de: Dict = {
   },
   qr: {
     title: "Mach deinen eigenen QR-Code",
-    desc: "Schreib ins Feld und der Code ändert sich sofort. Dein Browser erstellt ihn, die Daten gehen nirgendwohin.",
+    desc: "Schreib ins Feld und der Code ändert sich sofort. Dein Browser erstellt ihn, die Daten bleiben auf deinem Gerät.",
     kind: "Art des Inhalts", kinds: { url: "Link", tel: "Telefon", mail: "E-Mail" },
     labels: { url: "Adresse der Website", tel: "Telefonnummer", mail: "E-Mail-Adresse" },
     errors: { url: "Gib eine Adresse ein, z. B. beispiel.de.", tel: "Gib eine Nummer ein, z. B. +386 40 123 456.", mail: "Gib eine Adresse ein, z. B. name@beispiel.de." },
@@ -69,7 +69,7 @@ export const de: Dict = {
     name: "Name der Firma", end: "de", sample: "Deine Firma",
     ask: { kind: "Branche", color: "Farbe", tone: "Hintergrund", font: "Schrift" },
     kinds: {
-      obrt: { label: "Handwerk", nav: ["Leistungen", "Projekte", "Kontakt"], head: "Arbeit, auf die du zählen kannst", text: "Sag uns, was du brauchst, und wir vereinbaren einen Termin.", button: "Termin anfragen", cards: [["Neubau", "Vom Keller bis zum Dach"], ["Umbau", "Aus Alt wird Neu"], ["Reparatur", "Schnell und genau"]] },
+      obrt: { label: "Handwerk", nav: ["Leistungen", "Projekte", "Kontakt"], head: "Arbeit, auf die du zählen kannst", text: "Sag uns, was du brauchst, und wir vereinbaren einen Termin.", button: "Termin anfragen", cards: [["Neubau", "Vom Keller bis zum Dach"], ["Umbau", "Aus Alt mach Neu"], ["Reparatur", "Schnell und genau"]] },
       trgovina: { label: "Geschäft", nav: ["Produkte", "Neu", "Korb"], head: "Alles, was du suchst, an einem Ort", text: "Aussuchen, bestellen und auf das Paket warten.", button: "Zu den Produkten", cards: [["Neu", "Frisch im Regal"], ["Beliebt", "Am meisten gekauft"], ["Geschenke", "Schön verpackt"]] },
       gostilna: { label: "Gasthaus", nav: ["Karte", "Galerie", "Reservieren"], head: "Der Tisch ist gedeckt", text: "Hausgemachtes Essen, warmer Kaffee und Platz für deine Runde.", button: "Tisch reservieren", cards: [["Mittagessen", "Jeden Tag frisch"], ["Desserts", "Selbst gebacken"], ["Getränke", "Wein, Bier, Kaffee"]] },
       salon: { label: "Salon", nav: ["Leistungen", "Preise", "Termin"], head: "Nimm dir eine Stunde für dich", text: "Wähle eine Leistung und einen Termin, der dir passt.", button: "Termin wählen", cards: [["Schnitt", "Kurz oder lang"], ["Farbe", "Ein Ton für dich"], ["Pflege", "Pause für dein Haar"]] },
@@ -85,7 +85,7 @@ export const de: Dict = {
     label: "Adresse der Website", sample: "firma.de", run: "Prüfen", running: "Ich prüfe …",
     try: "Mit meiner Website testen",
     count: "Prüfungen", quiet: "Adresse und Ergebnis speichere ich nicht.", clean: "Alles ist in Ordnung.",
-    score: "in Ordnung", of: "von", fix: "Mit mir beheben", mine: "Adresse", repair: "Zu beheben",
+    score: "in Ordnung", of: "von", fix: "Gemeinsam beheben", mine: "Adresse", repair: "Zu beheben",
     items: {
       https: ["Sichere Verbindung", "Das Schloss im Browser", "Die Adresse führt immer zu https.", "Ein Teil der Website öffnet sich ohne https."],
       speed: ["Antwort des Servers", "Wie schnell die Website antwortet", "Schnelle Antwort.", "Gut ist unter 800 ms."],
@@ -94,7 +94,7 @@ export const de: Dict = {
       description: ["Beschreibung bei Google", "Der Text unter dem Titel", "Die Beschreibung ist da.", "Die Beschreibung fehlt oder ist zu kurz."],
       share: ["Bild zum Teilen", "Was in der Nachricht erscheint", "Der Link hat ein eigenes Bild.", "Der Link wird ohne Bild geteilt."],
       gzip: ["Komprimierung", "Weniger Daten, schnellere Website", "Die Daten sind komprimiert.", "Die Daten sind nicht komprimiert."],
-      headers: ["Schutz-Header", "Schutz vor Missbrauch", "Die Website ist gut geschützt.", "Von vier Schutzfunktionen hat sie"],
+      headers: ["Sicherheits-Header", "Schutz vor Missbrauch", "Die Website ist gut geschützt.", "Von vier Schutzfunktionen hat sie"],
     },
     errors: { address: "Gib die Adresse einer öffentlichen Website ein, zum Beispiel firma.de.", unreachable: "Die Website ließ sich nicht öffnen. Prüfe die Adresse und versuche es noch einmal.", asleep: "Die Website wacht vielleicht noch auf. Versuche es in einer Minute noch einmal.", limit: "Zu viele Versuche. Warte 10 Minuten." },
   },
@@ -114,7 +114,7 @@ export const de: Dict = {
     label: "Befehl",
     run: "Ausführen",
     unknown: "Diesen Befehl kenne ich nicht. Versuche: hilfe",
-    newYear: "Frohes",
+    newYear: "Frohes neues Jahr",
     cmds: { help: "hilfe", projects: "projekte", skills: "kenntnisse", services: "angebot", about: "ueber", contact: "kontakt", open: "oeffne", theme: "design", clear: "leeren" },
     helpText: { projects: "Liste der Projekte", open: "öffnet ein Projekt, z. B. oeffne studyos", skills: "womit ich arbeite", services: "was ich für dich machen kann", about: "wer ich bin", contact: "wie du mich erreichst", theme: "wechselt zwischen hell und dunkel", clear: "leert das Fenster" },
     opening: "Ich öffne",
@@ -131,7 +131,7 @@ export const de: Dict = {
       hello: "Hallo Domen!",
       ask: { what: "Was brauchst du?", when: "Bis wann?", site: "Hast du schon eine Website?" },
       what: { stran: ["Website", "Ich interessiere mich für eine Website."], trgovina: ["Onlineshop", "Ich interessiere mich für einen Onlineshop."], vzdrzevanje: ["Wartung", "Ich interessiere mich für die Wartung meiner Website."], drugo: ["Etwas anderes", "Ich interessiere mich für etwas anderes."] },
-      when: { takoj: ["Bald", "Termin: so bald wie möglich."], mesec: ["In zwei Monaten", "Termin: in zwei Monaten."], kasneje: ["Keine Eile", "Termin: keine Eile."] },
+      when: { takoj: ["Bald", "Zeitrahmen: so bald wie möglich."], mesec: ["In zwei Monaten", "Zeitrahmen: innerhalb von zwei Monaten."], kasneje: ["Keine Eile", "Zeitrahmen: keine Eile."] },
       site: { ne: ["Noch nicht", "Ich habe noch keine Website."], da: ["Ja", "Ich habe schon eine Website."] },
     },
     server: "server", waiting: "wartet auf den Klick",
@@ -150,7 +150,7 @@ export const de: Dict = {
     title: "Datenschutz", updated: "Gültig ab 23. Dezember 2026",
     intro: "Diese Website verwendet keine Cookies, keine Werbung und kein Tracking. Hier steht, was mit den Daten passiert, die du eingibst.",
     parts: [
-      { title: "Nachrichtenformular", text: ["Name, E-Mail, Auswahl und Nachricht bekomme ich per E-Mail. Ich nutze sie nur, um zu antworten und die Arbeit abzusprechen. Auf der Website werden sie nicht gespeichert.", "Die Nachricht stellt der Dienst Resend zu. Wenn du sie gelöscht haben möchtest, schreib mir und ich lösche sie."] },
+      { title: "Kontaktformular", text: ["Name, E-Mail, Auswahl und Nachricht bekomme ich per E-Mail. Ich nutze sie nur, um zu antworten und die Arbeit abzusprechen. Auf der Website werden sie nicht gespeichert.", "Die Nachricht stellt der Dienst Resend zu. Wenn du sie gelöscht haben möchtest, schreib mir und ich lösche sie."] },
       { title: "Prüfe deine Website", text: ["Der Server öffnet die Adresse, die du eingibst, einmal und liest, was öffentlich ist. Adresse und Ergebnis speichert er nicht."] },
       { title: "Entwurf der Website und QR-Code", text: ["Beides läuft in deinem Browser. Ich bekomme nur, was du mit dem Formular sendest."] },
       { title: "In deinem Browser", text: ["Der Browser merkt sich Sprache, Design und Farbe. Das löschst du, wenn du die Websitedaten löschst. Der Entwurf einer Nachricht bleibt nur in diesem Tab, bis du ihn sendest oder den Tab schließt."] },
@@ -166,7 +166,7 @@ export const de: Dict = {
   items: {
     "elektro-novateh": {
       short: "Eine Website für einen Elektrobetrieb mit interaktivem Haus, vier Sprachen und eigenem System für Termine und Rechnungen.",
-      problem: "Der Betrieb Elektro Novateh aus Destrnik brauchte eine Website, auf der Kunden schnell sehen, was er macht, und eine Anfrage senden. Die erste Version zählte die Leistungen nur auf. Sie zeigte nicht, was ein Elektriker im Haus macht.",
+      problem: "Der Betrieb Elektro Novateh aus Destrnik brauchte eine Website, auf der Kunden schnell sehen, was er macht, und eine Anfrage senden können. Die erste Version zählte die Leistungen nur auf. Sie zeigte nicht, was ein Elektriker im Haus macht.",
       did: [
         "Ich habe ein Haus gezeichnet, das sich Raum für Raum öffnet. Besucher suchen darin ihr Problem, von der Sicherung bis zur Ladestation fürs Auto.",
         "Dazu kamen ein Regler, der die Leitungen in der Wand zeigt, eine Karte des Einsatzgebiets und ein Formular, das auch Fotos annimmt.",
@@ -182,8 +182,8 @@ export const de: Dict = {
       captions: ["Das offene Haus mit Problemen und Leistungen", "Der Regler zeigt die Leitungen in der Wand", "Karte des Einsatzgebiets", "Kontakt im dunklen Design"],
     },
     "domen-core": {
-      short: "Ein Onlineshop für Schuhe mit Konten, Warenkorb, Bestellungen, Verwaltungsbereich und Live-Chat. Meine Maturaarbeit.",
-      problem: "Für meine Maturaarbeit wollte ich einen Shop bauen, der von Anfang bis Ende funktioniert: mit Konten, Bestand je Größe und Bestellungen, nicht nur mit einer schönen Startseite.",
+      short: "Ein Onlineshop für Schuhe mit Konten, Warenkorb, Bestellungen, Verwaltungsbereich und Live-Chat. Meine Abschlussarbeit (Matura).",
+      problem: "Für meine Abschlussarbeit wollte ich einen Shop bauen, der von Anfang bis Ende funktioniert: mit Konten, Bestand je Größe und Bestellungen, nicht nur mit einer schönen Startseite.",
       did: [
         "Nutzer registrieren sich, bearbeiten ihr Profil, setzen das Passwort zurück und sehen frühere Bestellungen.",
         "Im Shop suchen sie, filtern nach Marke, Größe und Preis und merken sich Favoriten.",
@@ -194,7 +194,7 @@ export const de: Dict = {
       facts: [
         { value: "7", label: "getrennte Servermodule, von der Anmeldung bis zu den Bestellungen" },
         { value: "4", label: "Marken im Katalog" },
-        { value: "2026", label: "Maturaarbeit" },
+        { value: "2026", label: "Abschlussarbeit (Matura)" },
       ],
       captions: ["Katalog mit Filtern", "Produktseite"],
     },
