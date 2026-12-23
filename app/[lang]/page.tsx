@@ -6,6 +6,7 @@ import { Projects } from "@/components/Projects";
 import { Services } from "@/components/Services";
 import { SiteBuilder } from "@/components/SiteBuilder";
 import { SiteCheck } from "@/components/SiteCheck";
+import { Race } from "@/components/Race";
 import { About } from "@/components/About";
 import { Changes } from "@/components/Changes";
 import { Contact } from "@/components/Contact";
@@ -35,6 +36,7 @@ export default async function Home({ params }: Props) {
       <Services />
       <SiteBuilder />
       <SiteCheck />
+      <Race />
       <About />
       <Changes commits={commits} />
       <Contact />

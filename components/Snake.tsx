@@ -1,0 +1,93 @@
+// © 2026 Domen Arnuš. Vse pravice pridržane.
+"use client";
+
+// Igrica v terminalu. Tipke: puščice ali WASD, na telefonu poteg s prstom, Esc konča.
+import { useEffect, useRef, useState, type CSSProperties, type PointerEvent } from "react";
+import { useI18n } from "@/lib/i18n";
+
+const H = 14;
+type Cell = [number, number];
+type Game = { snake: Cell[]; food: Cell; score: number };
+const TURNS: Record<string, Cell> = {
+  arrowup: [0, -1], w: [0, -1], arrowdown: [0, 1], s: [0, 1],
+  arrowleft: [-1, 0], a: [-1, 0], arrowright: [1, 0], d: [1, 0],
+};
+const same = (a: Cell, b: Cell) => a[0] === b[0] && a[1] === b[1];
+
+function newFood(snake: Cell[], W: number): Cell {
+  for (;;) {
+    const food: Cell = [Math.floor(Math.random() * W), Math.floor(Math.random() * H)];
+    if (!snake.some((c) => same(c, food))) return food;
+  }
+}
+
+const START: Cell[] = [[6, 7], [5, 7], [4, 7]];
+
+export default function Snake({ onEnd }: { onEnd: (score: number) => void }) {
+  const { t } = useI18n();
+  const board = useRef<HTMLDivElement>(null);
+  const [W] = useState(() => (matchMedia("(max-width: 639px)").matches ? 15 : 20)); // na telefonu je polje ožje
+  const [game, setGame] = useState<Game>({ snake: START, food: [11, 7], score: 0 });
+  const now = useRef(game);
+  const moves = useRef<Cell[]>([]); // zavoji, ki še čakajo na svoj korak
+  const heading = useRef<Cell>([1, 0]);
+  const touch = useRef<Cell | null>(null);
+  const end = useRef(onEnd);
+  end.current = onEnd;
+
+  function turn(next: Cell) {
+    const last = moves.current[moves.current.length - 1] ?? heading.current;
+    if (last[0] + next[0] === 0 && last[1] + next[1] === 0) return; // obrat vase ni mogoč
+    if (!same(last, next) && moves.current.length < 3) moves.current.push(next);
+  }
+
+  useEffect(() => {
+    board.current?.focus({ preventScroll: true });
+    let timer = setTimeout(function step() {
+      const { snake, food, score } = now.current;
+      if (!document.hidden) {
+        heading.current = moves.current.shift() ?? heading.current;
+        const head: Cell = [snake[0][0] + heading.current[0], snake[0][1] + heading.current[1]];
+        const ate = same(head, food);
+        const body = ate ? snake : snake.slice(0, -1);
+        const out = head[0] < 0 || head[1] < 0 || head[0] >= W || head[1] >= H;
+        if (out || body.some((c) => same(c, head))) return end.current(score);
+        const next = [head, ...body];
+        now.current = { snake: next, food: ate ? newFood(next, W) : food, score: score + (ate ? 1 : 0) };
+        setGame(now.current);
+      }
+      timer = setTimeout(step, Math.max(75, 150 - now.current.score * 4));
+    }, 500);
+    return () => clearTimeout(timer);
+  }, [W]);
+
+  function drag(e: PointerEvent) {
+    if (!touch.current) return;
+    const x = e.clientX - touch.current[0], y = e.clientY - touch.current[1];
+    if (Math.max(Math.abs(x), Math.abs(y)) < 18) return;
+    turn(Math.abs(x) > Math.abs(y) ? [Math.sign(x), 0] : [0, Math.sign(y)]);
+    touch.current = [e.clientX, e.clientY];
+  }
+
+  const place = ([x, y]: Cell) => ({ transform: `translate(${x * 100}%, ${y * 100}%)` });
+  return (
+    <div className="snake">
+      <p className="snake-info"><span>{t.terminal.score}: <b>{game.score}</b></span>
+        <button type="button" className="term-link" onClick={() => onEnd(game.score)}>{t.terminal.stop}</button></p>
+      <div ref={board} tabIndex={0} role="application" aria-label={t.terminal.snakeKeys} className="snake-board" style={{ "--cols": W } as CSSProperties}
+        onKeyDown={(e) => {
+          if (e.key === "Escape") return onEnd(game.score);
+          const next = TURNS[e.key.toLowerCase()];
+          if (!next || e.ctrlKey || e.metaKey) return;
+          e.preventDefault();
+          turn(next);
+        }}
+        onPointerDown={(e) => { touch.current = [e.clientX, e.clientY]; e.currentTarget.setPointerCapture(e.pointerId); }}
+        onPointerMove={drag} onPointerUp={() => { touch.current = null; }} onPointerCancel={() => { touch.current = null; }}>
+        <span className="snake-food" style={place(game.food)} />
+        {game.snake.map((c, i) => <span key={i} className={i ? "snake-body" : "snake-head"} style={place(c)} />)}
+      </div>
+      <p className="snake-keys">{t.terminal.snakeKeys}</p>
+    </div>
+  );
+}

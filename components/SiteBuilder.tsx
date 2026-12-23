@@ -9,6 +9,7 @@ import { ideaHash, readIdea } from "@/lib/idea";
 import { COLORS, FONTS, KINDS, NAME_MAX, START, TONES, address, type Design } from "@/lib/mock";
 import { askFor } from "@/lib/prefill";
 import { Section } from "./Section";
+import { MockWindow } from "./MockWindow";
 import { SiteMock } from "./SiteMock";
 import { Check, Link, Moon, Sun } from "./icons";
 
@@ -115,8 +116,8 @@ export function SiteBuilder() {
         </div>
 
         <div className="builder-view" style={{ "--accent": accent, "--strong": COLORS[design.color][0], "--glow": COLORS[design.color][1] } as CSSProperties}>
-          <div className="builder-stage" role="img" aria-label={`${b.preview}: ${name}`}>
-            <div className="builder-screen"><p className="builder-bar"><i /><i /><i /><span>{address(name, b.end)}</span></p>{mock}</div>
+          <div className="builder-stage" role="group" aria-label={`${b.preview}: ${name}`}>
+            <MockWindow address={address(name, b.end)} label={b.stretch}>{mock}</MockWindow>
             <div className="builder-phone">{mock}</div>
           </div>
           {/* Izbire, kot jih vidi programer. */}

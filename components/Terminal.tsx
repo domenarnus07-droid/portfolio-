@@ -5,6 +5,7 @@
 // Ukazi so v slovarju (t.terminal.cmds); razume tudi ukaze ostalih jezikov.
 // Prvi ukaz se enkrat natipka sam, razen če je obiskovalec hitrejši.
 // Za novo leto (31. 12. in 1. 1.) je to "git tag 2027" z voščilom.
+import dynamic from "next/dynamic";
 import { useEffect, useRef, useState, type FormEvent, type KeyboardEvent, type ReactNode } from "react";
 import { projects, skillGroups } from "@/data/projects";
 import { siteConfig } from "@/lib/siteConfig";
@@ -17,7 +18,10 @@ import { Check, Copy } from "./icons";
 import { useSeen } from "@/lib/useSeen";
 import { reducedMotion } from "@/lib/viewTransition";
 
-type Cmd = "help" | "projects" | "skills" | "services" | "about" | "contact" | "open" | "theme" | "clear" | "tag";
+// Igrica se naloži šele z ukazom.
+const Snake = dynamic(() => import("./Snake"), { ssr: false });
+
+type Cmd = "help" | "projects" | "skills" | "services" | "about" | "contact" | "open" | "theme" | "snake" | "clear" | "tag";
 type Entry = { id: number; input: string; output: ReactNode };
 
 const ALIASES: Record<string, Cmd> = {
@@ -30,6 +34,7 @@ const ALIASES: Record<string, Cmd> = {
   odpri: "open", otvori: "open", oeffne: "open", offne: "open", open: "open", cd: "open",
   tema: "theme", theme: "theme", design: "theme",
   pocisti: "clear", ocisti: "clear", leeren: "clear", clear: "clear", cls: "clear",
+  kaca: "snake", snake: "snake", zmija: "snake", schlange: "snake",
   "git tag": "tag", git: "tag",
 };
 
@@ -43,6 +48,7 @@ export function Terminal() {
   const nextId = useRef(0);
   const screen = useRef<HTMLDivElement>(null);
   const box = useRef<HTMLDivElement>(null);
+  const [playing, setPlaying] = useState(false);
   const [copied, setCopied] = useState(false);
   const [typing, setTyping] = useState(false);
   const touched = useRef(false);
@@ -53,8 +59,8 @@ export function Terminal() {
   };
 
   useEffect(() => {
-    screen.current?.scrollTo({ top: screen.current.scrollHeight });
-  }, [log]);
+    screen.current?.scrollTo({ top: playing ? 0 : screen.current.scrollHeight });
+  }, [log, playing]);
 
   const help = (
     <dl className="term-grid">
@@ -123,8 +129,16 @@ export function Terminal() {
     cursor.current = history.length;
     setValue("");
     if (cmd === "clear") return setLog([]);
+    if (cmd === "snake") return setPlaying(true);
     const output = answer(cmd, rest.join(" "));
     setLog((l) => [...l.slice(-19), { id: nextId.current++, input: input.trim(), output }]);
+  }
+
+  function endGame(score: number) {
+    setPlaying(false);
+    const { cmds, over, retry } = t.terminal;
+    const output = <p>{over} {score}. <button type="button" className="term-link" onClick={() => setPlaying(true)}>{retry}</button></p>;
+    setLog((l) => [...l.slice(-19), { id: nextId.current++, input: cmds.snake, output }]);
   }
 
   const latestRun = useRef(run);
@@ -154,6 +168,7 @@ export function Terminal() {
 
   function submit(e: FormEvent) {
     e.preventDefault();
+    setPlaying(false);
     run(value);
   }
 
@@ -174,13 +189,14 @@ export function Terminal() {
     return () => clearTimeout(timer);
   }, [copied]);
 
-  const quick = [t.terminal.cmds.projects, t.terminal.cmds.skills, t.terminal.cmds.contact, t.terminal.cmds.help];
+  const quick = [t.terminal.cmds.projects, t.terminal.cmds.skills, t.terminal.cmds.contact, t.terminal.cmds.snake, t.terminal.cmds.help];
 
   return (
     <div ref={box} className="lg:self-start" onPointerDown={take} onFocus={take}>
       <div className="term">
         <h3 className="panel-bar">{t.terminal.title}</h3>
         <div ref={screen} className="term-screen" role="log" aria-live="polite" tabIndex={0} aria-label={t.terminal.title}>
+          {playing ? <Snake onEnd={endGame} /> : <>
           <p>{t.terminal.welcome}</p>
           {log.length === 0 && <div className="mt-3">{help}</div>}
           {log.map((e) => (
@@ -189,6 +205,7 @@ export function Terminal() {
               <div className="mt-1 space-y-1">{e.output}</div>
             </div>
           ))}
+          </>}
         </div>
         <form onSubmit={submit} className="term-form">
           <span className="tok-key" aria-hidden="true">$</span>
@@ -201,7 +218,7 @@ export function Terminal() {
         </form>
       </div>
       <div className="mt-3 flex flex-wrap gap-2">
-        {quick.map((q) => <button key={q} type="button" className="chip" onClick={() => run(q)}>{q}</button>)}
+        {quick.map((q) => <button key={q} type="button" className="chip" onClick={() => { setPlaying(false); run(q); }}>{q}</button>)}
       </div>
       <p className="mt-4 hidden text-sm text-muted sm:block">
         {t.terminal.real} <button type="button" className="term-copy" onClick={copy}>{command} {copied ? <Check /> : <Copy />}</button>

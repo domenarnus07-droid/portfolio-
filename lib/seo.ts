@@ -11,7 +11,7 @@ export const alternates = (lang: Lang, path: string) => ({ canonical: localHref(
 
 // Slike za deljenje: slovenske so v /og, ostale v mapi svojega jezika. Številko povečaj ob menjavi slik.
 export const shareImage = (lang: Lang, id: string, alt: string) => ({
-  url: `/og/${lang === "sl" ? "" : `${lang}/`}${id}.jpg?v=4`, width: 1200, height: 630, alt,
+  url: `/og/${lang === "sl" ? "" : `${lang}/`}${id}.jpg?v=5`, width: 1200, height: 630, alt,
 });
 
 export const locale = (lang: Lang) => LANGS.find((l) => l.code === lang)!.locale;

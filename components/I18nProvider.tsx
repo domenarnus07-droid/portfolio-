@@ -3,11 +3,12 @@
 
 // Jezik pove naslov strani, njegov slovar pride s strežnika. Ob menjavi jezika se
 // naslov zamenja brez novega nalaganja, zato obrazec, terminal in drsenje ostanejo.
-import { startTransition, useCallback, useEffect, useState, type ReactNode } from "react";
+import { startTransition, useCallback, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { usePathname } from "next/navigation";
 import type { Dict } from "@/lib/dict/sl";
 import { I18nContext } from "@/lib/i18n";
 import { localHref, splitLang, type Lang } from "@/lib/langs";
+import { scrambleHeadings } from "@/lib/scramble";
 import { siteConfig } from "@/lib/siteConfig";
 
 const load: Record<Lang, () => Promise<Dict>> = {
@@ -18,6 +19,8 @@ const load: Record<Lang, () => Promise<Dict>> = {
 };
 const loaded: Partial<Record<Lang, Dict>> = {}; // polni se samo v brskalniku
 const get = async (lang: Lang) => (loaded[lang] ??= await load[lang]());
+
+const useIsoLayoutEffect = typeof window === "undefined" ? useEffect : useLayoutEffect;
 
 export function I18nProvider({ lang, dict, children }: { lang: Lang; dict: Dict; children: ReactNode }) {
   const { lang: wanted, path } = splitLang(usePathname());
@@ -40,6 +43,13 @@ export function I18nProvider({ lang, dict, children }: { lang: Lang; dict: Dict;
     if (path === "/zasebnost") document.title = `${state.t.privacy.title} | ${siteConfig.name}`;
   }, [state, path]);
 
+  // Naslovi se sestavijo iz premešanih črk, ko obiskovalec sam zamenja jezik.
+  const picked = useRef(false);
+  useIsoLayoutEffect(() => {
+    if (picked.current) scrambleHeadings();
+    picked.current = false;
+  }, [state.lang]);
+
   const setLang = useCallback(async (next: Lang) => {
     try {
       localStorage.setItem("dc-lang", next);
@@ -47,6 +57,7 @@ export function I18nProvider({ lang, dict, children }: { lang: Lang; dict: Dict;
     const href = localHref(next, location.pathname) + location.hash;
     try {
       await get(next);
+      picked.current = true;
       history.replaceState(null, "", href);
     } catch {
       location.assign(href);

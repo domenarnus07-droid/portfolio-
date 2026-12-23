@@ -164,6 +164,10 @@
 
 /* ---------- Drevo datotek ---------- */
 .shell { padding-top: 4rem; }
+.logo-0 { fill: color-mix(in srgb, rgb(var(--color-primary)) 78%, white); }
+.logo-1 { fill: rgb(var(--color-primary)); }
+.logo-2 { fill: color-mix(in srgb, rgb(var(--color-primary)) 68%, #3d4bff); }
+html:not(.dark) .logo-2 { fill: color-mix(in srgb, rgb(var(--color-primary)) 80%, #0b0e16); }
 .side { display: none; }
 @media (min-width: 1280px) {
   .shell { padding: 0 0 0 var(--side); }
@@ -543,9 +547,19 @@
 @media (max-width: 1023px) { .builder-view { @apply order-first; } }
 @media (max-width: 639px) and (min-height: 640px), (max-width: 1023px) and (min-height: 940px) { .builder-view { @apply sticky z-10 self-start; top: 4.5rem; } .builder-form * { scroll-margin-top: 24rem; } }
 .builder-screen, .builder-phone { @apply relative flex flex-col overflow-hidden; box-shadow: 0 0 0 1px rgb(var(--color-border)), 0 18px 40px -18px rgb(0 0 0 / 0.55); }
-.builder-screen { @apply rounded-lg bg-raised; aspect-ratio: 16 / 11.4; }
-@media (min-width: 1024px) and (max-width: 1439px) { .builder-stage { grid-template-columns: 1.6fr 0.62fr; padding-inline: 1.25rem; } .builder-screen { aspect-ratio: 16 / 13.5; } }
-@media (min-width: 1440px) and (max-width: 1599px) { .builder-stage { @apply content-stretch; grid-template-columns: 1.6fr 0.56fr; } .builder-screen { @apply aspect-auto; } }
+.builder-window { @apply relative min-w-0; aspect-ratio: 16 / 11.4; }
+.builder-screen { @apply h-full rounded-lg bg-raised; width: var(--w); }
+/* Prijemalo na desnem robu okna. */
+.builder-edge { @apply absolute top-1/2 z-10 flex items-center justify-center rounded-full bg-white; left: var(--w); width: clamp(1.25rem, 2.4vw, 2.25rem); aspect-ratio: 1; translate: -50% -50%; color: #0f172a; cursor: ew-resize; touch-action: none; box-shadow: 0 2px 10px rgb(0 0 0 / 0.45); }
+.builder-edge::after { content: ""; @apply absolute; inset: -0.75rem; }
+.builder-edge svg { width: 60%; height: 60%; }
+.builder-edge:focus-visible { outline: 3px solid rgb(var(--color-primary)); outline-offset: 2px; }
+@media (prefers-reduced-motion: no-preference) {
+  .builder-window:not(.is-dragging) .builder-screen { transition: width 0.8s var(--ease-move); }
+  .builder-window:not(.is-dragging) .builder-edge { transition: left 0.8s var(--ease-move); }
+}
+@media (min-width: 1024px) and (max-width: 1439px) { .builder-stage { grid-template-columns: 1.6fr 0.62fr; padding-inline: 1.25rem; } .builder-window { aspect-ratio: 16 / 13.5; } }
+@media (min-width: 1440px) and (max-width: 1599px) { .builder-stage { @apply content-stretch; grid-template-columns: 1.6fr 0.56fr; } .builder-window { @apply aspect-auto; } }
 .builder-phone { border: clamp(2px, 0.35vw, 5px) solid #0a0c10; border-radius: clamp(9px, 1.6vw, 24px); background: #0a0c10; }
 .builder-phone .mock { border-radius: clamp(7px, 1.25vw, 19px); overflow: hidden; }
 .builder-note { @apply hidden w-full font-sans; }
@@ -553,7 +567,11 @@
 @media (min-width: 1440px) { .builder-note { @apply ml-auto w-auto; } }
 .builder-bar { @apply flex shrink-0 items-center gap-1.5 px-3 py-1.5 font-mono text-muted; font-size: clamp(0.5rem, 0.9vw, 0.75rem); }
 .builder-bar i { @apply h-1.5 w-1.5 sm:h-2 sm:w-2 rounded-full bg-border; }
-.builder-bar span { @apply ml-2 truncate; }
+.builder-bar span { @apply ml-2 min-w-0 truncate; }
+.builder-bar i { @apply shrink-0; }
+.is-narrow .builder-bar i { @apply max-sm:hidden; }
+.is-narrow .builder-bar b { @apply max-sm:mx-auto max-sm:pl-0; }
+.builder-bar b { @apply ml-auto shrink-0 pl-2 font-normal; }
 
 /* Predogled: vse mere so v deležih okvirja (cqw), zato je povsod enak. */
 .mock {
@@ -607,6 +625,18 @@
   .mock-thumb { width: 100%; aspect-ratio: 2.1; }
   .mock-cards p { padding-inline: 0.6cqw; }
 }
+/* Tablica: besedilo in slika sta še drug ob drugem, vse pa je večje. */
+@container (max-aspect-ratio: 1/1) and (min-aspect-ratio: 66/100) {
+  .mock-page { padding: 4.5cqw 5cqw 5cqw; gap: 4cqw; font-size: 2.9cqw; }
+  .mock-links span:nth-child(2) { @apply hidden; }
+  .mock-head { font-size: 7.2cqw; }
+  .mock-actions span:last-child { @apply hidden; }
+  .mock-text { margin-top: 2.4cqw; }
+  .mock-actions { margin-top: 3.6cqw; }
+  .mock-cards > div { @apply flex-col items-stretch; gap: 1.6cqw; padding: 1cqw 1cqw 2cqw; }
+  .mock-thumb { width: 100%; aspect-ratio: 1.6; }
+  .mock-cards p { padding-inline: 0.8cqw; }
+}
 /* Odtenki ilustracij: od stene (c1) do najtemnejše (c5), papir, les. */
 .mock svg * { transition: fill 0.35s, stroke 0.35s; }
 .mock .c1 { fill: var(--wall); }
@@ -622,7 +652,7 @@
 .mock :is(.s4, .s5, .sp) { fill: none; stroke: var(--accent); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
 .mock .s5 { stroke: var(--deep); }
 .mock .sp { stroke: var(--paper); }
-@container (max-aspect-ratio: 1/1) {
+@container (max-aspect-ratio: 66/100) {
   .mock-page { padding: 7cqw 6.5cqw; gap: 5.5cqw; font-size: 5cqw; }
   .mock-page { --r: 4cqw; }
   .is-classic .mock-page { --r: 0.8cqw; }
@@ -713,6 +743,48 @@ li.is-bad .check-mark { @apply text-danger; }
 }
 @keyframes check-wait { from { opacity: 1; } 70%, to { opacity: 0.35; } }
 @keyframes check-arc { from { stroke: rgb(var(--color-primary) / 0.3); } }
+
+/* ---------- Dirka nalaganja ---------- */
+.race-controls { @apply mb-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between; }
+.race-controls .segment button { @apply px-2.5 sm:px-4; }
+.race-speed { @apply hidden font-mono text-xs font-normal opacity-80 md:inline; }
+.race-lanes { @apply grid grid-cols-2 gap-3 sm:gap-6; }
+.race-window { @apply relative overflow-hidden rounded-lg border border-border bg-raised; }
+.race-page { @apply relative border-t border-border bg-bg; aspect-ratio: 16 / 9; }
+.race-page > span { @apply absolute; border-radius: 0.35cqw; background: rgb(var(--color-fg) / 0.13); }
+.race-page .is-strong { background: rgb(var(--color-fg) / 0.7); }
+.race-page .is-accent { background: rgb(var(--color-primary)); }
+.race-page .is-image { background: linear-gradient(140deg, rgb(var(--color-primary) / 0.5), rgb(var(--color-primary) / 0.18)); box-shadow: 0 0 0 1px rgb(var(--color-border)); }
+.race-page .race-side { @apply bottom-0 left-0 top-0 border-r border-border; width: 17%; border-radius: 0; background: repeating-linear-gradient(rgb(var(--color-fg) / 0.16) 0 4%, transparent 4% 11%) 30% 30% / 60% 60% no-repeat rgb(var(--color-surface)); }
+.race-page .race-banner { @apply flex items-end justify-end border border-border bg-surface; gap: 3%; padding: 2%; box-shadow: 0 10px 30px rgb(0 0 0 / 0.35); }
+.race-page .race-banner::before { content: ""; @apply absolute rounded-sm; left: 4%; top: 22%; width: 52%; height: 12%; background: rgb(var(--color-fg) / 0.3); }
+.race-banner i { @apply rounded-sm; width: 16%; height: 38%; background: rgb(var(--color-fg) / 0.3); }
+.race-banner i:last-child { background: rgb(var(--color-primary)); }
+.race-progress { @apply absolute inset-x-0 bottom-0 h-1 bg-primary; transform-origin: left; }
+.is-first .race-progress { background: rgb(var(--color-ok)); }
+.race-result { @apply mt-3 flex flex-wrap items-center gap-x-3 gap-y-0.5 text-muted; }
+.race-result b { @apply text-3xl font-semibold tabular-nums text-fg sm:text-5xl; font-stretch: 110%; letter-spacing: -0.02em; }
+.race-result svg { @apply h-6 w-6 text-ok sm:h-8 sm:w-8; }
+.race-result span { @apply w-full font-mono text-sm sm:ml-auto sm:w-auto sm:text-base; }
+.race-note { @apply mt-5 text-sm text-muted; }
+@media (prefers-reduced-motion: no-preference) {
+  .race-lane:not(.is-done) .race-page > span { animation: race-in 0.01s linear calc(var(--t) * var(--at)) backwards; }
+  .race-lane:not(.is-done) .race-progress { animation: race-bar var(--t) linear backwards; }
+}
+@keyframes race-in { from { visibility: hidden; } }
+@keyframes race-bar { from { transform: scaleX(0); } }
+
+/* ---------- Kača v terminalu ---------- */
+.snake { @apply flex h-full flex-col justify-between gap-2; }
+.snake-info { @apply flex justify-between; }
+.snake-info b { @apply font-normal text-fg; }
+.snake-board { @apply relative mx-auto w-full overflow-hidden rounded border border-border bg-bg; aspect-ratio: var(--cols) / 14; max-width: calc(20.5rem * var(--cols) / 14); touch-action: none; cursor: crosshair; }
+.snake-board:focus-visible { outline: 2px solid rgb(var(--color-primary)); outline-offset: 1px; }
+.snake-board span { @apply absolute left-0 top-0; width: calc(100% / var(--cols)); height: calc(100% / 14); }
+.snake-board span::before { content: ""; @apply absolute rounded-[2px]; inset: 1px; background: rgb(var(--color-primary)); }
+.snake-board .snake-body::before { opacity: 0.6; }
+.snake-board .snake-food::before { inset: 15%; border-radius: 50%; background: var(--tok-str); }
+.snake-keys { @apply text-[0.8125rem]; }
 
 /* ---------- QR koda v živo ---------- */
 .qr { @apply grid grid-cols-[minmax(0,1fr)] items-center gap-10; }

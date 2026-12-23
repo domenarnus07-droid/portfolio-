@@ -6,7 +6,7 @@ export const sl = {
     description: "Spletni razvijalec iz Slovenije. Izdelujem spletne strani, spletne trgovine in aplikacije, od videza do strežnika. Oglej si projekte in mi piši.",
     job: "Spletni razvijalec",
   },
-  nav: { builder: "Sestavi", check: "Preveri", changes: "Spremembe", home: "Domov", projects: "Projekti", services: "Ponudba", about: "O meni", contact: "Kontakt", main: "Glavna navigacija", open: "Odpri meni", close: "Zapri meni", skip: "Preskoči na vsebino", language: "Jezik", toLight: "Preklopi na svetlo temo", toDark: "Preklopi na temno temo" },
+  nav: { race: "Dirka", builder: "Sestavi", check: "Preveri", changes: "Spremembe", home: "Domov", projects: "Projekti", services: "Ponudba", about: "O meni", contact: "Kontakt", main: "Glavna navigacija", open: "Odpri meni", close: "Zapri meni", skip: "Preskoči na vsebino", language: "Jezik", toLight: "Preklopi na svetlo temo", toDark: "Preklopi na temno temo" },
   hero: {
     badge: "Na voljo za projekte",
     greeting: "Živjo, sem",
@@ -82,6 +82,7 @@ export const sl = {
     tones: { light: "Svetlo", dark: "Temno" }, fonts: { modern: "Moderna", classic: "Klasična" },
     preview: "Predogled strani", send: "Pošlji zamisel", note: "Primer je za občutek. Pravo stran oblikujem posebej zate.",
     message: "Zamisel za stran",
+    stretch: "Širina okna",
     share: "Kopiraj povezavo", shared: "Kopirano", inBar: "V naslovni vrstici", made: "Zamisel za", edit: "Spremeni, kar želiš, in mi jo pošlji.",
   },
   check: {
@@ -104,6 +105,7 @@ export const sl = {
     },
     errors: { address: "Vpiši naslov javne strani, na primer podjetje.si.", unreachable: "Strani ni bilo mogoče odpreti. Preveri naslov in poskusi znova.", asleep: "Stran se morda še zbuja. Poskusi znova čez minuto.", limit: "Preveč poskusov. Počakaj 10 minut." },
   },
+  race: { title: "Dirka nalaganja", desc: "Obe strani gresta po isti povezavi. Zmaga tista, ki je lažja.", speed: "Hitrost povezave", speeds: { weak: "Slab signal", mobile: "Mobilno", home: "Doma" }, again: "Ponovi dirko", average: "povprečna stran", note: "Čas je izračunan iz teže prvega obiska. Podatek za povprečno stran:" },
   about: {
     title: "O meni",
     p: [
@@ -120,10 +122,11 @@ export const sl = {
     label: "Ukaz",
     run: "Zaženi",
     real: "Deluje tudi v pravem terminalu:", copied: "Kopirano",
+    score: "Točke", stop: "Končaj", snakeKeys: "Puščice ali poteg s prstom, Esc konča.", over: "Konec igre. Točke:", retry: "Še enkrat",
     unknown: "Tega ukaza ne poznam. Poskusi: pomoc",
     newYear: "Srečno",
-    cmds: { help: "pomoc", projects: "projekti", skills: "znanja", services: "ponudba", about: "omeni", contact: "kontakt", open: "odpri", theme: "tema", clear: "pocisti" },
-    helpText: { projects: "seznam projektov", open: "odpre projekt, npr. odpri studyos", skills: "s čim delam", services: "kaj ti lahko naredim", about: "kdo sem", contact: "kako do mene", theme: "zamenja svetlo in temno temo", clear: "počisti okno" },
+    cmds: { help: "pomoc", projects: "projekti", skills: "znanja", services: "ponudba", about: "omeni", contact: "kontakt", open: "odpri", theme: "tema", snake: "kaca", clear: "pocisti" },
+    helpText: { projects: "seznam projektov", open: "odpre projekt, npr. odpri studyos", skills: "s čim delam", services: "kaj ti lahko naredim", about: "kdo sem", contact: "kako do mene", theme: "zamenja svetlo in temno temo", snake: "igrica s kačo", clear: "počisti okno" },
     opening: "Odpiram",
     which: "Kateri projekt? Vpiši npr. odpri studyos",
     themeDone: "Tema je zamenjana.",

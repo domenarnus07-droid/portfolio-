@@ -13,6 +13,9 @@ const LETTERS: Record<string, string[]> = {
   S: [".####", "#....", ".###.", "....#", "....#", "####."],
   " ": Array(6).fill(".."),
 };
+// Logotip "DA": v meniju (components/Logo.tsx), e-pošti (lib/contactMail.ts) in ikoni zavihka.
+export const LOGO = LETTERS.D.map((row, i) => `${row}.${LETTERS.A[i]}`);
+
 const CARON = ["#.#", ".#."];
 const BLUES = [117, 75, 69, 63]; // barve 256-barvnega terminala
 

@@ -7,7 +7,7 @@ export const hr: Dict = {
     description: "Web programer iz Slovenije. Izrađujem web stranice, web trgovine i aplikacije, od izgleda do poslužitelja. Pogledaj projekte i piši mi.",
     job: "Web programer",
   },
-  nav: { builder: "Složi", check: "Provjeri", changes: "Promjene", home: "Početna", projects: "Projekti", services: "Ponuda", about: "O meni", contact: "Kontakt", main: "Glavna navigacija", open: "Otvori izbornik", close: "Zatvori izbornik", skip: "Preskoči na sadržaj", language: "Jezik", toLight: "Prebaci na svijetlu temu", toDark: "Prebaci na tamnu temu" },
+  nav: { race: "Utrka", builder: "Složi", check: "Provjeri", changes: "Promjene", home: "Početna", projects: "Projekti", services: "Ponuda", about: "O meni", contact: "Kontakt", main: "Glavna navigacija", open: "Otvori izbornik", close: "Zatvori izbornik", skip: "Preskoči na sadržaj", language: "Jezik", toLight: "Prebaci na svijetlu temu", toDark: "Prebaci na tamnu temu" },
   hero: {
     badge: "Dostupan za projekte",
     greeting: "Bok, ja sam",
@@ -83,6 +83,7 @@ export const hr: Dict = {
     tones: { light: "Svijetlo", dark: "Tamno" }, fonts: { modern: "Moderno", classic: "Klasično" },
     preview: "Pregled stranice", send: "Pošalji ideju", note: "Primjer služi za osjećaj. Pravu stranicu oblikujem posebno za tebe.",
     message: "Ideja za stranicu",
+    stretch: "Širina prozora",
     share: "Kopiraj poveznicu", shared: "Kopirano", inBar: "U adresnoj traci", made: "Ideja za", edit: "Promijeni što želiš i pošalji mi je.",
   },
   check: {
@@ -105,6 +106,7 @@ export const hr: Dict = {
     },
     errors: { address: "Upiši adresu javne stranice, na primjer tvrtka.hr.", unreachable: "Stranicu nije bilo moguće otvoriti. Provjeri adresu i pokušaj ponovno.", asleep: "Stranica se možda još budi. Pokušaj ponovno za minutu.", limit: "Previše pokušaja. Pričekaj 10 minuta." },
   },
+  race: { title: "Utrka učitavanja", desc: "Obje stranice idu istom vezom. Pobjeđuje ona koja je lakša.", speed: "Brzina veze", speeds: { weak: "Slab signal", mobile: "Mobilno", home: "Kod kuće" }, again: "Ponovi utrku", average: "prosječna stranica", note: "Vrijeme je izračunato iz težine prvog posjeta. Podatak za prosječnu stranicu:" },
   about: {
     title: "O meni",
     p: [
@@ -121,10 +123,11 @@ export const hr: Dict = {
     label: "Naredba",
     run: "Pokreni",
     real: "Radi i u pravom terminalu:", copied: "Kopirano",
+    score: "Bodovi", stop: "Završi", snakeKeys: "Strelice ili povlačenje prstom, Esc završava.", over: "Kraj igre. Bodovi:", retry: "Još jednom",
     unknown: "Tu naredbu ne poznajem. Pokušaj: pomoc",
     newYear: "Sretna",
-    cmds: { help: "pomoc", projects: "projekti", skills: "znanja", services: "ponuda", about: "omeni", contact: "kontakt", open: "otvori", theme: "tema", clear: "ocisti" },
-    helpText: { projects: "popis projekata", open: "otvara projekt, npr. otvori studyos", skills: "čime radim", services: "što ti mogu napraviti", about: "tko sam", contact: "kako do mene", theme: "mijenja svijetlu i tamnu temu", clear: "čisti prozor" },
+    cmds: { help: "pomoc", projects: "projekti", skills: "znanja", services: "ponuda", about: "omeni", contact: "kontakt", open: "otvori", theme: "tema", snake: "zmija", clear: "ocisti" },
+    helpText: { projects: "popis projekata", open: "otvara projekt, npr. otvori studyos", skills: "čime radim", services: "što ti mogu napraviti", about: "tko sam", contact: "kako do mene", theme: "mijenja svijetlu i tamnu temu", snake: "igrica sa zmijom", clear: "čisti prozor" },
     opening: "Otvaram",
     which: "Koji projekt? Upiši npr. otvori studyos",
     themeDone: "Tema je promijenjena.",

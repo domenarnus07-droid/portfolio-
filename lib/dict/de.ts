@@ -7,7 +7,7 @@ export const de: Dict = {
     description: "Webentwickler aus Slowenien. Ich baue Websites, Onlineshops und Anwendungen, vom Design bis zum Server. Sieh dir meine Projekte an und schreib mir.",
     job: "Webentwickler",
   },
-  nav: { builder: "Entwurf", check: "Prüfen", changes: "Änderungen", home: "Start", projects: "Projekte", services: "Angebot", about: "Über mich", contact: "Kontakt", main: "Hauptnavigation", open: "Menü öffnen", close: "Menü schließen", skip: "Zum Inhalt springen", language: "Sprache", toLight: "Zum hellen Design wechseln", toDark: "Zum dunklen Design wechseln" },
+  nav: { race: "Rennen", builder: "Entwurf", check: "Prüfen", changes: "Änderungen", home: "Start", projects: "Projekte", services: "Angebot", about: "Über mich", contact: "Kontakt", main: "Hauptnavigation", open: "Menü öffnen", close: "Menü schließen", skip: "Zum Inhalt springen", language: "Sprache", toLight: "Zum hellen Design wechseln", toDark: "Zum dunklen Design wechseln" },
   hero: {
     badge: "Offen für Projekte",
     greeting: "Hallo, ich bin",
@@ -83,6 +83,7 @@ export const de: Dict = {
     tones: { light: "Hell", dark: "Dunkel" }, fonts: { modern: "Modern", classic: "Klassisch" },
     preview: "Vorschau der Website", send: "Idee senden", note: "Nur ein Eindruck. Die echte Website gestalte ich eigens für dich.",
     message: "Idee für eine Website",
+    stretch: "Breite des Fensters",
     share: "Link kopieren", shared: "Kopiert", inBar: "In der Adresszeile", made: "Eine Idee für", edit: "Ändere, was du möchtest, und schick sie mir.",
   },
   check: {
@@ -105,6 +106,7 @@ export const de: Dict = {
     },
     errors: { address: "Gib die Adresse einer öffentlichen Website ein, zum Beispiel firma.de.", unreachable: "Die Website ließ sich nicht öffnen. Prüfe die Adresse und versuche es noch einmal.", asleep: "Die Website wacht vielleicht noch auf. Versuche es in einer Minute noch einmal.", limit: "Zu viele Versuche. Warte 10 Minuten." },
   },
+  race: { title: "Laderennen", desc: "Beide Seiten nutzen dieselbe Verbindung. Die leichtere gewinnt.", speed: "Geschwindigkeit der Verbindung", speeds: { weak: "Schwaches Netz", mobile: "Mobil", home: "Zu Hause" }, again: "Noch ein Rennen", average: "durchschnittliche Website", note: "Die Zeit ergibt sich aus der Größe des ersten Besuchs. Wert für die durchschnittliche Website:" },
   about: {
     title: "Über mich",
     p: [
@@ -121,10 +123,11 @@ export const de: Dict = {
     label: "Befehl",
     run: "Ausführen",
     real: "Es geht auch im echten Terminal:", copied: "Kopiert",
+    score: "Punkte", stop: "Beenden", snakeKeys: "Pfeiltasten oder wischen, Esc beendet.", over: "Spiel vorbei. Punkte:", retry: "Noch einmal",
     unknown: "Diesen Befehl kenne ich nicht. Versuche: hilfe",
     newYear: "Frohes neues Jahr",
-    cmds: { help: "hilfe", projects: "projekte", skills: "kenntnisse", services: "angebot", about: "ueber", contact: "kontakt", open: "oeffne", theme: "design", clear: "leeren" },
-    helpText: { projects: "Liste der Projekte", open: "öffnet ein Projekt, z. B. oeffne studyos", skills: "womit ich arbeite", services: "was ich für dich machen kann", about: "wer ich bin", contact: "wie du mich erreichst", theme: "wechselt zwischen hell und dunkel", clear: "leert das Fenster" },
+    cmds: { help: "hilfe", projects: "projekte", skills: "kenntnisse", services: "angebot", about: "ueber", contact: "kontakt", open: "oeffne", theme: "design", snake: "schlange", clear: "leeren" },
+    helpText: { projects: "Liste der Projekte", open: "öffnet ein Projekt, z. B. oeffne studyos", skills: "womit ich arbeite", services: "was ich für dich machen kann", about: "wer ich bin", contact: "wie du mich erreichst", theme: "wechselt zwischen hell und dunkel", snake: "eine Runde Snake", clear: "leert das Fenster" },
     opening: "Ich öffne",
     which: "Welches Projekt? Gib z. B. oeffne studyos ein",
     themeDone: "Das Design ist gewechselt.",

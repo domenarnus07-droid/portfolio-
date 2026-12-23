@@ -7,7 +7,7 @@ export const en: Dict = {
     description: "Web developer from Slovenia. I build websites, online shops and applications, from the design to the server. Take a look at my projects and write to me.",
     job: "Web developer",
   },
-  nav: { builder: "Build", check: "Check", changes: "Changes", home: "Home", projects: "Projects", services: "Services", about: "About", contact: "Contact", main: "Main navigation", open: "Open menu", close: "Close menu", skip: "Skip to content", language: "Language", toLight: "Switch to light theme", toDark: "Switch to dark theme" },
+  nav: { race: "Race", builder: "Build", check: "Check", changes: "Changes", home: "Home", projects: "Projects", services: "Services", about: "About", contact: "Contact", main: "Main navigation", open: "Open menu", close: "Close menu", skip: "Skip to content", language: "Language", toLight: "Switch to light theme", toDark: "Switch to dark theme" },
   hero: {
     badge: "Available for projects",
     greeting: "Hi, I'm",
@@ -83,6 +83,7 @@ export const en: Dict = {
     tones: { light: "Light", dark: "Dark" }, fonts: { modern: "Modern", classic: "Classic" },
     preview: "Page preview", send: "Send idea", note: "This is only a sketch. I design the real site just for you.",
     message: "Idea for a site",
+    stretch: "Window width",
     share: "Copy link", shared: "Copied", inBar: "In the address bar", made: "An idea for", edit: "Change anything you like and send it to me.",
   },
   check: {
@@ -105,6 +106,7 @@ export const en: Dict = {
     },
     errors: { address: "Type the address of a public site, for example company.com.", unreachable: "The site could not be opened. Check the address and try again.", asleep: "The site may still be waking up. Try again in a minute.", limit: "Too many attempts. Wait 10 minutes." },
   },
+  race: { title: "Loading race", desc: "Both pages use the same connection. The lighter one wins.", speed: "Connection speed", speeds: { weak: "Weak signal", mobile: "Mobile", home: "Home" }, again: "Race again", average: "average website", note: "The time is calculated from the weight of the first visit. Figure for the average website:" },
   about: {
     title: "About me",
     p: [
@@ -121,10 +123,11 @@ export const en: Dict = {
     label: "Command",
     run: "Run",
     real: "It works in a real terminal too:", copied: "Copied",
+    score: "Score", stop: "Quit", snakeKeys: "Arrow keys or swipe, Esc to quit.", over: "Game over. Score:", retry: "Play again",
     unknown: "I don't know that command. Try: help",
     newYear: "Happy",
-    cmds: { help: "help", projects: "projects", skills: "skills", services: "services", about: "about", contact: "contact", open: "open", theme: "theme", clear: "clear" },
-    helpText: { projects: "list of projects", open: "opens a project, e.g. open studyos", skills: "what I work with", services: "what I can make for you", about: "who I am", contact: "how to reach me", theme: "switches light and dark theme", clear: "clears the window" },
+    cmds: { help: "help", projects: "projects", skills: "skills", services: "services", about: "about", contact: "contact", open: "open", theme: "theme", snake: "snake", clear: "clear" },
+    helpText: { projects: "list of projects", open: "opens a project, e.g. open studyos", skills: "what I work with", services: "what I can make for you", about: "who I am", contact: "how to reach me", theme: "switches light and dark theme", snake: "a round of snake", clear: "clears the window" },
     opening: "Opening",
     which: "Which project? Type e.g. open studyos",
     themeDone: "Theme switched.",
