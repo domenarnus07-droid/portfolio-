@@ -216,7 +216,7 @@
 /* Obrisi segajo čez rob, zato bi se sicer za hip pokazal drsnik. */
 .building .side { --build-bg: var(--color-raised); overflow: hidden; }
 .building .screen { box-shadow: none; }
-.building .code-field, .building .git { opacity: 0; }
+.building .code-field, .building .git, .building .snow { opacity: 0; }
 @keyframes draw-box { to { background-size: 100% 1px, 1px 100%, 100% 1px, 1px 100%, auto; } }
 @keyframes fill-right { from { clip-path: inset(0); } to { clip-path: inset(0 0 0 100%); } }
 @keyframes fill-down { from { clip-path: inset(0); } to { clip-path: inset(100% 0 0 0); } }
@@ -474,6 +474,89 @@
   .picks button:hover { @apply border-primary; }
   .segment button:not([aria-pressed="true"]):hover { @apply bg-primary/10 text-fg; }
 }
+
+/* ---------- Praznična koda ---------- */
+/* Ploščica znakov je 720 x 900, pot je ena višina, zato se zanka ne opazi. */
+.hero { isolation: isolate; }
+.snow { @apply pointer-events-none absolute inset-0 overflow-hidden font-mono; z-index: -1; opacity: 0; transition: opacity 1.2s ease; }
+.snow.is-on { opacity: 1; }
+.snow span { @apply absolute inset-x-0 bottom-0; top: -900px; background-size: 720px 900px; animation: snow 38s linear infinite paused; }
+.snow span:last-child { background-position: 260px 0; animation-duration: 62s; }
+.snow.is-falling span { animation-play-state: running; }
+@keyframes snow { to { transform: translate3d(0, 900px, 0); } }
+
+/* ---------- Sestavi si stran ---------- */
+.builder { @apply grid grid-cols-[minmax(0,1fr)] items-center gap-10; }
+.builder-form { @apply flex flex-col gap-5; }
+@media (min-width: 1024px) { .builder { grid-template-columns: minmax(18rem, 22rem) minmax(0, 1fr); gap: 4vw; } }
+/* Na telefonu predogled ostane na vrhu, da se vsaka izbira vidi takoj. */
+.builder-view { @apply min-w-0; }
+@media (max-width: 1023px) { .builder-view { @apply order-first; } }
+@media (max-width: 1023px) and (min-height: 640px) { .builder-view { @apply sticky z-10 -mx-1 self-start bg-bg px-1 py-3; top: 4rem; } }
+.swatches { @apply flex flex-wrap gap-3; }
+.swatches button { @apply h-10 w-10 rounded-full; background: var(--swatch); transition: box-shadow 0.2s, background-color 0.35s; }
+.swatches button[aria-pressed="true"] { box-shadow: 0 0 0 3px rgb(var(--color-bg)), 0 0 0 5px rgb(var(--color-fg)); }
+.builder-screen, .builder-phone { @apply relative flex flex-col overflow-hidden border border-border bg-surface; }
+.builder-screen { @apply rounded-lg; aspect-ratio: 16 / 10; }
+.builder-phone { border-radius: clamp(8px, 1.3vw, 18px); }
+.builder-bar { @apply flex shrink-0 items-center gap-1.5 border-b border-border px-3 py-1.5 font-mono text-xs text-muted; }
+.builder-bar i { @apply h-2 w-2 rounded-full bg-border; }
+.builder-bar span { @apply ml-2 truncate; }
+
+/* Predogled: vse mere so v deležih okvirja (cqw), zato je povsod enak. */
+.mock { @apply relative min-h-0 flex-1; container-type: size; --bg: #fff; --ink: #14181f; --soft: #5a6472; --line: #e3e7ed; --on: #fff; }
+.mock.is-dark { --bg: #14171d; --ink: #f1f4f8; --soft: #a6b0bf; --line: #2a303a; --on: #11151b; }
+.mock-page { @apply absolute inset-0 flex flex-col overflow-hidden; padding: 2.6cqw 5cqw 0; font-size: 1.75cqw; line-height: 1.45; background: var(--bg); color: var(--ink); transition: background-color 0.35s, color 0.35s; }
+.mock.is-classic .mock-name, .mock.is-classic .mock-head { font-family: Georgia, "Times New Roman", serif; font-stretch: normal; }
+.mock-nav { @apply flex items-center justify-between; gap: 3cqw; }
+.mock-name { @apply flex min-w-0 items-center font-semibold; gap: 0.5em; font-size: 1.25em; }
+.mock-name span { @apply truncate; }
+.mock-name i { @apply shrink-0; width: 1em; height: 1em; border-radius: 0.28em; background: var(--accent); transition: background-color 0.35s; }
+.mock-links { @apply flex shrink-0; gap: 2.6cqw; color: var(--soft); }
+.mock-menu { @apply hidden shrink-0 flex-col; gap: 1.1cqw; }
+.mock-menu i { width: 6cqw; height: 0.7cqw; background: var(--ink); }
+.mock-hero { @apply grid flex-1 items-center; grid-template-columns: 1.15fr 1fr; gap: 4cqw; padding-block: 2cqw; }
+.mock-head { @apply font-semibold; font-size: 4.7cqw; line-height: 1.08; letter-spacing: -0.02em; text-wrap: balance; font-stretch: 110%; }
+.mock-text { margin-top: 1.4cqw; color: var(--soft); }
+.mock-button { @apply inline-block font-semibold; margin-top: 2.4cqw; padding: 0.7em 1.4em; border-radius: 0.45em; background: var(--accent); color: var(--on); transition: background-color 0.35s, color 0.35s; }
+.mock-art { @apply flex h-full items-center justify-center; max-height: 34cqw; border-radius: 1.6cqw; color: var(--accent); background: color-mix(in srgb, var(--accent) 14%, var(--bg)); transition: background-color 0.35s, color 0.35s; }
+.mock-art svg { width: 100%; height: 62%; max-height: 40cqw; }
+.mock-cards { @apply grid grid-cols-3; gap: 2cqw; }
+.mock-cards > div { @apply flex items-center; gap: 0.8em; padding: 1.5cqw 1.6cqw; border: 1px solid var(--line); border-bottom: 0; border-radius: 1cqw 1cqw 0 0; transition: border-color 0.35s; }
+.mock-cards i { @apply shrink-0; width: 1.5em; height: 1.5em; border-radius: 0.35em; background: color-mix(in srgb, var(--accent) 24%, var(--bg)); transition: background-color 0.35s; }
+@container (max-aspect-ratio: 1/1) {
+  .mock-page { padding: 7cqw 7cqw 0; font-size: 5cqw; }
+  .mock-links { @apply hidden; }
+  .mock-menu { @apply flex; }
+  .mock-hero { grid-template-columns: 1fr; grid-template-rows: auto 1fr; gap: 7cqw; padding-block: 10cqw 7cqw; }
+  .mock-head { font-size: 10.5cqw; }
+  .mock-text { margin-top: 3cqw; }
+  .mock-button { margin-top: 5cqw; }
+  .mock-art { max-height: none; border-radius: 4cqw; }
+  .mock-cards { @apply grid-cols-1; gap: 2.5cqw; }
+  .mock-cards > div { padding: 3cqw 3.5cqw; border-radius: 2.5cqw 2.5cqw 0 0; }
+  .mock-cards > div:not(:first-child) { @apply hidden; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .mock-head { animation: mock-in 0.35s var(--ease); }
+  .mock-art svg { animation: mock-in 0.45s var(--ease); }
+}
+@keyframes mock-in { from { opacity: 0; transform: translateY(8%); } }
+
+/* ---------- Preveri svojo stran ---------- */
+.checks li { @apply grid items-center gap-x-3 border-t border-border px-4 py-2.5; grid-template-columns: 1.125rem 1fr; }
+.checks li:first-child { @apply border-t-0; }
+.checks-mark { @apply flex h-[1.125rem] w-[1.125rem] items-center justify-center; }
+.checks-mark:empty::before { content: ""; @apply h-1.5 w-1.5 rounded-full bg-border; }
+.checks-text { @apply col-start-2 font-sans text-muted empty:hidden; }
+.checks .is-ok .checks-mark { @apply text-ok; }
+.checks .is-bad .checks-mark { @apply text-danger; }
+@media (min-width: 640px) { .checks li { grid-template-columns: 1.125rem 14rem 1fr; } .checks-text { @apply col-start-3; } }
+@media (prefers-reduced-motion: no-preference) {
+  .checks.is-running .checks-mark::before { @apply bg-primary; animation: check-wait 0.9s ease-in-out calc(var(--i) * 90ms) infinite alternate; }
+  .checks :is(.is-ok, .is-bad) > :is(.checks-mark, .checks-text) { animation: fade 0.25s ease-out calc(var(--i) * 70ms) backwards; }
+}
+@keyframes check-wait { from { opacity: 0.25; } to { transform: scale(1.5); } }
 
 /* ---------- QR koda v živo ---------- */
 .qr { @apply grid grid-cols-[minmax(0,1fr)] items-center gap-10; }

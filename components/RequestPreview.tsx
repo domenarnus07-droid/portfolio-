@@ -9,7 +9,7 @@ import { BRIEF_KEYS, type Brief } from "@/lib/brief";
 import { useI18n } from "@/lib/i18n";
 
 // Kratek opis kode HTTP; HTTP/2 ga ne pošilja več.
-const REASON: Record<number, string> = { 200: "OK", 400: "Bad Request", 429: "Too Many Requests", 500: "Internal Server Error", 502: "Bad Gateway" };
+const REASON: Record<number, string> = { 200: "OK", 400: "Bad Request", 403: "Forbidden", 429: "Too Many Requests", 500: "Internal Server Error" };
 
 type Props = {
   brief: Brief;

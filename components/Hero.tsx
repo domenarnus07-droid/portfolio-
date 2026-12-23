@@ -58,6 +58,7 @@ export function Hero() {
 
   return (
     <section id="home" ref={ref} className="hero">
+      <AfterLoad part="snow" />
       <div className="hero-text">
         <p {...build(1)} className="flex w-fit items-center gap-2 text-sm text-muted">
           <span className="h-2 w-2 rounded-full bg-ok" />

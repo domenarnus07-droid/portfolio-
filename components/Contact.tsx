@@ -10,6 +10,7 @@ import { useI18n } from "@/lib/i18n";
 import { onAsk, type What } from "@/lib/prefill";
 import { Section } from "./Section";
 import { ServiceIcon } from "./ServiceIcon";
+import { TransitionLink } from "./TransitionLink";
 import { RequestPreview } from "./RequestPreview";
 import { Check, GitHub, LinkedIn, Mail, Phone, WhatsApp } from "./icons";
 
@@ -17,13 +18,15 @@ type Status = "idle" | "sending" | "ok" | "limit" | "failed";
 type Field = "name" | "email" | "message";
 // Polnjenje gumba mora biti vidno tudi, ko strežnik odgovori takoj.
 const SHOW = 900;
+const NOTHING = { brief: {}, note: "", lead: "" };
 const EMPTY = { name: "", email: "", message: "", company: "" };
 
 // Izbire v stavkih, s katerimi se začne sporočilo.
 type BriefText = Dict["contact"]["brief"];
 const option = (b: BriefText, key: BriefKey, value: string) => (b[key] as Record<string, string[]>)[value];
-function compose(b: BriefText, brief: Brief) {
+function compose(b: BriefText, brief: Brief, note: string) {
   const parts = BRIEF_KEYS.flatMap((k) => (brief[k] ? option(b, k, brief[k])[1] : []));
+  if (note) parts.push(note);
   return parts.length ? `${b.hello} ${parts.join(" ")} ` : "";
 }
 
@@ -31,13 +34,15 @@ export function Contact() {
   const { t } = useI18n();
   const c = t.contact;
   const [form, setForm] = useState(EMPTY);
-  const [ask, setAsk] = useState<{ brief: Brief; lead: string }>({ brief: {}, lead: "" });
+  const [ask, setAsk] = useState<{ brief: Brief; note: string; lead: string }>(NOTHING);
   const [errors, setErrors] = useState<Partial<Record<Field, string>>>({});
   const [status, setStatus] = useState<Status>("idle");
   const [reply, setReply] = useState<{ code: number; ms: number } | null>(null);
   const [sent, setSent] = useState(false); // kljukica na gumbu
+  const opened = useRef(0);
   const formRef = useRef<HTMLFormElement>(null);
 
+  useEffect(() => { opened.current = performance.now(); }, []);
   useEffect(() => {
     if (!sent) return;
     const timer = setTimeout(() => setSent(false), 4000);
@@ -46,16 +51,16 @@ export function Contact() {
 
   // Izbira zamenja samo začetek sporočila, ki ga je sestavil obrazec.
   // Če ga je obiskovalec popravil po svoje, ostane sporočilo pri miru.
-  function choose(brief: Brief) {
-    const lead = compose(c.brief, brief);
+  function choose(brief: Brief, note = ask.note) {
+    const lead = compose(c.brief, brief, note);
     if (form.message.startsWith(ask.lead)) set("message", lead + form.message.slice(ask.lead.length));
-    setAsk({ brief, lead });
+    setAsk({ brief, note, lead });
   }
 
-  // Gumb "Povprašaj" v ponudbi izbere storitev.
-  const fromServices = useRef(choose);
-  fromServices.current = choose;
-  useEffect(() => onAsk((what) => fromServices.current({ ...ask.brief, what })), [ask.brief]);
+  // Gumbi v ponudbi in obeh orodjih izberejo storitev in dodajo svoj stavek.
+  const fromOutside = useRef(choose);
+  fromOutside.current = choose;
+  useEffect(() => onAsk(({ what, site, note }) => fromOutside.current({ ...ask.brief, what, ...(site && { site }) }, note ?? "")), [ask.brief]);
 
   function set(field: keyof typeof EMPTY, value: string) {
     setForm((f) => ({ ...f, [field]: value }));
@@ -83,7 +88,7 @@ export function Contact() {
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...form, brief: ask.brief }),
+        body: JSON.stringify({ ...form, brief: ask.brief, took: Math.round(start - opened.current) }),
       });
       const ms = Math.round(performance.now() - start);
       await new Promise((r) => setTimeout(r, SHOW - ms));
@@ -92,7 +97,7 @@ export function Contact() {
       setStatus("ok");
       setSent(true);
       setForm(EMPTY);
-      setAsk({ brief: {}, lead: "" });
+      setAsk(NOTHING);
     } catch {
       setReply({ code: 0, ms: 0 });
       setStatus("failed");
@@ -195,6 +200,7 @@ export function Contact() {
               className={`btn btn-primary btn-send ${status === "sending" ? "is-sending" : ""} ${sent ? "is-sent" : ""}`}>
               {sent ? <><Check /> {c.sent}</> : status === "sending" ? c.sending : c.send}
             </button>
+            <p className="mt-3 text-sm text-muted">{c.privacy} <TransitionLink href="/zasebnost" className="link">{c.privacyLink}</TransitionLink></p>
             <div role="status" className="text-sm font-medium [&>p]:mt-4">
               {status === "ok" && <p className="text-ok">{c.ok}</p>}
               {status === "limit" && <p className="text-danger">{c.errLimit}</p>}

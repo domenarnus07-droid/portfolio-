@@ -15,12 +15,20 @@ Zgrajeno z **Next.js (App Router)**, **TypeScript** in **Tailwind CSS**. Animaci
 - Videz e-pošte iz obrazca je v `lib/contactMail.ts`
 - Rentgen pokaže izsek prave kode pod sliko projekta (`components/XRay.tsx`, `data/xray.ts`)
 - Kontaktni obrazec (Resend) s tremi kliki za povpraševanje, ki pokaže pravi odgovor strežnika
+- Sestavi si stran: obiskovalec izbere ime, dejavnost in barvo ter vidi predogled (`components/SiteBuilder.tsx`, `lib/mock.ts`)
+- Preveri svojo stran: strežnik enkrat odpre vpisani naslov in oceni osem stvari (`lib/siteCheck.ts`; `lib/publicFetch.ts` ne spusti v zasebna omrežja)
+- Praznična koda od 1. decembra do 6. januarja (`components/CodeSnow.tsx`)
 - QR koda v živo na strani projekta QR Generator (`lib/qr.ts`)
 - Stran 404, ki predlaga najbližji pravi naslov (`lib/suggest.ts`)
 - Zadnji commiti iz javnih repozitorijev (`lib/github.ts`, osvežijo se vsako uro)
 - Slovenščina, angleščina, hrvaščina; temni in svetli način
 - Spoštuje nastavitev za omejeno gibanje in deluje na telefonu
 - SEO: opisi, sitemap, strukturirani podatki, slike za deljenje
+
+## Varnost
+- Glave, med njimi Content-Security-Policy, so v `next.config.js`. Nov zunanji vir (skripta, slika, API) je treba tam dovoliti.
+- Oba API-ja sprejmeta samo zahteve s te strani, v JSON in do 32 kB (`lib/guard.ts`), z omejitvijo poskusov
+- Stran o zasebnosti je `/zasebnost`, besedilo je v slovarju pod `privacy`. Dopolni ga, ko dodaš kaj, kar zbira ali pošilja podatke
 
 ## Zagon (razvoj)
 ```bash

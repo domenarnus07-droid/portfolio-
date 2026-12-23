@@ -4,6 +4,8 @@ import { Hero } from "@/components/Hero";
 import { Featured } from "@/components/Featured";
 import { Projects } from "@/components/Projects";
 import { Services } from "@/components/Services";
+import { SiteBuilder } from "@/components/SiteBuilder";
+import { SiteCheck } from "@/components/SiteCheck";
 import { About } from "@/components/About";
 import { Changes } from "@/components/Changes";
 import { Contact } from "@/components/Contact";
@@ -25,6 +27,8 @@ export default async function Home() {
       <Featured />
       <Projects />
       <Services />
+      <SiteBuilder />
+      <SiteCheck />
       <About />
       <Changes commits={commits} />
       <Contact />

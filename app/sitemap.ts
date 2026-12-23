@@ -4,7 +4,7 @@ import { projects } from "@/data/projects";
 import { siteConfig } from "@/lib/siteConfig";
 
 // Datum zadnje vsebinske spremembe; popravi ga, ko spremeniš besedila.
-const updated = "2026-12-22";
+const updated = "2026-12-23";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
@@ -14,5 +14,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: updated,
       priority: 0.7,
     })),
+    { url: `${siteConfig.url}/zasebnost`, lastModified: updated, priority: 0.2 },
   ];
 }

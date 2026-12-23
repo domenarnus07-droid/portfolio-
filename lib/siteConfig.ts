@@ -25,6 +25,8 @@ export const navLinks = [
   { id: "home", key: "home", ext: ".tsx" },
   { id: "projects", key: "projects", ext: "/" },
   { id: "services", key: "services", ext: ".ts" },
+  { id: "builder", key: "builder", ext: ".tsx" },
+  { id: "check", key: "check", ext: ".ts" },
   { id: "about", key: "about", ext: ".md" },
   { id: "changes", key: "changes", ext: ".log" },
   { id: "contact", key: "contact", ext: ".ts" },

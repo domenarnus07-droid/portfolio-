@@ -7,6 +7,7 @@ import { useEffect, useState, type ComponentType } from "react";
 const PARTS = {
   code: () => import("./CodeField").then((m) => m.CodeField),
   git: () => import("./GitLine").then((m) => m.GitLine),
+  snow: () => import("./CodeSnow").then((m) => m.CodeSnow),
 };
 
 export function AfterLoad({ part }: { part: keyof typeof PARTS }) {

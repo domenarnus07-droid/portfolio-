@@ -2,7 +2,7 @@
 import type { Dict } from "./sl";
 
 export const en: Dict = {
-  nav: { changes: "Changes", home: "Home", projects: "Projects", services: "Services", about: "About", contact: "Contact", main: "Main navigation", open: "Open menu", close: "Close menu", skip: "Skip to content", language: "Language", toLight: "Switch to light theme", toDark: "Switch to dark theme" },
+  nav: { builder: "Build", check: "Check", changes: "Changes", home: "Home", projects: "Projects", services: "Services", about: "About", contact: "Contact", main: "Main navigation", open: "Open menu", close: "Close menu", skip: "Skip to content", language: "Language", toLight: "Switch to light theme", toDark: "Switch to dark theme" },
   hero: {
     badge: "Available for projects",
     greeting: "Hi, I'm",
@@ -63,6 +63,39 @@ export const en: Dict = {
       { id: "vzdrzevanje", title: "Maintenance", text: "I update, repair and speed up the site you already have.", project: "" },
     ],
   },
+  builder: {
+    title: "Build your own page",
+    desc: "Type a name, pick a colour and see what your website could look like.",
+    name: "Company name", sample: "Your company",
+    ask: { kind: "Business", color: "Colour", tone: "Background", font: "Typeface" },
+    kinds: {
+      obrt: { label: "Trade", nav: ["Services", "Work", "Contact"], head: "Work you can rely on", text: "Tell us what you need and we'll arrange a visit.", button: "Book a visit", cards: ["New builds", "Renovations", "Repairs"] },
+      trgovina: { label: "Shop", nav: ["Products", "New", "Cart"], head: "Everything you need in one place", text: "Choose, order and wait for the parcel.", button: "See products", cards: ["New", "Popular", "Gifts"] },
+      gostilna: { label: "Restaurant", nav: ["Menu", "Gallery", "Booking"], head: "Your table is ready", text: "Home cooking, warm coffee and room for your company.", button: "Book a table", cards: ["Lunch", "Desserts", "Drinks"] },
+      salon: { label: "Salon", nav: ["Services", "Prices", "Booking"], head: "Take an hour for yourself", text: "Choose a service and a time that suits you.", button: "Choose a time", cards: ["Haircut", "Colouring", "Care"] },
+    },
+    colors: { blue: "blue", green: "green", red: "red", orange: "orange", violet: "violet", graphite: "grey" },
+    tones: { light: "Light", dark: "Dark" }, fonts: { modern: "Modern", classic: "Classic" },
+    preview: "Page preview", send: "Send me this idea", note: "This is only a sketch. I design the real site just for you.",
+    message: "Idea for a site",
+  },
+  check: {
+    title: "Check your website",
+    desc: "Type the address of your site. I open it once and you get eight answers in a few seconds.",
+    label: "Website address", run: "Check", running: "Checking …",
+    score: "are fine", of: "of", fix: "Fix this with me", mine: "Address", repair: "Needs fixing",
+    items: {
+      https: ["Secure connection", "The address always leads to https.", "Part of the site opens without https."],
+      speed: ["Server response", "A fast answer.", "Under 800 ms is good."],
+      phone: ["Phone display", "The site is ready for phones.", "The phone setting is missing."],
+      title: ["Title on Google", "The title has the right length.", "The title should have 10 to 70 characters."],
+      description: ["Description on Google", "The description is there.", "The description is missing or too short."],
+      share: ["Sharing image", "The link has its own image.", "The link is shared without an image."],
+      gzip: ["Compression", "The data is compressed.", "The data travels uncompressed."],
+      headers: ["Protection headers", "The site is well protected.", "Out of four protections it has"],
+    },
+    errors: { address: "Type the address of a public site, for example company.com.", unreachable: "The site could not be opened. Check the address and try again.", limit: "Too many attempts. Wait 10 minutes." },
+  },
   about: {
     title: "About me",
     p: [
@@ -100,6 +133,7 @@ export const en: Dict = {
     },
     server: "server", waiting: "waiting for a click",
     noAnswer: "no response",
+    privacy: "I use your details only to reply.", privacyLink: "Privacy",
     send: "Send message", sending: "Sending …", sent: "Sent", ok: "Your message is sent. Thank you!",
     errName: "Enter your name.", errEmail: "Enter a valid email address.", errMsg: "Write at least a short sentence.",
     errLimit: "Too many attempts. Wait 10 minutes or call me.",
@@ -108,6 +142,19 @@ export const en: Dict = {
   changes: { title: "Latest changes", desc: "The latest commits from my public GitHub repositories." },
   build: { loaded: "Loaded in", weight: "Page weight", parts: { html: "HTML", code: "Code", font: "Fonts", image: "Images" } },
   footer: { rights: "All rights reserved.", source: "Source of this site", top: "To top" },
+  privacy: {
+    title: "Privacy", updated: "Valid from 23 December 2026",
+    intro: "This site uses no cookies, ads or tracking. Here is what happens with the details you type in.",
+    parts: [
+      { title: "Message form", text: ["Your name, email, choices and message reach me by email. I use them only to reply and to agree on the work. The site does not store them.", "The message is delivered by Resend. Write to me if you want it deleted and I will delete it."] },
+      { title: "Check your website", text: ["The server opens the address you type once and reads what is public. It does not store the address or the result."] },
+      { title: "Page builder and QR code", text: ["Both work in your browser. I only get what you send with the form."] },
+      { title: "In your browser", text: ["The browser remembers the language, theme and colour. Clearing the site data removes them."] },
+      { title: "Hosting", text: ["The site is hosted by Vercel, which processes technical data such as the IP address to keep it running and secure. To prevent abuse, the server keeps the IP address in memory for a short time."] },
+      { title: "Your rights", text: ["You can ask to see, correct or delete your data. If you think I do not handle it properly, you can complain to the Slovenian Information Commissioner."] },
+    ],
+    contact: "Responsible for the data",
+  },
   notFound: {
     title: "This page doesn't exist", text: "The link is wrong or the page was removed.", back: "Go to the home page",
     file: "address.ts", count: "1 error", error: "this address does not exist", fix: "The closest address that exists. Click the line to go there.", open: "Open the right page",

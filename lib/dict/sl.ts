@@ -1,7 +1,7 @@
 // © 2026 Domen Arnuš. Vse pravice pridržane.
 // Slovenska besedila (privzeti jezik). Oblika te datoteke določa tip za ostale jezike.
 export const sl = {
-  nav: { changes: "Spremembe", home: "Domov", projects: "Projekti", services: "Ponudba", about: "O meni", contact: "Kontakt", main: "Glavna navigacija", open: "Odpri meni", close: "Zapri meni", skip: "Preskoči na vsebino", language: "Jezik", toLight: "Preklopi na svetlo temo", toDark: "Preklopi na temno temo" },
+  nav: { builder: "Sestavi", check: "Preveri", changes: "Spremembe", home: "Domov", projects: "Projekti", services: "Ponudba", about: "O meni", contact: "Kontakt", main: "Glavna navigacija", open: "Odpri meni", close: "Zapri meni", skip: "Preskoči na vsebino", language: "Jezik", toLight: "Preklopi na svetlo temo", toDark: "Preklopi na temno temo" },
   hero: {
     badge: "Na voljo za projekte",
     greeting: "Živjo, sem",
@@ -62,6 +62,39 @@ export const sl = {
       { id: "vzdrzevanje", title: "Vzdrževanje", text: "Stran, ki jo že imaš, posodobim, popravim in pospešim.", project: "" },
     ],
   },
+  builder: {
+    title: "Sestavi si stran",
+    desc: "Vpiši ime, izberi barvo in poglej, kako bi bila videti tvoja stran.",
+    name: "Ime podjetja", sample: "Tvoje podjetje",
+    ask: { kind: "Dejavnost", color: "Barva", tone: "Ozadje", font: "Pisava" },
+    kinds: {
+      obrt: { label: "Obrt", nav: ["Storitve", "Dela", "Kontakt"], head: "Delo, na katero se zaneseš", text: "Povej, kaj potrebuješ, in dogovorimo se za ogled.", button: "Naroči ogled", cards: ["Novogradnje", "Prenove", "Popravila"] },
+      trgovina: { label: "Trgovina", nav: ["Izdelki", "Novo", "Košarica"], head: "Vse, kar iščeš, na enem mestu", text: "Izberi, naroči in počakaj na paket.", button: "Poglej izdelke", cards: ["Novo", "Priljubljeno", "Darila"] },
+      gostilna: { label: "Gostilna", nav: ["Jedilnik", "Galerija", "Rezervacija"], head: "Miza je pripravljena", text: "Domača kuhinja, topla kava in prostor za tvojo družbo.", button: "Rezerviraj mizo", cards: ["Kosila", "Sladice", "Pijača"] },
+      salon: { label: "Salon", nav: ["Storitve", "Cenik", "Termin"], head: "Vzemi si uro zase", text: "Izberi storitev in termin, ki ti ustreza.", button: "Izberi termin", cards: ["Striženje", "Barvanje", "Nega"] },
+    },
+    colors: { blue: "modra", green: "zelena", red: "rdeča", orange: "oranžna", violet: "vijolična", graphite: "siva" },
+    tones: { light: "Svetlo", dark: "Temno" }, fonts: { modern: "Moderna", classic: "Klasična" },
+    preview: "Predogled strani", send: "Pošlji mi to zamisel", note: "Primer je za občutek. Pravo stran oblikujem posebej zate.",
+    message: "Zamisel za stran",
+  },
+  check: {
+    title: "Preveri svojo stran",
+    desc: "Vpiši naslov svoje strani. Odprem jo enkrat in v nekaj sekundah dobiš osem odgovorov.",
+    label: "Naslov strani", run: "Preveri", running: "Preverjam …",
+    score: "je v redu", of: "od", fix: "Popravi to z mano", mine: "Naslov strani", repair: "Popravilo potrebuje",
+    items: {
+      https: ["Varna povezava", "Naslov vedno pelje na https.", "Del strani se odpre brez zaščite https."],
+      speed: ["Odziv strežnika", "Hiter odgovor.", "Dobro je pod 800 ms."],
+      phone: ["Prikaz na telefonu", "Stran je pripravljena za telefon.", "Manjka nastavitev za telefon."],
+      title: ["Naslov v Googlu", "Naslov je prave dolžine.", "Naslov naj ima od 10 do 70 znakov."],
+      description: ["Opis v Googlu", "Opis je napisan.", "Opis manjka ali je prekratek."],
+      share: ["Slika za deljenje", "Povezava ima svojo sliko.", "Povezava se deli brez slike."],
+      gzip: ["Stiskanje", "Podatki so stisnjeni.", "Podatki potujejo nestisnjeni."],
+      headers: ["Zaščitne glave", "Stran ima dobro zaščito.", "Od štirih zaščit jih ima"],
+    },
+    errors: { address: "Vpiši naslov javne strani, na primer podjetje.si.", unreachable: "Strani ni bilo mogoče odpreti. Preveri naslov in poskusi znova.", limit: "Preveč poskusov. Počakaj 10 minut." },
+  },
   about: {
     title: "O meni",
     p: [
@@ -99,6 +132,7 @@ export const sl = {
     },
     server: "strežnik", waiting: "čaka na klik",
     noAnswer: "ni odgovora",
+    privacy: "Podatke uporabim samo za odgovor.", privacyLink: "Zasebnost",
     send: "Pošlji sporočilo", sending: "Pošiljam …", sent: "Poslano", ok: "Sporočilo je poslano. Hvala!",
     errName: "Vpiši svoje ime.", errEmail: "Vpiši veljaven e-poštni naslov.", errMsg: "Napiši vsaj kratek stavek.",
     errLimit: "Preveč poskusov. Počakaj 10 minut ali pokliči.",
@@ -107,6 +141,19 @@ export const sl = {
   changes: { title: "Zadnje spremembe", desc: "Zadnji commiti iz mojih javnih repozitorijev na GitHubu." },
   build: { loaded: "Naloženo v", weight: "Teža strani", parts: { html: "HTML", code: "Koda", font: "Pisava", image: "Slike" } },
   footer: { rights: "Vse pravice pridržane.", source: "Koda te strani", top: "Na vrh" },
+  privacy: {
+    title: "Zasebnost", updated: "Velja od 23. decembra 2026",
+    intro: "Stran ne uporablja piškotkov, oglasov in sledenja. Tukaj piše, kaj se zgodi s podatki, ki jih vpišeš.",
+    parts: [
+      { title: "Obrazec za sporočilo", text: ["Ime, e-pošto, izbire in sporočilo dobim po e-pošti in jih uporabim samo za odgovor in dogovor o delu. Na strani se ne shranijo.", "Sporočilo dostavi storitev Resend. Za izbris mi piši in sporočilo izbrišem."] },
+      { title: "Preveri svojo stran", text: ["Strežnik enkrat odpre naslov, ki ga vpišeš, in prebere, kar je javno. Naslova in ocene ne shrani."] },
+      { title: "Sestavi si stran in QR koda", text: ["Oboje deluje v tvojem brskalniku. Meni pride samo tisto, kar pošlješ z obrazcem."] },
+      { title: "V tvojem brskalniku", text: ["Brskalnik si zapomni jezik, temo in barvo strani. To izbrišeš, ko pobrišeš podatke strani."] },
+      { title: "Gostovanje", text: ["Stran gostuje pri podjetju Vercel, ki za delovanje in varnost obdela tehnične podatke, na primer naslov IP. Proti zlorabi si strežnik naslov IP začasno zapomni v pomnilniku."] },
+      { title: "Tvoje pravice", text: ["Zahtevaš lahko vpogled, popravek ali izbris svojih podatkov. Če misliš, da z njimi ne ravnam prav, se lahko pritožiš Informacijskemu pooblaščencu."] },
+    ],
+    contact: "Za podatke odgovarja",
+  },
   notFound: {
     title: "Te strani ni", text: "Povezava je napačna ali pa je stran umaknjena.", back: "Na prvo stran",
     file: "naslov.ts", count: "1 napaka", error: "ta naslov ne obstaja", fix: "Najbližji naslov, ki obstaja. Klikni vrstico in si tam.", open: "Odpri pravo stran",

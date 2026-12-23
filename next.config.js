@@ -9,6 +9,24 @@ function commit() {
   }
 }
 
+// Brskalnik naloži in zažene samo tisto, kar pride s te strani. Vgrajene skripte
+// ("unsafe-inline") rabi Next.js, ker so strani pripravljene vnaprej.
+const dev = process.env.NODE_ENV === "development";
+const preview = process.env.VERCEL_ENV === "preview" ? " https://vercel.live" : ""; // Vercelova orodna vrstica
+const csp = [
+  "default-src 'self'",
+  `script-src 'self' 'unsafe-inline'${dev ? " 'unsafe-eval'" : ""}${preview}`,
+  `style-src 'self' 'unsafe-inline'${preview}`,
+  "img-src 'self' data: blob:",
+  "font-src 'self'",
+  `connect-src 'self'${dev ? " ws:" : ""}${preview}`,
+  `frame-src ${preview.trim() || "'none'"}`,
+  "object-src 'none'",
+  "base-uri 'none'",
+  "form-action 'self'",
+  "frame-ancestors 'self'",
+].join("; ");
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   // "standalone" omogoča vitek Docker image (samo potrebne datoteke)
@@ -23,6 +41,8 @@ const nextConfig = {
       {
         source: "/:path*",
         headers: [
+          { key: "Content-Security-Policy", value: csp },
+          { key: "Cross-Origin-Opener-Policy", value: "same-origin" },
           { key: "X-Content-Type-Options", value: "nosniff" },
           { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
           { key: "X-Frame-Options", value: "SAMEORIGIN" },

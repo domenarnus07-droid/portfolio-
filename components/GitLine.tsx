@@ -13,7 +13,7 @@ type Dot = { x: number; y: number; id?: string };
 type Branch = { d: string; at: number };
 type Graph = { w: number; h: number; x: number; top: number; dots: Dot[]; branches: Branch[] };
 
-const SECTIONS = ["home", "services", "about", "changes", "contact"];
+const SECTIONS = ["home", "services", "builder", "check", "about", "changes", "contact"];
 
 // Odcep v stezo levo od besedila in nazaj na glavno črto.
 const side = (x: number, lane: number, from: number, to: number) =>

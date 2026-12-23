@@ -17,7 +17,7 @@ export function Services() {
             <h3 className="flex items-center gap-4 text-h3 font-semibold"><span className="contact-icon"><ServiceIcon id={s.id as What} /></span>{s.title}</h3>
             <p className="text-muted">{s.text}</p>
             <a href="#contact" className="btn btn-ghost" aria-label={`${t.services.ask}: ${s.title}`}
-              onClick={() => askFor(s.id as What)}>
+              onClick={() => askFor({ what: s.id as What })}>
               {t.services.ask}
             </a>
           </li>

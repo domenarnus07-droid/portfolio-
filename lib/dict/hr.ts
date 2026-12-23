@@ -2,7 +2,7 @@
 import type { Dict } from "./sl";
 
 export const hr: Dict = {
-  nav: { changes: "Promjene", home: "Početna", projects: "Projekti", services: "Ponuda", about: "O meni", contact: "Kontakt", main: "Glavna navigacija", open: "Otvori izbornik", close: "Zatvori izbornik", skip: "Preskoči na sadržaj", language: "Jezik", toLight: "Prebaci na svijetlu temu", toDark: "Prebaci na tamnu temu" },
+  nav: { builder: "Složi", check: "Provjeri", changes: "Promjene", home: "Početna", projects: "Projekti", services: "Ponuda", about: "O meni", contact: "Kontakt", main: "Glavna navigacija", open: "Otvori izbornik", close: "Zatvori izbornik", skip: "Preskoči na sadržaj", language: "Jezik", toLight: "Prebaci na svijetlu temu", toDark: "Prebaci na tamnu temu" },
   hero: {
     badge: "Dostupan za projekte",
     greeting: "Bok, ja sam",
@@ -63,6 +63,39 @@ export const hr: Dict = {
       { id: "vzdrzevanje", title: "Održavanje", text: "Stranicu koju već imaš ažuriram, popravim i ubrzam.", project: "" },
     ],
   },
+  builder: {
+    title: "Složi svoju stranicu",
+    desc: "Upiši ime, odaberi boju i pogledaj kako bi izgledala tvoja stranica.",
+    name: "Ime tvrtke", sample: "Tvoja tvrtka",
+    ask: { kind: "Djelatnost", color: "Boja", tone: "Pozadina", font: "Pismo" },
+    kinds: {
+      obrt: { label: "Obrt", nav: ["Usluge", "Radovi", "Kontakt"], head: "Rad na koji se možeš osloniti", text: "Reci što trebaš i dogovorit ćemo dolazak.", button: "Dogovori dolazak", cards: ["Novogradnje", "Obnove", "Popravci"] },
+      trgovina: { label: "Trgovina", nav: ["Proizvodi", "Novo", "Košarica"], head: "Sve što tražiš na jednom mjestu", text: "Odaberi, naruči i pričekaj paket.", button: "Pogledaj proizvode", cards: ["Novo", "Popularno", "Pokloni"] },
+      gostilna: { label: "Restoran", nav: ["Jelovnik", "Galerija", "Rezervacija"], head: "Stol je spreman", text: "Domaća kuhinja, topla kava i mjesto za tvoje društvo.", button: "Rezerviraj stol", cards: ["Ručak", "Deserti", "Pića"] },
+      salon: { label: "Salon", nav: ["Usluge", "Cjenik", "Termin"], head: "Uzmi sat vremena za sebe", text: "Odaberi uslugu i termin koji ti odgovara.", button: "Odaberi termin", cards: ["Šišanje", "Bojanje", "Njega"] },
+    },
+    colors: { blue: "plava", green: "zelena", red: "crvena", orange: "narančasta", violet: "ljubičasta", graphite: "siva" },
+    tones: { light: "Svijetlo", dark: "Tamno" }, fonts: { modern: "Moderno", classic: "Klasično" },
+    preview: "Pregled stranice", send: "Pošalji mi ovu ideju", note: "Primjer služi za osjećaj. Pravu stranicu oblikujem posebno za tebe.",
+    message: "Ideja za stranicu",
+  },
+  check: {
+    title: "Provjeri svoju stranicu",
+    desc: "Upiši adresu svoje stranice. Otvorim je jednom i za nekoliko sekundi dobiješ osam odgovora.",
+    label: "Adresa stranice", run: "Provjeri", running: "Provjeravam …",
+    score: "je u redu", of: "od", fix: "Popravi to sa mnom", mine: "Adresa", repair: "Popravak treba",
+    items: {
+      https: ["Sigurna veza", "Adresa uvijek vodi na https.", "Dio stranice otvara se bez zaštite https."],
+      speed: ["Odziv poslužitelja", "Brz odgovor.", "Dobro je ispod 800 ms."],
+      phone: ["Prikaz na mobitelu", "Stranica je spremna za mobitel.", "Nedostaje postavka za mobitel."],
+      title: ["Naslov na Googleu", "Naslov je prave duljine.", "Naslov treba imati od 10 do 70 znakova."],
+      description: ["Opis na Googleu", "Opis je napisan.", "Opis nedostaje ili je prekratak."],
+      share: ["Slika za dijeljenje", "Poveznica ima svoju sliku.", "Poveznica se dijeli bez slike."],
+      gzip: ["Sažimanje", "Podaci su sažeti.", "Podaci putuju nesažeti."],
+      headers: ["Zaštitna zaglavlja", "Stranica ima dobru zaštitu.", "Od četiri zaštite ima ih"],
+    },
+    errors: { address: "Upiši adresu javne stranice, na primjer tvrtka.hr.", unreachable: "Stranicu nije bilo moguće otvoriti. Provjeri adresu i pokušaj ponovno.", limit: "Previše pokušaja. Pričekaj 10 minuta." },
+  },
   about: {
     title: "O meni",
     p: [
@@ -100,6 +133,7 @@ export const hr: Dict = {
     },
     server: "poslužitelj", waiting: "čeka klik",
     noAnswer: "nema odgovora",
+    privacy: "Podatke koristim samo za odgovor.", privacyLink: "Privatnost",
     send: "Pošalji poruku", sending: "Šaljem …", sent: "Poslano", ok: "Poruka je poslana. Hvala!",
     errName: "Upiši svoje ime.", errEmail: "Upiši valjanu e-mail adresu.", errMsg: "Napiši barem kratku rečenicu.",
     errLimit: "Previše pokušaja. Pričekaj 10 minuta ili nazovi.",
@@ -108,6 +142,19 @@ export const hr: Dict = {
   changes: { title: "Zadnje promjene", desc: "Zadnji commiti iz mojih javnih repozitorija na GitHubu." },
   build: { loaded: "Učitano za", weight: "Težina", parts: { html: "HTML", code: "Kod", font: "Font", image: "Slike" } },
   footer: { rights: "Sva prava pridržana.", source: "Kod ove stranice", top: "Na vrh" },
+  privacy: {
+    title: "Privatnost", updated: "Vrijedi od 23. prosinca 2026.",
+    intro: "Stranica ne koristi kolačiće, oglase ni praćenje. Ovdje piše što se događa s podacima koje upišeš.",
+    parts: [
+      { title: "Obrazac za poruku", text: ["Ime, e-poštu, odabire i poruku dobijem e-poštom i koristim ih samo za odgovor i dogovor o poslu. Na stranici se ne spremaju.", "Poruku dostavlja usluga Resend. Za brisanje mi piši i poruku ću izbrisati."] },
+      { title: "Provjeri svoju stranicu", text: ["Poslužitelj jednom otvori adresu koju upišeš i pročita ono što je javno. Adresu i ocjenu ne sprema."] },
+      { title: "Složi svoju stranicu i QR kod", text: ["Oboje radi u tvojem pregledniku. Meni stiže samo ono što pošalješ obrascem."] },
+      { title: "U tvojem pregledniku", text: ["Preglednik pamti jezik, temu i boju stranice. To se briše kad izbrišeš podatke stranice."] },
+      { title: "Hosting", text: ["Stranica je smještena kod tvrtke Vercel, koja za rad i sigurnost obrađuje tehničke podatke, na primjer IP adresu. Protiv zlouporabe poslužitelj IP adresu privremeno pamti u memoriji."] },
+      { title: "Tvoja prava", text: ["Možeš zatražiti uvid, ispravak ili brisanje svojih podataka. Ako misliš da s njima ne postupam ispravno, možeš se žaliti slovenskom Povjereniku za informacije."] },
+    ],
+    contact: "Za podatke odgovara",
+  },
   notFound: {
     title: "Ova stranica ne postoji", text: "Poveznica je pogrešna ili je stranica uklonjena.", back: "Na početnu stranicu",
     file: "adresa.ts", count: "1 greška", error: "ova adresa ne postoji", fix: "Najbliža adresa koja postoji. Klikni redak i tamo si.", open: "Otvori pravu stranicu",

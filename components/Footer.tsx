@@ -4,6 +4,7 @@
 import { siteConfig } from "@/lib/siteConfig";
 import { useI18n } from "@/lib/i18n";
 import { BuildInfo } from "./BuildInfo";
+import { TransitionLink } from "./TransitionLink";
 import { Up } from "./icons";
 
 export function Footer() {
@@ -14,7 +15,10 @@ export function Footer() {
         <p>© {new Date().getFullYear()} {siteConfig.name}. {t.footer.rights}</p>
         {/* Na širokem zaslonu je to že v stranskem stolpcu. */}
         <div className="order-last w-full sm:order-none sm:w-auto xl:hidden"><BuildInfo /></div>
-        <a href="#top" className="inline-flex min-h-11 items-center gap-1.5 hover:text-fg">{t.footer.top} <Up /></a>
+        <div className="flex items-center gap-6">
+          <TransitionLink href="/zasebnost" className="inline-flex min-h-11 items-center hover:text-fg">{t.privacy.title}</TransitionLink>
+          <a href="#top" className="inline-flex min-h-11 items-center gap-1.5 hover:text-fg">{t.footer.top} <Up /></a>
+        </div>
       </div>
     </footer>
   );
