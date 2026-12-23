@@ -202,7 +202,8 @@
   opacity: 0; animation: label 1.1s linear calc(var(--draw) + 0.25s);
 }
 .building .device::after { animation-name: draw-box, fill-down; animation-duration: 0.75s, 0.65s; }
-.building .side { --build-bg: var(--color-raised); }
+/* Obrisi segajo čez rob, zato bi se sicer za hip pokazal drsnik. */
+.building .side { --build-bg: var(--color-raised); overflow: hidden; }
 .building .screen { box-shadow: none; }
 .building .code-field, .building .git { opacity: 0; }
 @keyframes draw-box { to { background-size: 100% 1px, 1px 100%, 100% 1px, 1px 100%, auto; } }
