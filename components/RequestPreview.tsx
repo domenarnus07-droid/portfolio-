@@ -6,6 +6,7 @@
 // strežnika in se vrne z njegovim pravim odgovorom. Okras, zato je skrit bralnikom.
 import type { CSSProperties } from "react";
 import { BRIEF_KEYS, type Brief } from "@/lib/brief";
+import type { Call } from "@/lib/call";
 import { useI18n } from "@/lib/i18n";
 
 // Kratek opis kode HTTP; HTTP/2 ga ne pošilja več.
@@ -16,6 +17,8 @@ type Props = {
   name: string;
   email: string;
   message: string;
+  call: Partial<Call> | null;
+  files: string[];
   sending: boolean;
   reply: { code: number; ms: number } | null; // koda 0 pomeni, da odgovora ni
 };
@@ -27,7 +30,7 @@ const bytes = (text: string) =>
 const plain = ({ key, value, end }: Line) =>
   `${key ? `"${key}": ` : ""}${value === undefined ? "" : JSON.stringify(value)}${end}`;
 
-export function RequestPreview({ brief, name, email, message, sending, reply }: Props) {
+export function RequestPreview({ brief, name, email, message, call, files, sending, reply }: Props) {
   const { t } = useI18n();
   const c = t.contact;
   const good = reply?.code === 200;
@@ -38,7 +41,9 @@ export function RequestPreview({ brief, name, email, message, sending, reply }: 
     { depth: 1, end: "}," },
     { depth: 1, key: "name", value: name || null, end: "," },
     { depth: 1, key: "email", value: email || null, end: "," },
-    { depth: 1, key: "message", value: message || null, end: "" },
+    { depth: 1, key: "message", value: message || null, end: call || files.length ? "," : "" },
+    ...(call ? [{ depth: 1, key: "call", value: [call.day, call.time].filter(Boolean).join(" ") || null, end: files.length ? "," : "" }] : []),
+    ...(files.length ? [{ depth: 1, key: "files", value: files.join(", "), end: "" }] : []),
     { depth: 0, end: "}" },
   ];
 

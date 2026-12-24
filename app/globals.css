@@ -443,9 +443,25 @@ html:not(.dark) .logo-2 { fill: color-mix(in srgb, rgb(var(--color-primary)) 80%
 .segment button { @apply min-h-10 flex-auto whitespace-nowrap rounded px-1 text-[0.8125rem] sm:text-sm font-medium leading-tight text-muted; transition: background-color 0.2s, color 0.2s; }
 .segment button[aria-pressed="true"] { @apply bg-primary text-primary-on; }
 
+/* Priponke in termin za klic. */
+.extras { @apply grid gap-3 sm:grid-cols-2; }
+.extras > .btn { @apply cursor-pointer; }
+.extras > .btn:focus-within { outline: 2px solid rgb(var(--color-primary)); outline-offset: 2px; }
+.extras > .btn[aria-expanded="true"] { @apply border-primary; }
+.files { @apply space-y-2; }
+.files li { @apply flex items-center gap-3 rounded-md border border-border bg-surface p-1.5 text-sm; }
+.files li > :is(img, span:first-child) { @apply flex h-9 w-9 shrink-0 items-center justify-center rounded bg-bg object-contain; }
+.files button { @apply flex h-9 w-9 shrink-0 items-center justify-center rounded text-muted hover:text-danger; }
+.call { @apply space-y-4 rounded-md border border-border p-4; }
+.call-days { @apply grid grid-cols-3 gap-2 sm:grid-cols-6; }
+.call-days button { @apply flex flex-col items-center gap-0.5 rounded-md border border-border bg-surface px-1 py-2 text-xs text-muted; transition: border-color 0.2s, background-color 0.2s; }
+.call-days b { @apply whitespace-nowrap text-sm font-medium text-fg; }
+.call-days button[aria-pressed="true"] { @apply border-primary bg-primary/10; box-shadow: inset 0 0 0 1px rgb(var(--color-primary)); }
+
 /* Zahteva v živo zapolni prostor do dna obrazca. Ima vedno enajst vrstic, zato
    med tipkanjem ne raztegne razdelka. */
-.req { @apply hidden flex-1 flex-col lg:flex; }
+/* Ko obrazec zraste (priponke, klic), okno ostane enako veliko in drsi ob njem. */
+.req { @apply sticky top-6 hidden max-h-[46rem] flex-1 flex-col lg:flex; }
 .req-body { @apply flex-1 px-4 py-4 text-[0.8125rem]; line-height: 1.7rem; min-height: calc(11 * 1.7rem + 2rem); overflow-wrap: anywhere; color: var(--tok-cmt); }
 .req-empty { opacity: 0.6; }
 /* Pošiljanje: vrstica postane niz bajtov in odteče, pika nese zahtevo in odgovor. */
@@ -491,7 +507,7 @@ html:not(.dark) .logo-2 { fill: color-mix(in srgb, rgb(var(--color-primary)) 80%
 }
 @media (hover: hover) {
   .contact-row:hover .contact-icon { @apply bg-primary text-primary-on; }
-  .picks button:hover { @apply border-primary; }
+  .picks button:hover, .call-days button:hover { @apply border-primary; }
   .builder-kinds button:hover { @apply border-primary; }
   .segment button:not([aria-pressed="true"]):hover { @apply bg-primary/10 text-fg; }
 }

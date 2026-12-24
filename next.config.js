@@ -59,7 +59,7 @@ const nextConfig = {
         { source: "/", has: terminal, destination: "/vizitka/sl" },
         { source: "/:lang(en|hr|de)", has: terminal, destination: "/vizitka/:lang" },
       ],
-      afterFiles: ["/", "/projekti/:id", "/zasebnost"].map((source) => ({ source, destination: `/sl${source === "/" ? "" : source}` })),
+      afterFiles: ["/", "/projekti/:id", "/zasebnost", "/brez-povezave"].map((source) => ({ source, destination: `/sl${source === "/" ? "" : source}` })),
     };
   },
   async headers() {

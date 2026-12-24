@@ -6,7 +6,7 @@ import { languages } from "@/lib/seo";
 import { siteConfig } from "@/lib/siteConfig";
 
 // Datum zadnje vsebinske spremembe; popravi ga, ko spremeniš besedila.
-const updated = "2026-12-23";
+const updated = "2026-12-24";
 
 const pages = [
   { path: "/", priority: 1 },
