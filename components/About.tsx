@@ -4,13 +4,14 @@
 // O meni, znanje po skupinah (brez odstotkov) in terminal.
 import { skillGroups } from "@/data/projects";
 import { siteConfig } from "@/lib/siteConfig";
+import type { Commit } from "@/lib/github";
 import { useI18n } from "@/lib/i18n";
 import { Section } from "./Section";
 import { Terminal } from "./Terminal";
 
 const groups = Object.keys(skillGroups) as (keyof typeof skillGroups)[];
 
-export function About() {
+export function About({ changes }: { changes: Commit[] }) {
   const { t } = useI18n();
   return (
     <Section id="about" title={t.about.title}>
@@ -26,7 +27,7 @@ export function About() {
             ))}
           </dl>
         </div>
-        <Terminal />
+        <Terminal changes={changes} />
       </div>
     </Section>
   );

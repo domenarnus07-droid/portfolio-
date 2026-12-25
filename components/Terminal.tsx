@@ -4,16 +4,19 @@
 // Mali terminal: obiskovalec vpiše ukaz (ali ga izbere) in dobi odgovor.
 // Ukazi so v slovarju (t.terminal.cmds); razume tudi ukaze ostalih jezikov.
 // Prvi ukaz se enkrat natipka sam, razen če je obiskovalec hitrejši.
-// Za novo leto (31. 12. in 1. 1.) je to "git tag 2027" z voščilom.
+// Za novo leto (31. 12. in 1. 1.) je to "git tag 2027" z voščilom, za tistega, ki se
+// vrne, pa "git pull" z novostmi od zadnjega obiska (lib/visit.ts).
 import dynamic from "next/dynamic";
 import { useEffect, useRef, useState, useSyncExternalStore, type FormEvent, type KeyboardEvent, type ReactNode } from "react";
 import { projects, skillGroups } from "@/data/projects";
 import { siteConfig } from "@/lib/siteConfig";
+import type { Commit } from "@/lib/github";
 import { useI18n } from "@/lib/i18n";
 import { plain } from "@/lib/text";
 import { useGo } from "@/lib/useGo";
 import { switchTheme } from "@/lib/theme";
 import { newYear } from "@/lib/season";
+import { newSince } from "@/lib/visit";
 import { Check, Copy } from "./icons";
 import { useSeen } from "@/lib/useSeen";
 import { reducedMotion } from "@/lib/viewTransition";
@@ -21,7 +24,7 @@ import { reducedMotion } from "@/lib/viewTransition";
 // Igrica se naloži šele z ukazom.
 const Snake = dynamic(() => import("./Snake"), { ssr: false });
 
-type Cmd = "help" | "projects" | "skills" | "services" | "about" | "contact" | "open" | "theme" | "snake" | "clear" | "tag";
+type Cmd = "help" | "projects" | "skills" | "services" | "about" | "contact" | "open" | "theme" | "snake" | "clear" | "tag" | "pull";
 type Entry = { id: number; input: string; output: ReactNode };
 
 const ALIASES: Record<string, Cmd> = {
@@ -35,10 +38,10 @@ const ALIASES: Record<string, Cmd> = {
   tema: "theme", theme: "theme", design: "theme",
   pocisti: "clear", ocisti: "clear", leeren: "clear", clear: "clear", cls: "clear",
   kaca: "snake", snake: "snake", zmija: "snake", schlange: "snake",
-  "git tag": "tag", git: "tag",
+  "git tag": "tag", git: "tag", "git pull": "pull", pull: "pull",
 };
 
-export function Terminal() {
+export function Terminal({ changes }: { changes: Commit[] }) {
   const { t, lang } = useI18n();
   const go = useGo();
   const [log, setLog] = useState<Entry[]>([]);
@@ -52,6 +55,8 @@ export function Terminal() {
   const [copied, setCopied] = useState(false);
   const [typing, setTyping] = useState(false);
   const touched = useRef(false);
+  const fresh = useRef<Commit[] | null>(null);
+  useEffect(() => { fresh.current = newSince(changes); }, [changes]);
   const take = () => {
     if (typing) setValue("");
     touched.current = true;
@@ -109,6 +114,21 @@ export function Terminal() {
       case "theme":
         switchTheme();
         return t.terminal.themeDone;
+      case "pull": {
+        const list = fresh.current ?? changes; // ob prvem obisku zadnje spremembe
+        const { since, latest, upToDate } = t.terminal;
+        if (!list.length) return <><p><span className="tok-str">{upToDate}</span></p><div className="pt-2">{help}</div></>;
+        return (
+          <>
+            <p className="tok-str">{fresh.current ? since : latest}</p>
+            <ul className="term-news">
+              {list.map((c) => (
+                <li key={c.sha}><a className="term-link" href={c.url} target="_blank" rel="noopener noreferrer">{c.sha.slice(0, 7)}</a><span>{c.title}</span></li>
+              ))}
+            </ul>
+          </>
+        );
+      }
       case "tag": {
         const year = newYear();
         if (!year) return t.terminal.unknown;
@@ -141,12 +161,15 @@ export function Terminal() {
     setLog((l) => [...l.slice(-19), { id: nextId.current++, input: cmds.snake, output }]);
   }
 
+  const firstWord = () => (newYear() ? `git tag ${newYear()}` : fresh.current && t.terminal.cmds.pull);
+
   const latestRun = useRef(run);
+  const latestWord = useRef(firstWord);
+  latestWord.current = firstWord;
   latestRun.current = run;
   useSeen(box, () => {
     if (touched.current) return;
-    const year = newYear();
-    const word = year ? `git tag ${year}` : t.terminal.cmds.projects;
+    const word = firstWord() ?? t.terminal.cmds.projects;
     let n = 0;
     setTyping(true);
     const timer = setInterval(() => {
@@ -161,9 +184,10 @@ export function Terminal() {
     return () => clearInterval(timer);
   }, 0.6);
 
-  // Ob omejenem gibanju se nič ne tipka, voščilo pa je vseeno tam.
+  // Ob omejenem gibanju se nič ne tipka, voščilo in novosti pa so vseeno tam.
   useEffect(() => {
-    if (reducedMotion() && newYear()) latestRun.current(`git tag ${newYear()}`);
+    const word = latestWord.current();
+    if (reducedMotion() && word) latestRun.current(word);
   }, []);
 
   function submit(e: FormEvent) {

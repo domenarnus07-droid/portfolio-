@@ -285,6 +285,15 @@ html:not(.dark) .logo-2 { fill: color-mix(in srgb, rgb(var(--color-primary)) 80%
 }
 @media (min-width: 1280px) { .hero { min-height: 100svh; } }
 
+/* Prazen del vrha: miška je pisalo iz logotipa, sled riše components/PenTrail.tsx. */
+.pen-trail { @apply pointer-events-none absolute inset-0 h-full w-full; }
+.hero-text { @apply relative; }
+@media (hover: hover) and (pointer: fine) {
+  .hero { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28'%3E%3Cg transform='translate(2 26) scale(4.6)' stroke='%23fff' stroke-width='.35' paint-order='stroke'%3E%3Cpath fill='%23111827' d='M0 0 .5-1.5 3.9-4.9 4.9-3.9 1.5-.5Z'/%3E%3Ccircle fill='%231d5cd6' r='.6'/%3E%3C/g%3E%3C/svg%3E") 2 26, crosshair; }
+  .dark .hero { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28'%3E%3Cg transform='translate(2 26) scale(4.6)' stroke='%230b0e16' stroke-width='.35' paint-order='stroke'%3E%3Cpath fill='%23e6eaf2' d='M0 0 .5-1.5 3.9-4.9 4.9-3.9 1.5-.5Z'/%3E%3Ccircle fill='%236eacfc' r='.6'/%3E%3C/g%3E%3C/svg%3E") 2 26, crosshair; }
+  .hero-text > *, .device { cursor: auto; }
+}
+
 .code-field { @apply absolute inset-0 overflow-hidden font-mono; opacity: 0; transition: opacity 1.2s ease; }
 .code-field.is-on { opacity: 1; }
 .code-field canvas { @apply absolute left-0 top-0; }
@@ -407,6 +416,38 @@ html:not(.dark) .logo-2 { fill: color-mix(in srgb, rgb(var(--color-primary)) 80%
 .ba input { @apply absolute inset-0 m-0 h-full w-full opacity-0; cursor: ew-resize; touch-action: pan-y; }
 .ba:has(input:focus-visible) .ba-handle { outline: 3px solid rgb(var(--color-primary)); outline-offset: 2px; }
 
+/* ---------- Stran v plasteh (components/Layers.tsx) ---------- */
+.layers { @apply grid overflow-hidden rounded-lg border border-border bg-raised; }
+html:not(.js) .layers-part { display: none; }
+.layers-view { @apply min-w-0; }
+.layers-stage { @apply relative flex items-center justify-center overflow-hidden; container-type: inline-size; aspect-ratio: 16 / 8.8; }
+.layers-stack { @apply relative; width: 72cqw; aspect-ratio: 16 / 10; transform-style: preserve-3d; }
+.layer { @apply absolute inset-0; transition: opacity 0.3s ease; will-change: transform; }
+.layer-face { @apply absolute inset-0 overflow-hidden rounded-lg; box-shadow: inset 0 0 0 1px rgb(var(--color-primary) / 0.4); }
+.layer-face img { object-fit: cover; object-position: top; }
+.layer-code { background: #0d1322; padding: 1.6cqw 2cqw; }
+.layer-code code { @apply block font-mono; font-size: 1.62cqw; line-height: 2.08cqw; counter-reset: line; }
+.layer-line { @apply block whitespace-pre; min-height: 1lh; counter-increment: line; }
+.layer-line::before { content: counter(line); display: inline-block; width: 2ch; margin-right: 2ch; text-align: right; color: var(--tok-cmt); opacity: 0.6; }
+.layer-name { @apply absolute left-0 whitespace-nowrap rounded border border-border bg-surface px-[0.6em] py-[0.15em] font-mono font-medium text-fg; bottom: calc(100% + 0.9cqw); font-size: max(13px, 1.75cqw); opacity: 0; }
+.layers-stack[data-only] .layer { opacity: 0.14; }
+.layers-stack[data-only="content"] [data-layer="content"], .layers-stack[data-only="shape"] [data-layer="shape"], .layers-stack[data-only="code"] [data-layer="code"] { opacity: 1; }
+.layers-range { @apply flex items-center gap-4 px-5 pb-6 pt-1 font-mono text-sm text-muted; }
+.layers-range input { @apply h-8 min-w-0 flex-1; accent-color: rgb(var(--color-primary)); cursor: ew-resize; touch-action: pan-y; }
+@media (max-width: 639px) { .layers-stage { aspect-ratio: 16 / 10.4; } .layers-range { @apply grid grid-cols-2 gap-y-0; } .layers-range input { @apply order-first col-span-2; } .layers-range span:last-child { @apply text-right; } }
+.layers-list { @apply border-t border-border bg-surface; }
+.layers-list li + li { @apply border-t border-border; }
+.layers-list button { @apply flex w-full flex-col gap-1 border-l-2 border-transparent px-5 py-4 text-left; transition: background-color 0.15s, border-color 0.15s; }
+.layers-list b { @apply text-lg font-semibold; }
+.layers-list span { @apply text-muted; }
+.layers-list button[aria-pressed="true"] { @apply border-primary bg-raised; }
+@media (hover: hover) { .layers-list button:hover { @apply bg-raised; } }
+@media (min-width: 1024px) {
+  .layers { grid-template-columns: minmax(0, 1fr) clamp(17rem, 24vw, 26rem); }
+  .layers-list { @apply grid border-l border-t-0; grid-template-rows: repeat(3, 1fr); }
+  .layers-list button { @apply h-full justify-center px-7; }
+}
+
 /* ---------- Ponudba in znanje ---------- */
 .offer { @apply flex flex-col items-start gap-4 border-t border-border py-7; }
 @media (min-width: 768px) and (max-width: 1699px) { .offer h3 { @apply gap-3; font-size: 1.25rem; } .offer .contact-icon { @apply h-10 w-10; } }
@@ -442,6 +483,8 @@ html:not(.dark) .logo-2 { fill: color-mix(in srgb, rgb(var(--color-primary)) 80%
 .term-year { @apply relative isolate -mx-3 mb-3 rounded px-3 py-2 text-base text-fg; }
 .term-year::before { content: ""; @apply pointer-events-none absolute inset-0 -z-10 rounded; background: rgb(var(--color-primary) / 0.32); box-shadow: 0 0 22px rgb(var(--color-primary) / 0.45); opacity: 0.35; animation: year-glow 2.4s ease-in-out 2; }
 @keyframes year-glow { from { opacity: 0; } 50% { opacity: 1; } to { opacity: 0.35; } }
+.term-news { @apply space-y-1.5 pt-1; }
+.term-news li { @apply grid gap-x-4; grid-template-columns: auto minmax(0, 1fr); }
 .term-link { color: var(--tok-str); text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; }
 .term-copy { @apply inline-flex items-center gap-2 font-mono text-[0.8125rem] text-fg; }
 .term-copy svg { @apply h-3.5 w-3.5 text-muted; }

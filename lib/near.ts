@@ -27,11 +27,17 @@ function watch(margin: string) {
   waiting.forEach((_, el) => observer!.observe(el));
 }
 
+// Kar še ni pripravljeno, med drsenjem počaka: priprava predogleda lahko vzame več kot eno sličico.
+const QUIET = 200; // ms brez drsenja
+let scrolled = -QUIET;
+
 const idle = (run: () => void) => ("requestIdleCallback" in window ? requestIdleCallback(run) : setTimeout(run, 60));
 
 function prepareAll() {
   // Kdor varčuje s podatki, prenese samo tisto, do česar pride.
   if ((navigator as { connection?: { saveData?: boolean } }).connection?.saveData) return;
+  const rest = scrolled + QUIET - performance.now();
+  if (rest > 0) return void setTimeout(prepareAll, rest);
   const [first] = waiting;
   if (!first) return;
   const [el, run] = first;
@@ -51,6 +57,7 @@ export function whenNear(el: Element, run: () => void) {
     if (document.readyState === "complete") later();
     else addEventListener("load", later, { once: true });
     addEventListener("scroll", () => watch("1200px 200px"), { once: true, passive: true });
+    addEventListener("scroll", () => { scrolled = performance.now(); }, { passive: true });
   }
   return () => {
     observer!.unobserve(el);

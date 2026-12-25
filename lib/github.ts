@@ -48,11 +48,12 @@ async function fromRepo(url: string): Promise<Commit[]> {
 }
 
 // Če GitHub ne odgovori, je seznam krajši ali prazen in razdelek se skrije.
-export async function latestCommits(count = 6): Promise<Commit[]> {
+export async function latestCommits(count = 6): Promise<{ latest: Commit[]; site: Commit[] }> {
   const repos = [siteConfig.repo, ...projects.map((p) => p.github).filter(Boolean)];
   const results = await Promise.allSettled(repos.map(fromRepo));
-  return results
-    .flatMap((r) => (r.status === "fulfilled" ? r.value : []))
-    .sort((a, b) => Date.parse(b.date) - Date.parse(a.date))
-    .slice(0, count);
+  const lists = results.map((r) => (r.status === "fulfilled" ? r.value : []));
+  return {
+    latest: lists.flat().sort((a, b) => Date.parse(b.date) - Date.parse(a.date)).slice(0, count),
+    site: lists[0].slice(0, count), // samo ta stran, za "git pull" v terminalu
+  };
 }
