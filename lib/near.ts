@@ -1,6 +1,7 @@
 // © 2026 Domen Arnuš. Vse pravice pridržane.
-// Pove, ko se element približa zaslonu. Do takrat stran ne nalaga slik in ne riše
-// predogledov, ki jih obiskovalec morda nikoli ne bo videl.
+// Slike in predogledi pod vrhom ne upočasnijo odpiranja: pripravijo se takoj po njem, eden
+// za drugim, ko ima brskalnik čas. Med drsenjem zato ni več kaj nalagati in risati.
+// Kdor začne drseti prej, dobi najprej tisto, kar je blizu zaslona.
 import { useEffect, useState, type RefObject } from "react";
 
 const waiting = new Map<Element, () => void>();
@@ -26,13 +27,29 @@ function watch(margin: string) {
   waiting.forEach((_, el) => observer!.observe(el));
 }
 
+const idle = (run: () => void) => ("requestIdleCallback" in window ? requestIdleCallback(run) : setTimeout(run, 60));
+
+function prepareAll() {
+  // Kdor varčuje s podatki, prenese samo tisto, do česar pride.
+  if ((navigator as { connection?: { saveData?: boolean } }).connection?.saveData) return;
+  const [first] = waiting;
+  if (!first) return;
+  const [el, run] = first;
+  waiting.delete(el);
+  observer?.unobserve(el);
+  run();
+  idle(prepareAll);
+}
+
 // Element mora imeti svoj prostor na strani, sicer ga opazovalec ne zazna.
-// Dokler obiskovalec ne začne drseti, šteje samo zaslon, potem pa pogleda še naprej.
 export function whenNear(el: Element, run: () => void) {
   waiting.set(el, run);
   if (observer) observer.observe(el);
   else {
     watch("0px");
+    const later = () => setTimeout(prepareAll, 800);
+    if (document.readyState === "complete") later();
+    else addEventListener("load", later, { once: true });
     addEventListener("scroll", () => watch("1200px 200px"), { once: true, passive: true });
   }
   return () => {

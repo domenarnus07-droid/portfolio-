@@ -2,8 +2,8 @@
 "use client";
 
 // Posnetek projekta v več pripravljenih velikostih (scripts/images.js). Brskalnik
-// sam izbere pravo iz srcset, zato ni treba obdelave na strežniku. Prenese se šele,
-// ko se okvir približa zaslonu (.img-wait v globals.css); brez JavaScripta takoj.
+// sam izbere pravo iz srcset, zato ni treba obdelave na strežniku. Prenese se takoj
+// po odprtju strani (lib/near.ts, .img-wait v globals.css); brez JavaScripta sproti.
 // Slika v "src" je WebP za starejše brskalnike, ki ne znajo AVIF.
 import { preload } from "react-dom";
 import type { ImgHTMLAttributes } from "react";
@@ -19,7 +19,15 @@ type Props = Omit<ImgHTMLAttributes<HTMLImageElement>, "src" | "srcSet" | "loadi
   now?: boolean; // brez čakanja, ker jo je obiskovalec pravkar odprl
 };
 
-const wait = (el: HTMLPictureElement | null) => (el ? whenNear(el, () => el.classList.remove("img-wait")) : undefined);
+function show(el: HTMLPictureElement) {
+  el.classList.remove("img-wait");
+  const img = el.querySelector("img")!;
+  // Skrita različica (samo za miško ali samo za dotik) se ne prenese.
+  if (!img.getClientRects().length) return;
+  img.loading = "eager";
+  img.decode().catch(() => {});
+}
+const wait = (el: HTMLPictureElement | null) => (el ? whenNear(el, () => show(el)) : undefined);
 
 // Brez "width" in "height" slika zapolni svoj okvir.
 export function Img({ src, alt, sizes, kind = "wide", priority, now = priority, className = "", ...rest }: Props) {
