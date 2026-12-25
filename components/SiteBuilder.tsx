@@ -10,6 +10,7 @@ import { COLORS, FONTS, KINDS, NAME_MAX, START, TONES, address, type Design } fr
 import { askFor } from "@/lib/prefill";
 import { Section } from "./Section";
 import { MockWindow } from "./MockWindow";
+import { PixelName } from "./PixelName";
 import { SiteMock } from "./SiteMock";
 import { Check, Link, Moon, Sun } from "./icons";
 
@@ -129,6 +130,7 @@ export function SiteBuilder() {
           </div>
         </div>
       </div>
+      <PixelName value={design.name} sample={b.sample} color={COLORS[design.color][1]} onChange={(name) => set({ name })} />
     </Section>
   );
 }

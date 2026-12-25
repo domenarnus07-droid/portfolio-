@@ -9,6 +9,7 @@ Zgrajeno z **Next.js (App Router)**, **TypeScript** in **Tailwind CSS**. Animaci
 - Elektro Novateh kot glavni projekt z drsnikom prej/zdaj
 - Stran za vsak projekt (`/projekti/<id>`): izhodišče, izziv, rešitev, posnetki
 - Navigacija kot drevo datotek, terminal
+- Črke iz pik (`lib/pixels.ts`) riše pisalo: logotip, podpis v nogi in ime podjetja; ob prehodu med stranmi se logotip razleti (`lib/logoFly.ts`)
 - Brez povezave se odpre igra s kačo (`app/sw.js`, `/brez-povezave`)
 - Obrazec sprejme do 3 priponke (`lib/files.ts`) in predlog termina za klic; ure, dnevi in trajanje so v `lib/call.ts`
 - Vizitka za tisk in podpis za e-pošto: `node scripts/card.js <naslov strani> <mapa>`

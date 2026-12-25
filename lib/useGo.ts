@@ -6,6 +6,7 @@ import { useCallback } from "react";
 import { useRouter } from "next/navigation";
 import { useI18n } from "./i18n";
 import { localHref } from "./langs";
+import { gatherLogo, scatterLogo } from "./logoFly";
 import { waitForRoute, withTransition } from "./viewTransition";
 
 export const JUMP = "git-jump"; // posluša ga components/GitLine.tsx
@@ -24,10 +25,11 @@ export function useGo() {
       history.replaceState(null, "", url);
       return;
     }
-    withTransition(() => {
+    router.prefetch(href);
+    scatterLogo(() => withTransition(() => {
       const ready = waitForRoute();
       router.push(href);
-      return ready;
-    });
+      return ready.then(gatherLogo);
+    }));
   }, [router, lang]);
 }

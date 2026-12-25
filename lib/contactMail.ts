@@ -1,7 +1,7 @@
 // © 2026 Domen Arnuš. Vse pravice pridržane.
 // E-pošta, ki jo Domen dobi ob sporočilu iz obrazca. Poštni programi ne poznajo
 // sodobnega CSS, zato je postavitev v tabelah, slog pa v vsaki oznaki posebej.
-import { LOGO } from "./banner";
+import { glyph } from "./pixels";
 import { BRIEF_KEYS, type Brief } from "./brief";
 import { calendarFile, callWhen, googleCalendar, type Call } from "./call";
 import { dicts } from "./dict";
@@ -34,7 +34,7 @@ const row = (label: string, value: string) => `
 
 // Logotip iz celic tabele: slik poštni programi pogosto ne pokažejo.
 const DOTS = ["#94c1fd", "#6eacfc", "#5b86ff"];
-const logo = `<table role="presentation" aria-label="DA" cellpadding="0" cellspacing="0" style="border-collapse:collapse;">${LOGO.map((dots, y) => `<tr>${[...dots].map((d) => `<td width="4" height="4" style="width:4px;height:4px;padding:0;font-size:0;line-height:0;${d === "#" ? `background:${DOTS[y >> 1]};` : ""}"></td>`).join("")}</tr>`).join("")}</table>`;
+const logo = `<table role="presentation" aria-label="DA" cellpadding="0" cellspacing="0" style="border-collapse:collapse;">${glyph("D").map((row, i) => `${row}.${glyph("A")[i]}`).map((dots, y) => `<tr>${[...dots].map((d) => `<td width="4" height="4" style="width:4px;height:4px;padding:0;font-size:0;line-height:0;${d === "#" ? `background:${DOTS[y >> 1]};` : ""}"></td>`).join("")}</tr>`).join("")}</table>`;
 
 export function contactMail({ name, email, message, brief = {}, call, lang = "sl", files = [], date = new Date() }: Message) {
   const who = name.trim().replace(/\s+/g, " ");

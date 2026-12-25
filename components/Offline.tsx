@@ -20,7 +20,7 @@ export function Offline() {
   const { t, lang } = useI18n();
   const o = t.offline;
   const [game, setGame] = useState(0); // 0: stran še ni oživela
-  const [score, setScore] = useState<number | null>(null);
+  const [score, setScore] = useState<{ score: number; record: boolean } | null>(null);
   const [back, setBack] = useState(false); // povezava se je vrnila
 
   useEffect(() => {
@@ -46,10 +46,11 @@ export function Offline() {
         <div className="h-[26rem] p-4">
           {score !== null ? (
             <div className="flex h-full flex-col items-center justify-center gap-5 text-center">
-              <p className="text-base">{t.terminal.over} <b className="font-normal text-fg">{score}</b></p>
+              <p className="text-base">{t.terminal.over} <b className="font-normal text-fg">{score.score}</b></p>
+              {score.record && <p className="tok-str">{t.terminal.record}</p>}
               <button type="button" className="btn btn-ghost font-sans" onClick={() => { setScore(null); setGame((n) => n + 1); }}>{t.terminal.retry}</button>
             </div>
-          ) : game > 0 && <Snake key={game} onEnd={setScore} />}
+          ) : game > 0 && <Snake key={game} onEnd={(points, record) => setScore({ score: points, record })} />}
         </div>
       </div>
     </div>

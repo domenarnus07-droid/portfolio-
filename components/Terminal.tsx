@@ -134,10 +134,10 @@ export function Terminal() {
     setLog((l) => [...l.slice(-19), { id: nextId.current++, input: input.trim(), output }]);
   }
 
-  function endGame(score: number) {
+  function endGame(score: number, record: boolean) {
     setPlaying(false);
-    const { cmds, over, retry } = t.terminal;
-    const output = <p>{over} {score}. <button type="button" className="term-link" onClick={() => setPlaying(true)}>{retry}</button></p>;
+    const { cmds, over, retry, record: best } = t.terminal;
+    const output = <p>{over} {score}. {record && <><b className="tok-str font-normal">{best}</b>{" "}</>}<button type="button" className="term-link" onClick={() => setPlaying(true)}>{retry}</button></p>;
     setLog((l) => [...l.slice(-19), { id: nextId.current++, input: cmds.snake, output }]);
   }
 

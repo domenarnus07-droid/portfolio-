@@ -23,6 +23,7 @@ export const Drag = () => <Line><path d="m9 7-5 5 5 5M15 7l5 5-5 5" /></Line>;
 export const Zoom = () => <Line width="16" height="16"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" /></Line>;
 export const Link = () => <Line><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7L12 5M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7L12 19" /></Line>;
 export const Copy = () => <Line><rect x="9" y="9" width="11" height="11" rx="2" /><path d="M5 15H4V5a1 1 0 0 1 1-1h10v1" /></Line>;
+export const Pen = () => <Line><path d="m4 20 1-4.5L16.5 4a1.8 1.8 0 0 1 2.5 0l1 1a1.8 1.8 0 0 1 0 2.5L8.5 19 4 20ZM14 6.5l3.5 3.5" /></Line>;
 export const Download = () => <Line><path d="M12 3v12M7 10.5l5 5 5-5M4 20h16" /></Line>;
 export const Clip = () => <Line><path d="m21 11-8.6 8.6a5.5 5.5 0 0 1-7.8-7.8l8.9-8.9a3.7 3.7 0 0 1 5.2 5.2l-8.9 8.9a1.8 1.8 0 0 1-2.6-2.6l8.2-8.2" /></Line>;
 export const Calendar = () => <Line><rect x="3" y="5" width="18" height="16" rx="2" /><path d="M3 10h18M8 3v4M16 3v4" /></Line>;

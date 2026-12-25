@@ -168,18 +168,25 @@
 .logo-1 { fill: rgb(var(--color-primary)); }
 .logo-2 { fill: color-mix(in srgb, rgb(var(--color-primary)) 68%, #3d4bff); }
 html:not(.dark) .logo-2 { fill: color-mix(in srgb, rgb(var(--color-primary)) 80%, #0b0e16); }
-/* Pisalo nariše logotip: pika se prižge, ko gre konica čeznjo (--at v components/Logo.tsx). */
-.logo { overflow: visible; }
-.logo-pen { opacity: 0; offset-rotate: 0deg; fill: rgb(var(--color-fg)); }
-.logo-pen circle { fill: rgb(var(--color-primary)); }
+/* Pisalo riše logotip, podpis in ime podjetja: pika se prižge, ko gre konica čeznjo (--at v components/PixelPen.tsx). */
+.pixels { overflow: visible; --start: 0.15s; }
+.pixels rect { transform-box: fill-box; transform-origin: center; }
+.pen { opacity: 0; offset-rotate: 0deg; fill: rgb(var(--color-fg)); }
+.pen circle { fill: rgb(var(--color-primary)); }
+.logo { --start: 0.6s; --time: 1.7s; }
 @media (prefers-reduced-motion: no-preference) {
-  .logo { --start: 0.35s; --time: 1.7s; }
-  .logo rect { animation: logo-dot 0.16s ease-out calc(var(--start) + var(--at) * var(--time)) backwards; }
-  .logo-pen { animation: logo-pen var(--time) linear var(--start) both, logo-pen-off 0.25s ease-out calc(var(--start) + var(--time)) forwards; }
+  .js .pixels:not(.is-on) rect { opacity: 0; }
+  .is-on rect { animation: dot 0.16s ease-out calc(var(--start) + var(--at) * var(--time)) backwards; }
+  .is-on .pen { animation: pen var(--time) linear var(--start) both, pen-off 0.25s ease-out calc(var(--start) + var(--time)) forwards; }
+  /* Prehod med stranmi (lib/logoFly.ts). "dot" ostane na seznamu, da se risanje ne začne znova. */
+  .logo-out .logo rect, .logo-in .logo rect { animation: dot 0.16s ease-out calc(var(--start) + var(--at) * var(--time)) backwards, dot-out 0.24s cubic-bezier(0.3, 0, 0.6, 1) forwards; }
+  .logo-in .logo rect { animation-name: dot, dot-in; animation-duration: 0.16s, 0.6s; animation-timing-function: ease-out, var(--ease); animation-delay: calc(var(--start) + var(--at) * var(--time)), calc(var(--at) * 0.2s); animation-fill-mode: backwards; }
 }
-@keyframes logo-dot { from { opacity: 0; } }
-@keyframes logo-pen { from { opacity: 1; offset-distance: 0%; } to { opacity: 1; offset-distance: 100%; } }
-@keyframes logo-pen-off { from { opacity: 1; } to { opacity: 0; } }
+@keyframes dot { from { opacity: 0; } }
+@keyframes dot-out { to { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(0.5); } }
+@keyframes dot-in { from { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(0.5); } }
+@keyframes pen { from { opacity: 1; offset-distance: 0%; } to { opacity: 1; offset-distance: 100%; } }
+@keyframes pen-off { from { opacity: 1; } to { opacity: 0; } }
 .side { display: none; }
 @media (min-width: 1280px) {
   .shell { padding: 0 0 0 var(--side); }
@@ -537,7 +544,13 @@ html:not(.dark) .logo-2 { fill: color-mix(in srgb, rgb(var(--color-primary)) 80%
 /* ---------- Sestavi si stran ---------- */
 .builder { @apply grid grid-cols-[minmax(0,1fr)] gap-8; }
 .builder-form { @apply flex flex-col gap-5; }
-@media (min-width: 1024px) { .builder { grid-template-columns: minmax(18rem, 21rem) minmax(0, 1fr); gap: 2vw; } .builder-form { @apply justify-between; } }
+/* Ime v pikah: polje temnih pik kot na vizitki, črke so tiste, ki svetijo. */
+.builder-name { @apply mt-12 border-t border-border pt-10; }
+.name-stage { @apply relative overflow-hidden rounded-lg border border-border; background: #0b0e16; }
+.name-stage svg { @apply block w-full; overflow: hidden; }
+.name-stage .pen { fill: #e8edf6; }
+html .name-stage .logo-2.logo-2 { fill: color-mix(in srgb, rgb(var(--color-primary)) 74%, #0b0e16); }
+@media (min-width: 1024px) { .builder-name { align-items: center; } .builder { grid-template-columns: minmax(18rem, 21rem) minmax(0, 1fr); gap: 2vw; } .builder-form { @apply justify-between; } }
 .builder-kinds { @apply grid grid-cols-2 gap-2; }
 .builder-kinds button { @apply flex min-h-12 items-center gap-2.5 rounded-md border border-border bg-surface px-3.5 text-left text-sm font-medium; transition: border-color 0.2s, background-color 0.2s, box-shadow 0.2s; }
 .builder-kinds svg { @apply shrink-0 text-muted; transition: color 0.2s; }
