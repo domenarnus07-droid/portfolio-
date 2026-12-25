@@ -24,3 +24,6 @@ export function localHref(lang: Lang, href: string) {
   const local = lang === "sl" ? path : `/${lang}${path === "/" ? "" : path}`;
   return hash === undefined ? local : `${local}#${hash}`;
 }
+
+// Oznaka za datume v brskalniku in na strežniku.
+export const dateLocale = (lang: Lang) => LANGS.find((l) => l.code === lang)!.locale.replace("_", "-");

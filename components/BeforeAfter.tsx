@@ -7,6 +7,7 @@
 import { useRef, useState, type CSSProperties } from "react";
 import { beforeAfter } from "@/data/projects";
 import { useI18n } from "@/lib/i18n";
+import { pageSizes } from "@/lib/imageWidths";
 import { useSeen } from "@/lib/useSeen";
 import { Img } from "./Img";
 import { Drag } from "./icons";
@@ -37,8 +38,8 @@ export function BeforeAfter({ wide = false }: { wide?: boolean }) {
   return (
     <figure>
       <div ref={box} className={`ba ${wide ? "is-wide" : ""}`} style={{ "--pos": `${pos}%` } as CSSProperties}>
-        <Img src={beforeAfter.after} alt="" sizes={wide ? "92vw" : "(max-width: 1023px) 92vw, (max-width: 1279px) 60vw, 54vw"} />
-        <Img src={beforeAfter.before} alt="" sizes={wide ? "92vw" : "(max-width: 1023px) 92vw, (max-width: 1279px) 60vw, 54vw"} className="ba-before" />
+        <Img src={beforeAfter.after} alt="" sizes={wide ? pageSizes : "(max-width: 1023px) 92vw, (max-width: 1279px) 60vw, 54vw"} />
+        <Img src={beforeAfter.before} alt="" sizes={wide ? pageSizes : "(max-width: 1023px) 92vw, (max-width: 1279px) 60vw, 54vw"} className="ba-before" />
         <span className="ba-line" aria-hidden="true"><span className="ba-handle"><Drag /></span></span>
         <input type="range" min={0} max={100} value={pos} aria-label={t.featured.slider}
           aria-valuetext={`${t.featured.before} ${Math.round(pos)} %`}

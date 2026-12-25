@@ -26,7 +26,7 @@ export const revalidate = 3600;
 
 export default async function Home({ params }: Props) {
   const lang = await langOf(params);
-  const commits = await latestCommits();
+  const { latest, site } = await latestCommits();
   return (
     <div className="relative">
       <JsonLd data={homeLd(lang)} />
@@ -37,8 +37,8 @@ export default async function Home({ params }: Props) {
       <SiteBuilder />
       <SiteCheck />
       <Race />
-      <About />
-      <Changes commits={commits} />
+      <About changes={site} />
+      <Changes commits={latest} />
       <Contact />
       <AfterLoad part="git" />
     </div>

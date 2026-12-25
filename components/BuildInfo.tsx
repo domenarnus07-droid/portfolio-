@@ -18,7 +18,7 @@ export function BuildInfo() {
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
-    const read = () => setLoad(readLoad());
+    const read = () => void readLoad().then(setLoad);
     if (document.readyState === "complete") read();
     else addEventListener("load", read, { once: true });
     return () => removeEventListener("load", read);

@@ -51,5 +51,12 @@ export function PageEffects() {
     console.log(`${siteConfig.name}: ${siteConfig.repo}`);
   }, []);
 
+  // Stran za čas brez povezave (app/sw.js) se shrani, ko je odpiranje že zdavnaj mimo.
+  useEffect(() => {
+    if (process.env.NODE_ENV !== "production" || !navigator.serviceWorker) return;
+    const timer = setTimeout(() => void navigator.serviceWorker.register("/sw.js").catch(() => {}), 6000);
+    return () => clearTimeout(timer);
+  }, []);
+
   return null;
 }

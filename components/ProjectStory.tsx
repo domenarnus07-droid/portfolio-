@@ -5,9 +5,11 @@
 import dynamic from "next/dynamic";
 import { projects, type ProjectId } from "@/data/projects";
 import { useI18n } from "@/lib/i18n";
+import { pageSizes } from "@/lib/imageWidths";
 import { Img } from "./Img";
 import { BeforeAfter } from "./BeforeAfter";
 import { Gallery } from "./Gallery";
+import { Layers } from "./Layers";
 import { NextProject } from "./NextProject";
 import { TransitionLink } from "./TransitionLink";
 import { XRay } from "./XRay";
@@ -42,7 +44,7 @@ export function ProjectStory({ id }: { id: ProjectId }) {
       <p className="mt-4 text-sm text-muted">{t.projects.slow}{!p.github && ` ${t.projects.closed}`}</p>
 
       <div data-cover className="shot mt-8 lg:aspect-[21/9]" style={{ viewTransitionName: "project-cover" } as React.CSSProperties}>
-        <XRay id={id}><Img src={p.cover} alt={p.title} priority sizes="92vw" /></XRay>
+        <XRay id={id}><Img src={p.cover} alt={p.title} priority sizes={pageSizes} /></XRay>
       </div>
 
       {id === "qr-generator" && <QrMaker />}
@@ -72,6 +74,12 @@ export function ProjectStory({ id }: { id: ProjectId }) {
       </div>
 
       {id === "elektro-novateh" && <div className="mt-16" data-reveal><BeforeAfter wide /></div>}
+
+      <section className="layers-part mt-16" aria-labelledby="layers-title">
+        <h2 id="layers-title" className="heading text-h2">{t.layers.title}</h2>
+        <p className="mb-6 mt-3 max-w-2xl text-lg text-muted">{t.layers.desc}</p>
+        <Layers key={id} id={id} cover={p.cover} title={p.title} />
+      </section>
 
       <section className="mt-16" aria-labelledby="gallery-title">
         <h2 id="gallery-title" className="heading mb-6 text-h2">{t.projects.gallery}</h2>

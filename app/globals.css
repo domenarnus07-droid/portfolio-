@@ -130,6 +130,8 @@
   .field::placeholder { @apply text-muted opacity-80; }
   .field:focus { @apply border-primary outline-none; box-shadow: 0 0 0 1px rgb(var(--color-primary)); }
   .field[aria-invalid="true"] { @apply border-danger; }
+  /* Polje, ki ga izpolni brskalnik, ostane v barvah strani: njegova barva bi prišla šele čez teden dni. */
+  input:-webkit-autofill { -webkit-text-fill-color: rgb(var(--color-fg)); caret-color: rgb(var(--color-fg)); transition: background-color 0s 600000s, border-color 0.2s; }
 
   .band { @apply scroll-mt-16 py-10 lg:py-14 xl:scroll-mt-0; }
   .split { @apply grid grid-cols-[minmax(0,1fr)] gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:gap-[4vw]; }
@@ -168,6 +170,27 @@
 .logo-1 { fill: rgb(var(--color-primary)); }
 .logo-2 { fill: color-mix(in srgb, rgb(var(--color-primary)) 68%, #3d4bff); }
 html:not(.dark) .logo-2 { fill: color-mix(in srgb, rgb(var(--color-primary)) 80%, #0b0e16); }
+/* Pisalo riše logotip in ime podjetja: pika se prižge, ko gre konica čeznjo (--at v components/PixelPen.tsx). */
+.pixels { overflow: visible; --start: 0.15s; }
+.dots > * { transform-box: fill-box; transform-origin: center; }
+.pen { opacity: 0; offset-rotate: 0deg; fill: rgb(var(--color-fg)); }
+.pen circle { fill: rgb(var(--color-primary)); }
+.logo { --start: 0.2s; --time: 1.7s; }
+@media (prefers-reduced-motion: no-preference) {
+  .js .pixels:not(.is-on) .dots > * { opacity: 0; }
+  .is-on .dots > * { animation: dot 0.16s ease-out calc(var(--start) + var(--at) * var(--time)) backwards; }
+  .pixels.is-on .pen { animation: pen var(--time) linear var(--start) both, pen-off 0.25s ease-out calc(var(--start) + var(--time)) forwards; }
+  /* Pisalo počaka, da se stran naloži (najdlje 2 s, app/shell.tsx), sicer bi se zatikalo. */
+  .pen-waits .logo :is(rect, .pen) { animation-play-state: paused; }
+  /* Prehod med stranmi (lib/logoFly.ts). "dot" ostane na seznamu, da se risanje ne začne znova. */
+  .logo-out .logo rect, .logo-in .logo rect { animation: dot 0.16s ease-out calc(var(--start) + var(--at) * var(--time)) backwards, dot-out 0.18s cubic-bezier(0.3, 0, 0.6, 1) forwards; }
+  .logo-in .logo rect { animation-name: dot, dot-in; animation-duration: 0.16s, 0.6s; animation-timing-function: ease-out, var(--ease); animation-delay: calc(var(--start) + var(--at) * var(--time)), calc(var(--at) * 0.2s); animation-fill-mode: backwards; }
+}
+@keyframes dot { from { opacity: 0; } }
+@keyframes dot-out { to { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(0.5); } }
+@keyframes dot-in { from { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(0.5); } }
+@keyframes pen { from { opacity: 1; offset-distance: 0%; } to { opacity: 1; offset-distance: 100%; } }
+@keyframes pen-off { from { opacity: 1; } to { opacity: 0; } }
 .side { display: none; }
 @media (min-width: 1280px) {
   .shell { padding: 0 0 0 var(--side); }
@@ -255,6 +278,15 @@ html:not(.dark) .logo-2 { fill: color-mix(in srgb, rgb(var(--color-primary)) 80%
 }
 @media (min-width: 1280px) { .hero { min-height: 100svh; } }
 
+/* Prazen del vrha: miška je pisalo iz logotipa, sled riše components/PenTrail.tsx. */
+.pen-trail { @apply pointer-events-none absolute inset-0 h-full w-full; }
+.hero-text { @apply relative; }
+@media (hover: hover) and (pointer: fine) {
+  .hero { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28'%3E%3Cg transform='translate(2 26) scale(4.6)' stroke='%23fff' stroke-width='.35' paint-order='stroke'%3E%3Cpath fill='%23111827' d='M0 0 .5-1.5 3.9-4.9 4.9-3.9 1.5-.5Z'/%3E%3Ccircle fill='%231d5cd6' r='.6'/%3E%3C/g%3E%3C/svg%3E") 2 26, crosshair; }
+  .dark .hero { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28'%3E%3Cg transform='translate(2 26) scale(4.6)' stroke='%230b0e16' stroke-width='.35' paint-order='stroke'%3E%3Cpath fill='%23e6eaf2' d='M0 0 .5-1.5 3.9-4.9 4.9-3.9 1.5-.5Z'/%3E%3Ccircle fill='%236eacfc' r='.6'/%3E%3C/g%3E%3C/svg%3E") 2 26, crosshair; }
+  .hero-text > *, .device { cursor: auto; }
+}
+
 .code-field { @apply absolute inset-0 overflow-hidden font-mono; opacity: 0; transition: opacity 1.2s ease; }
 .code-field.is-on { opacity: 1; }
 .code-field canvas { @apply absolute left-0 top-0; }
@@ -322,11 +354,13 @@ html:not(.dark) .logo-2 { fill: color-mix(in srgb, rgb(var(--color-primary)) 80%
 .tile-screen { @apply rounded-lg; aspect-ratio: 16 / 10; }
 .tile-phone { border-radius: clamp(8px, 1.3vw, 18px); }
 .tile-screen { z-index: 1; }
+.tile-screen picture { @apply absolute inset-0; }
 @media (prefers-reduced-motion: no-preference) {
   .js .tile-phone { transform: translateX(calc(-100% - clamp(0.625rem, 1.4vw, 1.5rem))); transition: transform 1.1s var(--ease) 0.15s, border-color 0.25s; }
   .js .tile-phone.is-out { transform: none; }
 }
 .tile-shots:hover > span { @apply border-primary/60; }
+.js .img-wait { content-visibility: hidden; }
 .img-fill { @apply absolute inset-0 h-full w-full; }
 .tile-shots img { object-fit: cover; object-position: top; }
 @media (min-width: 1024px) { .tile { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 4vw; } }
@@ -375,6 +409,38 @@ html:not(.dark) .logo-2 { fill: color-mix(in srgb, rgb(var(--color-primary)) 80%
 .ba input { @apply absolute inset-0 m-0 h-full w-full opacity-0; cursor: ew-resize; touch-action: pan-y; }
 .ba:has(input:focus-visible) .ba-handle { outline: 3px solid rgb(var(--color-primary)); outline-offset: 2px; }
 
+/* ---------- Stran v plasteh (components/Layers.tsx) ---------- */
+.layers { @apply grid overflow-hidden rounded-lg border border-border bg-raised; }
+html:not(.js) .layers-part { display: none; }
+.layers-view { @apply min-w-0; }
+.layers-stage { @apply relative flex items-center justify-center overflow-hidden; container-type: inline-size; aspect-ratio: 16 / 8.8; }
+.layers-stack { @apply relative; width: 72cqw; aspect-ratio: 16 / 10; transform-style: preserve-3d; }
+.layer { @apply absolute inset-0; transition: opacity 0.3s ease; will-change: transform; }
+.layer-face { @apply absolute inset-0 overflow-hidden rounded-lg; box-shadow: inset 0 0 0 1px rgb(var(--color-primary) / 0.4); }
+.layer-face img { object-fit: cover; object-position: top; }
+.layer-code { background: #0d1322; padding: 1.6cqw 2cqw; }
+.layer-code code { @apply block font-mono; font-size: 1.62cqw; line-height: 2.08cqw; counter-reset: line; }
+.layer-line { @apply block whitespace-pre; min-height: 1lh; counter-increment: line; }
+.layer-line::before { content: counter(line); display: inline-block; width: 2ch; margin-right: 2ch; text-align: right; color: var(--tok-cmt); opacity: 0.6; }
+.layer-name { @apply absolute left-0 whitespace-nowrap rounded border border-border bg-surface px-[0.6em] py-[0.15em] font-mono font-medium text-fg; bottom: calc(100% + 0.9cqw); font-size: max(13px, 1.75cqw); opacity: 0; }
+.layers-stack[data-only] .layer { opacity: 0.14; }
+.layers-stack[data-only="content"] [data-layer="content"], .layers-stack[data-only="shape"] [data-layer="shape"], .layers-stack[data-only="code"] [data-layer="code"] { opacity: 1; }
+.layers-range { @apply flex items-center gap-4 px-5 pb-6 pt-1 font-mono text-sm text-muted; }
+.layers-range input { @apply h-8 min-w-0 flex-1; accent-color: rgb(var(--color-primary)); cursor: ew-resize; touch-action: pan-y; }
+@media (max-width: 639px) { .layers-stage { aspect-ratio: 16 / 10.4; } .layers-range { @apply grid grid-cols-2 gap-y-0; } .layers-range input { @apply order-first col-span-2; } .layers-range span:last-child { @apply text-right; } }
+.layers-list { @apply border-t border-border bg-surface; }
+.layers-list li + li { @apply border-t border-border; }
+.layers-list button { @apply flex w-full flex-col gap-1 border-l-2 border-transparent px-5 py-4 text-left; transition: background-color 0.15s, border-color 0.15s; }
+.layers-list b { @apply text-lg font-semibold; }
+.layers-list span { @apply text-muted; }
+.layers-list button[aria-pressed="true"] { @apply border-primary bg-raised; }
+@media (hover: hover) { .layers-list button:hover { @apply bg-raised; } }
+@media (min-width: 1024px) {
+  .layers { grid-template-columns: minmax(0, 1fr) clamp(17rem, 24vw, 26rem); }
+  .layers-list { @apply grid border-l border-t-0; grid-template-rows: repeat(3, 1fr); }
+  .layers-list button { @apply h-full justify-center px-7; }
+}
+
 /* ---------- Ponudba in znanje ---------- */
 .offer { @apply flex flex-col items-start gap-4 border-t border-border py-7; }
 @media (min-width: 768px) and (max-width: 1699px) { .offer h3 { @apply gap-3; font-size: 1.25rem; } .offer .contact-icon { @apply h-10 w-10; } }
@@ -401,6 +467,17 @@ html:not(.dark) .logo-2 { fill: color-mix(in srgb, rgb(var(--color-primary)) 80%
   .commit-repo { display: block; }
 }
 
+/* ---------- Vrstica kode v nogi (components/CodeLine.tsx) ---------- */
+.code-line { @apply flex flex-wrap gap-x-[1ch] gap-y-1 font-mono text-xs leading-5; }
+.code-line code { @apply whitespace-pre; }
+.code-line-caret { @apply relative inline-block w-0; }
+.code-line-caret::before { content: ""; @apply absolute bg-primary; left: 2px; bottom: -0.2em; width: 0.6ch; height: 1.2em; }
+@media (prefers-reduced-motion: no-preference) {
+  .js .code-line.is-waiting code { opacity: 0; }
+  .code-line-caret::before { animation: caret-blink 1.1s steps(1) infinite; }
+}
+@keyframes caret-blink { 50% { opacity: 0; } }
+
 /* ---------- Terminal ---------- */
 .term { @apply overflow-hidden rounded-lg border border-border bg-surface font-mono text-sm text-muted; }
 .term-screen { @apply h-[26rem] overflow-y-auto overscroll-contain break-words p-4; }
@@ -410,6 +487,8 @@ html:not(.dark) .logo-2 { fill: color-mix(in srgb, rgb(var(--color-primary)) 80%
 .term-year { @apply relative isolate -mx-3 mb-3 rounded px-3 py-2 text-base text-fg; }
 .term-year::before { content: ""; @apply pointer-events-none absolute inset-0 -z-10 rounded; background: rgb(var(--color-primary) / 0.32); box-shadow: 0 0 22px rgb(var(--color-primary) / 0.45); opacity: 0.35; animation: year-glow 2.4s ease-in-out 2; }
 @keyframes year-glow { from { opacity: 0; } 50% { opacity: 1; } to { opacity: 0.35; } }
+.term-news { @apply space-y-1.5 pt-1; }
+.term-news li { @apply grid gap-x-4; grid-template-columns: auto minmax(0, 1fr); }
 .term-link { color: var(--tok-str); text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; }
 .term-copy { @apply inline-flex items-center gap-2 font-mono text-[0.8125rem] text-fg; }
 .term-copy svg { @apply h-3.5 w-3.5 text-muted; }
@@ -443,9 +522,25 @@ html:not(.dark) .logo-2 { fill: color-mix(in srgb, rgb(var(--color-primary)) 80%
 .segment button { @apply min-h-10 flex-auto whitespace-nowrap rounded px-1 text-[0.8125rem] sm:text-sm font-medium leading-tight text-muted; transition: background-color 0.2s, color 0.2s; }
 .segment button[aria-pressed="true"] { @apply bg-primary text-primary-on; }
 
+/* Priponke in termin za klic. */
+.extras { @apply grid gap-3 sm:grid-cols-2; }
+.extras > .btn { @apply cursor-pointer; }
+.extras > .btn:focus-within { outline: 2px solid rgb(var(--color-primary)); outline-offset: 2px; }
+.extras > .btn[aria-expanded="true"] { @apply border-primary; }
+.files { @apply space-y-2; }
+.files li { @apply flex items-center gap-3 rounded-md border border-border bg-surface p-1.5 text-sm; }
+.files li > :is(img, span:first-child) { @apply flex h-9 w-9 shrink-0 items-center justify-center rounded bg-bg object-contain; }
+.files button { @apply flex h-9 w-9 shrink-0 items-center justify-center rounded text-muted hover:text-danger; }
+.call { @apply space-y-4 rounded-md border border-border p-4; }
+.call-days { @apply grid grid-cols-3 gap-2 sm:grid-cols-6; }
+.call-days button { @apply flex flex-col items-center gap-0.5 rounded-md border border-border bg-surface px-1 py-2 text-xs text-muted; transition: border-color 0.2s, background-color 0.2s; }
+.call-days b { @apply whitespace-nowrap text-sm font-medium text-fg; }
+.call-days button[aria-pressed="true"] { @apply border-primary bg-primary/10; box-shadow: inset 0 0 0 1px rgb(var(--color-primary)); }
+
 /* Zahteva v živo zapolni prostor do dna obrazca. Ima vedno enajst vrstic, zato
    med tipkanjem ne raztegne razdelka. */
-.req { @apply hidden flex-1 flex-col lg:flex; }
+/* Ko obrazec zraste (priponke, klic), okno ostane enako veliko in drsi ob njem. */
+.req { @apply sticky top-6 hidden max-h-[46rem] flex-1 flex-col lg:flex; }
 .req-body { @apply flex-1 px-4 py-4 text-[0.8125rem]; line-height: 1.7rem; min-height: calc(11 * 1.7rem + 2rem); overflow-wrap: anywhere; color: var(--tok-cmt); }
 .req-empty { opacity: 0.6; }
 /* Pošiljanje: vrstica postane niz bajtov in odteče, pika nese zahtevo in odgovor. */
@@ -491,7 +586,7 @@ html:not(.dark) .logo-2 { fill: color-mix(in srgb, rgb(var(--color-primary)) 80%
 }
 @media (hover: hover) {
   .contact-row:hover .contact-icon { @apply bg-primary text-primary-on; }
-  .picks button:hover { @apply border-primary; }
+  .picks button:hover, .call-days button:hover { @apply border-primary; }
   .builder-kinds button:hover { @apply border-primary; }
   .segment button:not([aria-pressed="true"]):hover { @apply bg-primary/10 text-fg; }
 }
@@ -509,7 +604,49 @@ html:not(.dark) .logo-2 { fill: color-mix(in srgb, rgb(var(--color-primary)) 80%
 /* ---------- Sestavi si stran ---------- */
 .builder { @apply grid grid-cols-[minmax(0,1fr)] gap-8; }
 .builder-form { @apply flex flex-col gap-5; }
+/* Ime v pikah: polje temnih pik kot na vizitki, črke so tiste, ki svetijo. */
+.builder-name { @apply mt-12 border-t border-border pt-10; }
+.name-view { @apply flex min-w-0 flex-col overflow-hidden rounded-lg border border-border bg-surface; }
+.name-view .panel-bar { @apply items-center; }
+.name-view .panel-bar button { @apply inline-flex min-h-8 min-w-6 items-center gap-1.5 text-muted; transition: color 0.2s; }
+.name-view .panel-bar svg { @apply h-3.5 w-3.5; }
+.name-stage { @apply relative; aspect-ratio: 3; cursor: crosshair; touch-action: pan-y; user-select: none; background: radial-gradient(60% 90% at 50% 50%, color-mix(in srgb, var(--strong) 26%, transparent), transparent) #0b0e16; }
+.name-stage > svg { @apply absolute inset-0 h-full w-full; overflow: hidden; }
+.name-grid { fill: #1a2233; }
+.name-stage::before { content: ""; @apply pointer-events-none absolute inset-0 z-[1]; background: radial-gradient(70% 90% at 50% 50%, transparent 30%, #0b0e16); }
+.name-stage > .pixels { @apply z-[1]; }
+.name-stage .dots, .name-own { fill: url(#name-ink); }
+.name-stage > .name-glow { @apply z-[1]; --start: 0.15s; fill: var(--accent); filter: blur(clamp(6px, 1vw, 16px)); opacity: 0.4; will-change: opacity; }
+.name-off { fill: #1a2233; }
+.name-stage .pen { fill: #e8edf6; }
+.name-stage .pen circle { fill: var(--accent); }
+.name-uses { @apply grid flex-1 grid-cols-3 border-t border-border; min-height: clamp(5.5rem, 11vw, 9.5rem); }
+.name-uses > div { @apply flex min-w-0 items-center justify-center overflow-hidden p-3 sm:p-5; }
+.name-uses > div + div { @apply border-l border-border; }
+.name-uses svg { @apply block; }
+.use-card > div { @apply flex w-full max-w-[10.5rem] flex-col justify-end rounded-sm bg-white; aspect-ratio: 85 / 52; padding: 9%; box-shadow: 0 10px 24px -10px rgb(0 0 0 / 0.5); }
+.use-card svg { @apply mb-auto; max-width: 100%; max-height: 52%; align-self: flex-start; }
+.use-card i { @apply mt-1 block h-[3px] w-1/2 rounded-full; background: #d5dae3; }
+.use-card i + i { @apply w-1/3; }
+.name-uses .use-tab { @apply flex-col items-stretch justify-end p-0 pl-3 pt-3 sm:p-0 sm:pl-6 sm:pt-6; }
+.use-tab > div { @apply flex h-9 w-4/5 items-center gap-2 rounded-t-lg border border-b-0 border-border bg-bg px-2.5 text-xs; }
+.use-tab span { @apply flex h-5 w-5 shrink-0 items-center justify-center rounded; background: #0b0e16; }
+.use-tab span svg { width: 74%; }
+.use-tab b { @apply truncate font-medium; }
+.use-tab p { @apply flex-1 rounded-tl border border-b-0 border-r-0 border-border bg-bg; max-height: 3.5rem; }
+.use-app > div { @apply flex aspect-square items-center justify-center; width: min(4.75rem, 80%); border-radius: 24%; background: linear-gradient(160deg, var(--accent), var(--strong) 75%); box-shadow: 0 10px 24px -10px rgb(0 0 0 / 0.5); }
+.use-app svg { width: 62%; max-height: 60%; }
 @media (min-width: 1024px) { .builder { grid-template-columns: minmax(18rem, 21rem) minmax(0, 1fr); gap: 2vw; } .builder-form { @apply justify-between; } }
+@media (hover: hover) { .name-view .panel-bar button:hover { @apply text-fg; } }
+@media (prefers-reduced-motion: no-preference) {
+  .js .name-glow:not(.is-on) { opacity: 0; }
+  .name-stage .is-on .dots > * { animation-name: ink; }
+  .name-glow.is-on { animation: dot 0.8s ease-out calc(var(--start) + var(--time)) backwards; }
+  .name-own path { transform-box: fill-box; transform-origin: center; animation: own-dot 0.2s var(--ease); }
+}
+/* fill-opacity: vse pike ostanejo v eni sliki, z "opacity" bi vsaka dobila svojo plast. */
+@keyframes ink { from { fill-opacity: 0; } }
+@keyframes own-dot { from { opacity: 0; transform: scale(0.4); } }
 .builder-kinds { @apply grid grid-cols-2 gap-2; }
 .builder-kinds button { @apply flex min-h-12 items-center gap-2.5 rounded-md border border-border bg-surface px-3.5 text-left text-sm font-medium; transition: border-color 0.2s, background-color 0.2s, box-shadow 0.2s; }
 .builder-kinds svg { @apply shrink-0 text-muted; transition: color 0.2s; }
@@ -676,16 +813,16 @@ html:not(.dark) .logo-2 { fill: color-mix(in srgb, rgb(var(--color-primary)) 80%
   .mock-thumb { width: 17cqw; }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .mock-head { animation: mock-in 0.35s var(--ease); }
-  .mock-art svg { animation: mock-art 0.5s var(--ease); }
+  .is-picked .mock-head { animation: mock-in 0.35s var(--ease); }
+  .is-picked .mock-art svg { animation: mock-art 0.5s var(--ease); }
   /* Prizor se sestavi: stena je tam, predmeti pridejo drug za drugim. */
-  .mock-art svg > :nth-child(n + 3) { animation: mock-rise 0.45s var(--ease) backwards; }
-  .mock-art svg > :nth-child(6n + 4) { animation-delay: 60ms; }
-  .mock-art svg > :nth-child(6n + 5) { animation-delay: 110ms; }
-  .mock-art svg > :nth-child(6n + 6) { animation-delay: 160ms; }
-  .mock-art svg > :nth-child(6n + 7) { animation-delay: 210ms; }
-  .mock-art svg > :nth-child(6n + 8) { animation-delay: 260ms; }
-  .mock-thumb svg { animation: mock-in 0.4s var(--ease); }
+  .is-picked .mock-art svg > :nth-child(n + 3) { animation: mock-rise 0.45s var(--ease) backwards; }
+  .is-picked .mock-art svg > :nth-child(6n + 4) { animation-delay: 60ms; }
+  .is-picked .mock-art svg > :nth-child(6n + 5) { animation-delay: 110ms; }
+  .is-picked .mock-art svg > :nth-child(6n + 6) { animation-delay: 160ms; }
+  .is-picked .mock-art svg > :nth-child(6n + 7) { animation-delay: 210ms; }
+  .is-picked .mock-art svg > :nth-child(6n + 8) { animation-delay: 260ms; }
+  .is-picked .mock-thumb svg { animation: mock-in 0.4s var(--ease); }
 }
 @keyframes mock-in { from { opacity: 0; transform: translateY(8%); } }
 @keyframes mock-rise { from { opacity: 0; transform: translateY(14px); } }
@@ -703,7 +840,8 @@ html:not(.dark) .logo-2 { fill: color-mix(in srgb, rgb(var(--color-primary)) 80%
 .check-dots { @apply hidden gap-2 sm:flex; }
 .check-dots i { @apply h-2.5 w-2.5 rounded-full bg-border; }
 .check-field { @apply flex min-w-0 flex-1 items-center gap-3 rounded-full border border-border bg-bg pl-4 pr-2 text-muted; transition: border-color 0.2s, box-shadow 0.2s; }
-.check-field svg { @apply shrink-0; }
+.check-field svg { @apply shrink-0; transition: color 0.2s; }
+.check-field:focus-within svg, .check-field:has(input:not(:placeholder-shown)) svg { @apply text-primary; }
 .check-field:focus-within { @apply border-primary; box-shadow: 0 0 0 1px rgb(var(--color-primary)); }
 .check-field:has([aria-invalid="true"]) { @apply border-danger; }
 .check-field input { @apply min-h-12 w-full min-w-0 bg-transparent text-base text-fg outline-none placeholder:text-muted placeholder:opacity-80; }
