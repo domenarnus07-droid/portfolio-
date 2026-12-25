@@ -15,7 +15,7 @@ export function Sidebar() {
   const { t } = useI18n();
   return (
     <aside className="side">
-      <TransitionLink href="/" aria-label={`Domen Arnuš, ${t.nav.home}`} className="px-5 pb-3 pt-6"><span {...build(0)} className="block"><Logo /></span></TransitionLink>
+      <TransitionLink href="/" aria-label={`Domen Arnuš, ${t.nav.home}`} className="px-5 pb-3 pt-6"><Logo /></TransitionLink>
       <div {...build(3, "FileTree")}><FileTree /></div>
       <div {...build(10)} className="mt-auto px-5 pb-5">
         <div className="-ml-2.5 flex items-center justify-between pb-3"><LanguageSwitcher /><ThemeToggle /></div>
