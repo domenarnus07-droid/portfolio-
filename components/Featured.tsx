@@ -18,7 +18,7 @@ export function Featured() {
         <div>
           <h2 id="featured-title" className="heading text-h2">{t.featured.title}</h2>
           <p className="mt-5 max-w-2xl text-lg text-muted">{t.featured.lead}</p>
-          <div className="mt-7 flex flex-wrap gap-3">
+          <div className="mt-7 flex flex-wrap gap-3 max-sm:[&>*]:flex-auto">
             <TransitionLink href={`/projekti/${p.id}`} className="btn btn-primary">{t.featured.story}</TransitionLink>
             <a href={p.live} target="_blank" rel="noopener noreferrer" className="btn btn-ghost">
               {t.featured.visit} <External />

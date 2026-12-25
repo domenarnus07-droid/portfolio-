@@ -27,7 +27,8 @@ export function PixelName({ value, sample, color, onChange }: { value: string; s
     return () => clearTimeout(timer);
   }, [wanted]);
 
-  const made = useMemo(() => fit(text) ?? fit(sample)!, [text, sample]);
+  const own = useMemo(() => fit(text), [text]); // null: v imenu ni nobenega znaka, ki ga znam narisati
+  const made = useMemo(() => own ?? fit(sample)!, [own, sample]);
   const { box, dots } = made;
   const left = Math.floor((box - made.width) / 2), top = Math.floor((box / 2 - made.height) / 2);
   const channels = [1, 3, 5].map((i) => parseInt(color.slice(i, i + 2), 16)).join(" ");
@@ -77,7 +78,7 @@ export function PixelName({ value, sample, color, onChange }: { value: string; s
           <button type="button" className="btn btn-ghost" onClick={save}><Download /> {p.save}</button>
         </div>
       </div>
-      <div ref={stage} className="name-stage" style={{ "--color-primary": channels } as CSSProperties} role="img" aria-label={`${p.title}: ${text}`}>
+      <div ref={stage} className="name-stage" style={{ "--color-primary": channels } as CSSProperties} role="img" aria-label={`${p.title}: ${own ? text : sample}`}>
         <svg key={`${text} ${round}`} className={`pixels ${on ? "is-on" : ""}`} viewBox={`0 0 ${box} ${box / 2}`} style={{ "--time": `${Math.min(4, 0.8 + dots.length * 0.013).toFixed(2)}s` } as CSSProperties}>
           <defs><pattern id="name-dots" width="1" height="1" patternUnits="userSpaceOnUse"><path d="M.14.05h.72a.09.09 0 0 1 .09.09v.72a.09.09 0 0 1-.09.09H.14a.09.09 0 0 1-.09-.09V.14A.09.09 0 0 1 .14.05z" fill="#121724" /></pattern></defs>
           <path d={`M0 0h${box}v${box / 2}H0z`} fill="url(#name-dots)" />

@@ -32,7 +32,7 @@ export const de: Dict = {
     title: "Drei weitere Projekte",
     desc: "Fahr mit der Maus über ein Bild und sieh den Code darunter.",
     descTouch: "Ein Bild bewegt sich, sobald es in der Mitte deines Bildschirms ist.",
-    more: "Mehr zum Projekt",
+    more: "Mehr dazu",
     live: "Website öffnen",
     code: "Code",
     zoom: "Bild vergrößern",

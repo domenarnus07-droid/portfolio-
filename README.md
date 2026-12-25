@@ -28,7 +28,7 @@ Zgrajeno z **Next.js (App Router)**, **TypeScript** in **Tailwind CSS**. Animaci
 - Slovenščina na `/`, angleščina na `/en`, hrvaščina na `/hr`, nemščina na `/de` (`lib/langs.ts`, `lib/seo.ts`); temni in svetli način
 - Zamisel iz "Sestavi si stran" kot povezava za stranko (`lib/idea.ts`)
 - Poročilo PDF iz "Preveri svojo stran", narejeno v brskalniku brez knjižnice (`lib/report/`); gumb je zaenkrat zakomentiran v `components/SiteCheck.tsx`
-- Vizitka v terminalu: `curl -L <naslov strani>` (`app/vizitka`, preusmeritev v `next.config.js`)
+- Vizitka v terminalu: `curl -L <naslov strani>`, v Windows `curl.exe -L` (`app/vizitka`, preusmeritev v `next.config.js`)
 - Spoštuje nastavitev za omejeno gibanje in deluje na telefonu
 - SEO: opisi, sitemap, strukturirani podatki, slike za deljenje
 

@@ -6,7 +6,7 @@
 // Prvi ukaz se enkrat natipka sam, razen če je obiskovalec hitrejši.
 // Za novo leto (31. 12. in 1. 1.) je to "git tag 2027" z voščilom.
 import dynamic from "next/dynamic";
-import { useEffect, useRef, useState, type FormEvent, type KeyboardEvent, type ReactNode } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore, type FormEvent, type KeyboardEvent, type ReactNode } from "react";
 import { projects, skillGroups } from "@/data/projects";
 import { siteConfig } from "@/lib/siteConfig";
 import { useI18n } from "@/lib/i18n";
@@ -181,7 +181,9 @@ export function Terminal() {
   }
 
   // Isti naslov v pravem terminalu izpiše vizitko (app/vizitka).
-  const command = `curl -L ${new URL(siteConfig.url).host}${lang === "sl" ? "" : `/${lang}`}`;
+  // V Windows PowerShell je "curl" ime drugega ukaza, pravi je curl.exe.
+  const curl = useSyncExternalStore(() => () => {}, () => (/Windows/.test(navigator.userAgent) ? "curl.exe" : "curl"), () => "curl");
+  const command = `${curl} -L ${new URL(siteConfig.url).host}${lang === "sl" ? "" : `/${lang}`}`;
   const copy = () => navigator.clipboard.writeText(command).then(() => setCopied(true), () => {});
   useEffect(() => {
     if (!copied) return;
