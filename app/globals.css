@@ -561,7 +561,7 @@ html:not(.dark) .logo-2 { fill: color-mix(in srgb, rgb(var(--color-primary)) 80%
 .builder-name { @apply mt-12 border-t border-border pt-10; }
 .name-view { @apply flex min-w-0 flex-col overflow-hidden rounded-lg border border-border bg-surface; }
 .name-view .panel-bar { @apply items-center; }
-.name-view .panel-bar button { @apply inline-flex min-h-8 items-center gap-1.5 text-muted; transition: color 0.2s; }
+.name-view .panel-bar button { @apply inline-flex min-h-8 min-w-6 items-center gap-1.5 text-muted; transition: color 0.2s; }
 .name-view .panel-bar svg { @apply h-3.5 w-3.5; }
 .name-stage { @apply relative; aspect-ratio: 3; cursor: crosshair; touch-action: pan-y; user-select: none; background: radial-gradient(60% 90% at 50% 50%, color-mix(in srgb, var(--strong) 26%, transparent), transparent) #0b0e16; }
 .name-stage > svg { @apply absolute inset-0 h-full w-full; overflow: hidden; }

@@ -3,19 +3,29 @@
 // predogledov, ki jih obiskovalec morda nikoli ne bo videl.
 import { useEffect, useState, type RefObject } from "react";
 
-const waiting = new WeakMap<Element, () => void>();
+const waiting = new Map<Element, () => void>();
 let observer: IntersectionObserver | null = null;
 
-// Element mora imeti svoj prostor na strani, sicer ga opazovalec ne zazna.
-export function whenNear(el: Element, run: () => void) {
-  observer ??= new IntersectionObserver((entries) => entries.forEach((e) => {
+function watch(margin: string) {
+  observer?.disconnect();
+  observer = new IntersectionObserver((entries) => entries.forEach((e) => {
     if (!e.isIntersecting) return;
     observer!.unobserve(e.target);
     waiting.get(e.target)?.();
     waiting.delete(e.target);
-  }), { rootMargin: "500px 200px" });
+  }), { rootMargin: margin });
+  waiting.forEach((_, el) => observer!.observe(el));
+}
+
+// Element mora imeti svoj prostor na strani, sicer ga opazovalec ne zazna.
+// Dokler obiskovalec ne začne drseti, šteje samo zaslon, potem pa pogleda še naprej.
+export function whenNear(el: Element, run: () => void) {
   waiting.set(el, run);
-  observer.observe(el);
+  if (observer) observer.observe(el);
+  else {
+    watch("0px");
+    addEventListener("scroll", () => watch("800px 200px"), { once: true, passive: true });
+  }
   return () => {
     observer!.unobserve(el);
     waiting.delete(el);

@@ -144,7 +144,7 @@ export function PixelName({ value, sample, color, swatches, onChange }: Props) {
         <div className="panel-bar">
           <span className="truncate">{file("svg")}</span>
           <span className="flex shrink-0 gap-5">
-            {Object.keys(own).length > 0 && <button type="button" onClick={() => setOwn({})}><Close /> {p.clear}</button>}
+            {Object.keys(own).length > 0 && <button type="button" aria-label={p.clear} title={p.clear} onClick={() => setOwn({})}><Close /> <span className="max-sm:hidden">{p.clear}</span></button>}
             <button type="button" onClick={() => { setOn(true); setText(wanted); setRound((r) => r + 1); }}><Pen /> {p.again}</button>
           </span>
         </div>
