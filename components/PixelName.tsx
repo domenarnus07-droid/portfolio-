@@ -59,6 +59,7 @@ export function PixelName({ value, sample, color, swatches, onChange }: Props) {
     return { x, y, tone: 1 };
   });
 
+  const time = `${Math.min(4, 0.8 + written.length * 0.013).toFixed(2)}s`;
   const [strong, light] = COLORS[color];
   const colors = inks(COLORS[color]);
   const at = shapeAt[shape];
@@ -153,9 +154,12 @@ export function PixelName({ value, sample, color, swatches, onChange }: Props) {
             <defs><pattern id="name-dots" width="1" height="1" patternUnits="userSpaceOnUse"><path d={at(0, 0)} /></pattern></defs>
             <path d={`M0 0h${width}v${height}H0z`} fill="url(#name-dots)" />
           </svg>
-          <svg key={`${text} ${round}`} className={`pixels ${on ? "is-on" : ""}`} viewBox={`0 0 ${width} ${height}`} style={{ "--time": `${Math.min(4, 0.8 + written.length * 0.013).toFixed(2)}s` } as CSSProperties}>
+          {/* Sij je svoja plast, da ga brskalnik med risanjem in drsenjem ne računa znova. */}
+          <svg key={`glow ${text} ${round}`} className={`name-glow ${on ? "is-on" : ""}`} viewBox={`0 0 ${width} ${height}`} style={{ "--time": time } as CSSProperties}>
+            <path d={[...merged, ...added].map((d) => at(d.x, d.y)).join("")} />
+          </svg>
+          <svg key={`${text} ${round}`} className={`pixels ${on ? "is-on" : ""}`} viewBox={`0 0 ${width} ${height}`} style={{ "--time": time } as CSSProperties}>
             <defs><linearGradient id="name-ink" gradientUnits="userSpaceOnUse" x1="0" y1={top} x2="0" y2={top + made.height}>{colors.map((c, i) => <stop key={i} offset={i / 2} stopColor={c} />)}</linearGradient></defs>
-            <path className="name-glow" d={[...merged, ...added].map((d) => at(d.x, d.y)).join("")} />
             <PixelPen dots={written} shape={at} />
             {Object.keys(own).filter((k) => !own[k]).map((k) => {
               const [x, y] = k.split(" ").map(Number);

@@ -34,7 +34,11 @@ export function SiteBuilder() {
   const [design, setDesign] = useState(START);
   const [made, setMade] = useState(""); // ime s povezave, po kateri je obiskovalec prišel
   const [shared, setShared] = useState<"" | "shared" | "inBar">("");
-  const set = (change: Partial<Design>) => setDesign((d) => ({ ...d, ...change }));
+  const [picked, setPicked] = useState(false); // predogled se giblje šele, ko obiskovalec zamenja dejavnost
+  const set = (change: Partial<Design>) => {
+    if (change.kind) setPicked(true);
+    setDesign((d) => ({ ...d, ...change }));
+  };
   const name = design.name.trim() || b.sample;
   const dark = design.tone === "dark";
   const accent = COLORS[design.color][dark ? 1 : 0];
@@ -125,7 +129,7 @@ export function SiteBuilder() {
           <p className="text-sm text-muted lg:hidden">{b.note}</p>
         </div>
 
-        <div ref={view} className="builder-view" style={{ "--accent": accent, "--strong": COLORS[design.color][0], "--glow": COLORS[design.color][1] } as CSSProperties}>
+        <div ref={view} className={`builder-view ${picked ? "is-picked" : ""}`} style={{ "--accent": accent, "--strong": COLORS[design.color][0], "--glow": COLORS[design.color][1] } as CSSProperties}>
           <div className="builder-stage" role="group" aria-label={`${b.preview}: ${name}`}>
             <MockWindow address={address(name, b.end)} label={b.stretch}>{mock}</MockWindow>
             <div className="builder-phone">{mock}</div>

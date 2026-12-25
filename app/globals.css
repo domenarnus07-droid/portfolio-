@@ -565,9 +565,11 @@ html:not(.dark) .logo-2 { fill: color-mix(in srgb, rgb(var(--color-primary)) 80%
 .name-view .panel-bar svg { @apply h-3.5 w-3.5; }
 .name-stage { @apply relative; aspect-ratio: 3; cursor: crosshair; touch-action: pan-y; user-select: none; background: radial-gradient(60% 90% at 50% 50%, color-mix(in srgb, var(--strong) 26%, transparent), transparent) #0b0e16; }
 .name-stage > svg { @apply absolute inset-0 h-full w-full; overflow: hidden; }
-.name-grid { fill: #1a2233; mask-image: radial-gradient(70% 90% at 50% 50%, #000 30%, transparent); }
+.name-grid { fill: #1a2233; }
+.name-stage::before { content: ""; @apply pointer-events-none absolute inset-0 z-[1]; background: radial-gradient(70% 90% at 50% 50%, transparent 30%, #0b0e16); }
+.name-stage > .pixels { @apply z-[1]; }
 .name-stage .dots, .name-own { fill: url(#name-ink); }
-.name-glow { fill: var(--accent); filter: blur(0.9px); opacity: 0.4; }
+.name-stage > .name-glow { @apply z-[1]; --start: 0.15s; fill: var(--accent); filter: blur(clamp(6px, 1vw, 16px)); opacity: 0.4; will-change: opacity; }
 .name-off { fill: #1a2233; }
 .name-stage .pen { fill: #e8edf6; }
 .name-stage .pen circle { fill: var(--accent); }
@@ -590,10 +592,13 @@ html:not(.dark) .logo-2 { fill: color-mix(in srgb, rgb(var(--color-primary)) 80%
 @media (min-width: 1024px) { .builder { grid-template-columns: minmax(18rem, 21rem) minmax(0, 1fr); gap: 2vw; } .builder-form { @apply justify-between; } }
 @media (hover: hover) { .name-view .panel-bar button:hover { @apply text-fg; } }
 @media (prefers-reduced-motion: no-preference) {
-  .js .pixels:not(.is-on) .name-glow { opacity: 0; }
-  .is-on .name-glow { animation: dot 0.8s ease-out calc(var(--start) + var(--time)) backwards; }
+  .js .name-glow:not(.is-on) { opacity: 0; }
+  .name-stage .is-on .dots > * { animation-name: ink; }
+  .name-glow.is-on { animation: dot 0.8s ease-out calc(var(--start) + var(--time)) backwards; }
   .name-own path { transform-box: fill-box; transform-origin: center; animation: own-dot 0.2s var(--ease); }
 }
+/* fill-opacity: vse pike ostanejo v eni sliki, z "opacity" bi vsaka dobila svojo plast. */
+@keyframes ink { from { fill-opacity: 0; } }
 @keyframes own-dot { from { opacity: 0; transform: scale(0.4); } }
 .builder-kinds { @apply grid grid-cols-2 gap-2; }
 .builder-kinds button { @apply flex min-h-12 items-center gap-2.5 rounded-md border border-border bg-surface px-3.5 text-left text-sm font-medium; transition: border-color 0.2s, background-color 0.2s, box-shadow 0.2s; }
@@ -761,16 +766,16 @@ html:not(.dark) .logo-2 { fill: color-mix(in srgb, rgb(var(--color-primary)) 80%
   .mock-thumb { width: 17cqw; }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .mock-head { animation: mock-in 0.35s var(--ease); }
-  .mock-art svg { animation: mock-art 0.5s var(--ease); }
+  .is-picked .mock-head { animation: mock-in 0.35s var(--ease); }
+  .is-picked .mock-art svg { animation: mock-art 0.5s var(--ease); }
   /* Prizor se sestavi: stena je tam, predmeti pridejo drug za drugim. */
-  .mock-art svg > :nth-child(n + 3) { animation: mock-rise 0.45s var(--ease) backwards; }
-  .mock-art svg > :nth-child(6n + 4) { animation-delay: 60ms; }
-  .mock-art svg > :nth-child(6n + 5) { animation-delay: 110ms; }
-  .mock-art svg > :nth-child(6n + 6) { animation-delay: 160ms; }
-  .mock-art svg > :nth-child(6n + 7) { animation-delay: 210ms; }
-  .mock-art svg > :nth-child(6n + 8) { animation-delay: 260ms; }
-  .mock-thumb svg { animation: mock-in 0.4s var(--ease); }
+  .is-picked .mock-art svg > :nth-child(n + 3) { animation: mock-rise 0.45s var(--ease) backwards; }
+  .is-picked .mock-art svg > :nth-child(6n + 4) { animation-delay: 60ms; }
+  .is-picked .mock-art svg > :nth-child(6n + 5) { animation-delay: 110ms; }
+  .is-picked .mock-art svg > :nth-child(6n + 6) { animation-delay: 160ms; }
+  .is-picked .mock-art svg > :nth-child(6n + 7) { animation-delay: 210ms; }
+  .is-picked .mock-art svg > :nth-child(6n + 8) { animation-delay: 260ms; }
+  .is-picked .mock-thumb svg { animation: mock-in 0.4s var(--ease); }
 }
 @keyframes mock-in { from { opacity: 0; transform: translateY(8%); } }
 @keyframes mock-rise { from { opacity: 0; transform: translateY(14px); } }

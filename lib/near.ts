@@ -4,15 +4,24 @@
 import { useEffect, useState, type RefObject } from "react";
 
 const waiting = new Map<Element, () => void>();
+const queue: (() => void)[] = [];
 let observer: IntersectionObserver | null = null;
+
+// Ena stvar na sličico, da drsenje ostane gladko.
+function next() {
+  queue[0]();
+  queue.shift();
+  if (queue.length) requestAnimationFrame(next);
+}
 
 function watch(margin: string) {
   observer?.disconnect();
   observer = new IntersectionObserver((entries) => entries.forEach((e) => {
     if (!e.isIntersecting) return;
     observer!.unobserve(e.target);
-    waiting.get(e.target)?.();
+    const run = waiting.get(e.target);
     waiting.delete(e.target);
+    if (run && queue.push(run) === 1) requestAnimationFrame(next);
   }), { rootMargin: margin });
   waiting.forEach((_, el) => observer!.observe(el));
 }
@@ -24,7 +33,7 @@ export function whenNear(el: Element, run: () => void) {
   if (observer) observer.observe(el);
   else {
     watch("0px");
-    addEventListener("scroll", () => watch("800px 200px"), { once: true, passive: true });
+    addEventListener("scroll", () => watch("1200px 200px"), { once: true, passive: true });
   }
   return () => {
     observer!.unobserve(el);
