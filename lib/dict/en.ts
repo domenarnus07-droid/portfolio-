@@ -223,7 +223,7 @@ export const en: Dict = {
         { value: "3", label: "kinds of QR code content" },
         { value: "2", label: "export formats: PDF and PNG" },
       ],
-      captions: ["Choosing a tool", "Preparing cards for print"],
+      captions: ["A QR code that starts a call", "Preparing cards for print"],
     },
     studyos: {
       short: "A workspace for students: notes, timetable, tasks, exams and flashcards in one app.",

@@ -67,7 +67,7 @@ export const projects: Project[] = [
     wide: img("qr-generator", "izkaznice"),
     phone: img("qr-generator", "telefon"),
     long: { src: img("qr-generator", "dolga"), w: 1000, h: 1301 },
-    gallery: ["orodja", "izkaznice"].map((n) => img("qr-generator", n)),
+    gallery: ["klic", "izkaznice"].map((n) => img("qr-generator", n)),
   },
 ];
 

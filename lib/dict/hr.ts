@@ -223,7 +223,7 @@ export const hr: Dict = {
         { value: "3", label: "vrste sadržaja QR koda" },
         { value: "2", label: "formata za izvoz: PDF i PNG" },
       ],
-      captions: ["Odabir alata", "Priprema iskaznica za tisak"],
+      captions: ["QR kod za poziv", "Priprema iskaznica za tisak"],
     },
     studyos: {
       short: "Radni prostor za studente: bilješke, raspored, zadaci, ispiti i kartice za učenje u jednoj aplikaciji.",

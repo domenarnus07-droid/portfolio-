@@ -55,20 +55,21 @@ export const xray: Record<ProjectId, string[]> = {
 }`,
   ],
   "qr-generator": [
-    `.brand {
+    `.glava {
   display: flex;
-  flex-direction: column;
   align-items: center;
-  gap: 8px;
+  justify-content: space-between;
+  height: 56px;
 }`,
-    `#qrcode {
-  background: #ffffff;
-  padding: 14px;
-  border-radius: 12px;
-  line-height: 0;
-}`,
-    `@media (max-width: 860px) {
-  .sheet-wrap { zoom: 0.62; }
+    `function mreza(besedilo) {
+  const q = qrcode(0, "H");
+  q.addData(besedilo);
+  q.make();
+  const n = q.getModuleCount();`,
+    `.tablica {
+  position: absolute;
+  left: 33.75%; top: 6%;
+  width: 32.5%; height: 88%;
 }`,
   ],
 };
