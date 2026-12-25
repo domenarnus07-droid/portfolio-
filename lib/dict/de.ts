@@ -223,7 +223,7 @@ export const de: Dict = {
         { value: "3", label: "Arten von QR-Code-Inhalten" },
         { value: "2", label: "Exportformate: PDF und PNG" },
       ],
-      captions: ["Auswahl des Werkzeugs", "Ausweise für den Druck vorbereiten"],
+      captions: ["QR-Code für einen Anruf", "Ausweise für den Druck vorbereiten"],
     },
     studyos: {
       short: "Ein Arbeitsplatz für Studierende: Notizen, Stundenplan, Aufgaben, Prüfungen und Karteikarten in einer App.",

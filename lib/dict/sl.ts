@@ -222,7 +222,7 @@ export const sl = {
         { value: "3", label: "vrste vsebine QR kode" },
         { value: "2", label: "obliki za izvoz: PDF in PNG" },
       ],
-      captions: ["Izbira orodja", "Priprava izkaznic za tisk"],
+      captions: ["QR koda za klic", "Priprava izkaznic za tisk"],
     },
     studyos: {
       short: "Delovni prostor za študente: zapiski, urnik, naloge, izpiti in kartice za učenje v eni aplikaciji.",
