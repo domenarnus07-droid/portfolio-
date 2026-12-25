@@ -468,7 +468,7 @@ html:not(.js) .layers-part { display: none; }
 }
 
 /* ---------- Vrstica kode v nogi (components/CodeLine.tsx) ---------- */
-.code-line { @apply flex flex-wrap gap-x-[1ch] gap-y-1 font-mono text-[0.9375rem] leading-6; }
+.code-line { @apply flex flex-wrap gap-x-[1ch] gap-y-1 font-mono text-xs leading-5; }
 .code-line code { @apply whitespace-pre; }
 .code-line-caret { @apply relative inline-block w-0; }
 .code-line-caret::before { content: ""; @apply absolute bg-primary; left: 2px; bottom: -0.2em; width: 0.6ch; height: 1.2em; }

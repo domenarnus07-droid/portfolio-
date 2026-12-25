@@ -16,7 +16,7 @@ export function Footer() {
   const year = useYear();
   return (
     <footer className="border-t border-border">
-      <div className="container-px flex flex-wrap items-center justify-between gap-x-8 gap-y-4 py-5 text-sm text-muted">
+      <div className="container-px flex flex-wrap items-center justify-between gap-x-8 gap-y-3 py-2 text-[0.8125rem] text-muted">
         <CodeLine year={year} />
         {/* Na širokem zaslonu je to že v stranskem stolpcu. */}
         <div className="order-last w-full sm:order-none sm:w-auto xl:hidden"><BuildInfo /></div>
