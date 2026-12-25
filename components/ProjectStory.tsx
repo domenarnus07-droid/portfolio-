@@ -5,6 +5,7 @@
 import dynamic from "next/dynamic";
 import { projects, type ProjectId } from "@/data/projects";
 import { useI18n } from "@/lib/i18n";
+import { pageSizes } from "@/lib/imageWidths";
 import { Img } from "./Img";
 import { BeforeAfter } from "./BeforeAfter";
 import { Gallery } from "./Gallery";
@@ -43,7 +44,7 @@ export function ProjectStory({ id }: { id: ProjectId }) {
       <p className="mt-4 text-sm text-muted">{t.projects.slow}{!p.github && ` ${t.projects.closed}`}</p>
 
       <div data-cover className="shot mt-8 lg:aspect-[21/9]" style={{ viewTransitionName: "project-cover" } as React.CSSProperties}>
-        <XRay id={id}><Img src={p.cover} alt={p.title} priority sizes="92vw" /></XRay>
+        <XRay id={id}><Img src={p.cover} alt={p.title} priority sizes={pageSizes} /></XRay>
       </div>
 
       {id === "qr-generator" && <QrMaker />}

@@ -9,6 +9,7 @@ import { layers, type Look, type Part } from "@/data/layers";
 import type { ProjectId } from "@/data/projects";
 import { xray } from "@/data/xray";
 import { useI18n } from "@/lib/i18n";
+import { pageSizes } from "@/lib/imageWidths";
 import { useNear } from "@/lib/near";
 import { tokens } from "@/lib/tokens";
 import { useSeen } from "@/lib/useSeen";
@@ -66,7 +67,6 @@ const Planes = memo(function Planes({ id, cover, title }: { id: ProjectId; cover
   const { t } = useI18n();
   const clip = useId();
   const look = layers[id];
-  const sizes = "92vw"; // ista datoteka kot na vrhu strani, zato ni novega prenosa
   return (
     <>
       <div className="layer" data-layer="code">
@@ -84,12 +84,13 @@ const Planes = memo(function Planes({ id, cover, title }: { id: ProjectId; cover
             {look.parts.map(([, x, y, w, h], i) => <rect key={i} x={x / 100} y={y / 100} width={w / 100} height={h / 100} rx=".006" ry=".0096" />)}
           </clipPath>
         </svg>
-        {/* Izrezani deli lebdijo nad obliko, cel posnetek pred njimi se ob odpiranju umakne. */}
-        <div className="layer-face layer-cut" style={{ clipPath: `url(#${clip})` }}><Img src={cover} alt="" now sizes={sizes} /></div>
+        {/* Sliki sta ista datoteka kot na vrhu strani, zato ni novega prenosa.
+            Izrezani deli lebdijo nad obliko, cel posnetek pred njimi se ob odpiranju umakne. */}
+        <div className="layer-face layer-cut" style={{ clipPath: `url(#${clip})` }}><Img src={cover} alt="" now sizes={pageSizes} /></div>
         <svg viewBox="0 0 160 100" className="absolute inset-0 h-full w-full" aria-hidden="true">
           {look.parts.map(([, x, y, w, h], i) => <rect key={i} x={x * 1.6} y={y} width={w * 1.6} height={h} rx=".96" fill="none" stroke={look.ink} strokeOpacity=".32" strokeWidth=".22" />)}
         </svg>
-        <div className="layer-face" data-whole><Img src={cover} alt={title} now sizes={sizes} /></div>
+        <div className="layer-face" data-whole><Img src={cover} alt={title} now sizes={pageSizes} /></div>
       </div>
     </>
   );
@@ -107,8 +108,7 @@ export function Layers({ id, cover, title }: { id: ProjectId; cover: string; tit
   function place(p: number) {
     const el = stack.current;
     if (!el) return;
-    const shift = `${(-1.7 * p).toFixed(3)}cqw`; // bližnja plast je zaradi perspektive večja
-    el.style.transform = `translate(${shift}, ${shift}) perspective(240cqw) rotateX(${(TURN.x * p).toFixed(2)}deg) rotateY(${(TURN.y * p).toFixed(2)}deg) scale3d(${Array(3).fill((1 - SHRINK * p).toFixed(4)).join()})`;
+    el.style.transform = `translateX(${(-1.7 * p).toFixed(3)}cqw) perspective(240cqw) rotateX(${(TURN.x * p).toFixed(2)}deg) rotateY(${(TURN.y * p).toFixed(2)}deg) scale3d(${Array(3).fill((1 - SHRINK * p).toFixed(4)).join()})`;
     el.querySelectorAll<HTMLElement>("[data-layer]").forEach((plane, i) => {
       plane.style.transform = `translateZ(${((i - 1) * (GAP * p + 0.05)).toFixed(3)}cqw)`;
       (plane.firstElementChild as HTMLElement).style.opacity = String(part(p, 0.45, 0.8));
