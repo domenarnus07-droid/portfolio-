@@ -2,14 +2,14 @@
 
 Osebna developer portfolio stran (vizitka) z predstavitvijo projektov.
 
-Zgrajeno z **Next.js (App Router)**, **TypeScript** in **Tailwind CSS**. Animacije so v CSS, brez dodatne knjižnice. Pisavi **Mona Sans** in **IBM Plex Mono** sta skrajšani na znake, ki jih stran rabi (`app/fonts`, licenca OFL). Slike gredo skozi `components/Img.tsx`, okras se naloži po prikazu (`components/AfterLoad.tsx`). Kontaktni obrazec pošilja e-pošto prek **Resend**.
+Zgrajeno z **Next.js (App Router)**, **TypeScript** in **Tailwind CSS**. Animacije so v CSS, brez dodatne knjižnice. Pisavi **Mona Sans** in **IBM Plex Mono** sta skrajšani na znake, ki jih stran rabi (`app/fonts`, licenca OFL). Slike gredo skozi `components/Img.tsx` in se prenesejo šele v bližini zaslona (`lib/near.ts`), okras se naloži po prikazu (`components/AfterLoad.tsx`). Kontaktni obrazec pošilja e-pošto prek **Resend**.
 
 ## Funkcije
 - Računalnik in telefon na vrhu, na katerih se menjajo posnetki pravih projektov
 - Elektro Novateh kot glavni projekt z drsnikom prej/zdaj
 - Stran za vsak projekt (`/projekti/<id>`): izhodišče, izziv, rešitev, posnetki
 - Navigacija kot drevo datotek, terminal
-- Črke iz pik (`lib/pixels.ts`) riše pisalo: logotip, podpis v nogi in ime podjetja; ob prehodu med stranmi se logotip razleti (`lib/logoFly.ts`)
+- Črke iz pik (`lib/pixels.ts`) riše pisalo: logotip in ime podjetja, ki ga obiskovalec preoblikuje, dopolni in shrani (`components/PixelName.tsx`, `lib/nameArt.ts`); ročni podpis v nogi je v `lib/signature.ts`; ob prehodu med stranmi se logotip razleti (`lib/logoFly.ts`)
 - Brez povezave se odpre igra s kačo (`app/sw.js`, `/brez-povezave`)
 - Obrazec sprejme do 3 priponke (`lib/files.ts`) in predlog termina za klic; ure, dnevi in trajanje so v `lib/call.ts`
 - Vizitka za tisk in podpis za e-pošto: `node scripts/card.js <naslov strani> <mapa>`

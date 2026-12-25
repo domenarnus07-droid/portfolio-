@@ -172,14 +172,20 @@
 html:not(.dark) .logo-2 { fill: color-mix(in srgb, rgb(var(--color-primary)) 80%, #0b0e16); }
 /* Pisalo riše logotip, podpis in ime podjetja: pika se prižge, ko gre konica čeznjo (--at v components/PixelPen.tsx). */
 .pixels { overflow: visible; --start: 0.15s; }
-.pixels rect { transform-box: fill-box; transform-origin: center; }
+.dots > * { transform-box: fill-box; transform-origin: center; }
 .pen { opacity: 0; offset-rotate: 0deg; fill: rgb(var(--color-fg)); }
 .pen circle { fill: rgb(var(--color-primary)); }
+.signature { @apply inline-block shrink-0; --start: 0.2s; --time: 2.8s; }
+.signature svg { @apply block overflow-visible; width: 7.75rem; aspect-ratio: 214.4 / 41.9; }
+.signature svg > path { fill: none; stroke: rgb(var(--color-fg)); stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
 .logo { --start: 0.2s; --time: 1.7s; }
 @media (prefers-reduced-motion: no-preference) {
-  .js .pixels:not(.is-on) rect { opacity: 0; }
-  .is-on rect { animation: dot 0.16s ease-out calc(var(--start) + var(--at) * var(--time)) backwards; }
-  .is-on .pen { animation: pen var(--time) linear var(--start) both, pen-off 0.25s ease-out calc(var(--start) + var(--time)) forwards; }
+  .js .pixels:not(.is-on) .dots > * { opacity: 0; }
+  .is-on .dots > * { animation: dot 0.16s ease-out calc(var(--start) + var(--at) * var(--time)) backwards; }
+  .js .signature:not(.is-on) path { opacity: 0; }
+  .signature.is-on svg > path { stroke-dasharray: 1 2; animation: sign calc(var(--part) * var(--time)) linear calc(var(--start) + var(--at) * var(--time)) backwards; }
+  .signature.is-on .pen { animation: pen calc(var(--part) * var(--time)) linear calc(var(--start) + var(--at) * var(--time)); }
+  .pixels.is-on .pen { animation: pen var(--time) linear var(--start) both, pen-off 0.25s ease-out calc(var(--start) + var(--time)) forwards; }
   /* Pisalo počaka, da se stran naloži (najdlje 2 s, app/shell.tsx), sicer bi se zatikalo. */
   .pen-waits .logo :is(rect, .pen) { animation-play-state: paused; }
   /* Prehod med stranmi (lib/logoFly.ts). "dot" ostane na seznamu, da se risanje ne začne znova. */
@@ -190,6 +196,7 @@ html:not(.dark) .logo-2 { fill: color-mix(in srgb, rgb(var(--color-primary)) 80%
 @keyframes dot-out { to { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(0.5); } }
 @keyframes dot-in { from { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(0.5); } }
 @keyframes pen { from { opacity: 1; offset-distance: 0%; } to { opacity: 1; offset-distance: 100%; } }
+@keyframes sign { from { opacity: 0; stroke-dashoffset: 1; } 1% { opacity: 1; } to { stroke-dashoffset: 0; } }
 @keyframes pen-off { from { opacity: 1; } to { opacity: 0; } }
 .side { display: none; }
 @media (min-width: 1280px) {
@@ -345,11 +352,13 @@ html:not(.dark) .logo-2 { fill: color-mix(in srgb, rgb(var(--color-primary)) 80%
 .tile-screen { @apply rounded-lg; aspect-ratio: 16 / 10; }
 .tile-phone { border-radius: clamp(8px, 1.3vw, 18px); }
 .tile-screen { z-index: 1; }
+.tile-screen picture { @apply absolute inset-0; }
 @media (prefers-reduced-motion: no-preference) {
   .js .tile-phone { transform: translateX(calc(-100% - clamp(0.625rem, 1.4vw, 1.5rem))); transition: transform 1.1s var(--ease) 0.15s, border-color 0.25s; }
   .js .tile-phone.is-out { transform: none; }
 }
 .tile-shots:hover > span { @apply border-primary/60; }
+.js .img-wait { content-visibility: hidden; }
 .img-fill { @apply absolute inset-0 h-full w-full; }
 .tile-shots img { object-fit: cover; object-position: top; }
 @media (min-width: 1024px) { .tile { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 4vw; } }
@@ -550,11 +559,42 @@ html:not(.dark) .logo-2 { fill: color-mix(in srgb, rgb(var(--color-primary)) 80%
 .builder-form { @apply flex flex-col gap-5; }
 /* Ime v pikah: polje temnih pik kot na vizitki, črke so tiste, ki svetijo. */
 .builder-name { @apply mt-12 border-t border-border pt-10; }
-.name-stage { @apply relative overflow-hidden rounded-lg border border-border; background: #0b0e16; }
-.name-stage svg { @apply block w-full; overflow: hidden; }
+.name-view { @apply flex min-w-0 flex-col overflow-hidden rounded-lg border border-border bg-surface; }
+.name-view .panel-bar { @apply items-center; }
+.name-view .panel-bar button { @apply inline-flex min-h-8 items-center gap-1.5 text-muted; transition: color 0.2s; }
+.name-view .panel-bar svg { @apply h-3.5 w-3.5; }
+.name-stage { @apply relative; aspect-ratio: 3; cursor: crosshair; touch-action: pan-y; user-select: none; background: radial-gradient(60% 90% at 50% 50%, color-mix(in srgb, var(--strong) 26%, transparent), transparent) #0b0e16; }
+.name-stage > svg { @apply absolute inset-0 h-full w-full; overflow: hidden; }
+.name-grid { fill: #1a2233; mask-image: radial-gradient(70% 90% at 50% 50%, #000 30%, transparent); }
+.name-stage .dots, .name-own { fill: url(#name-ink); }
+.name-glow { fill: var(--accent); filter: blur(0.9px); opacity: 0.4; }
+.name-off { fill: #1a2233; }
 .name-stage .pen { fill: #e8edf6; }
-html .name-stage .logo-2.logo-2 { fill: color-mix(in srgb, rgb(var(--color-primary)) 74%, #0b0e16); }
-@media (min-width: 1024px) { .builder-name { align-items: center; } .builder { grid-template-columns: minmax(18rem, 21rem) minmax(0, 1fr); gap: 2vw; } .builder-form { @apply justify-between; } }
+.name-stage .pen circle { fill: var(--accent); }
+.name-uses { @apply grid flex-1 grid-cols-3 border-t border-border; min-height: clamp(5.5rem, 11vw, 9.5rem); }
+.name-uses > div { @apply flex min-w-0 items-center justify-center overflow-hidden p-3 sm:p-5; }
+.name-uses > div + div { @apply border-l border-border; }
+.name-uses svg { @apply block; }
+.use-card > div { @apply flex w-full max-w-[10.5rem] flex-col justify-end rounded-sm bg-white; aspect-ratio: 85 / 52; padding: 9%; box-shadow: 0 10px 24px -10px rgb(0 0 0 / 0.5); }
+.use-card svg { @apply mb-auto; max-width: 100%; max-height: 52%; align-self: flex-start; }
+.use-card i { @apply mt-1 block h-[3px] w-1/2 rounded-full; background: #d5dae3; }
+.use-card i + i { @apply w-1/3; }
+.name-uses .use-tab { @apply flex-col items-stretch justify-end p-0 pl-3 pt-3 sm:p-0 sm:pl-6 sm:pt-6; }
+.use-tab > div { @apply flex h-9 w-4/5 items-center gap-2 rounded-t-lg border border-b-0 border-border bg-bg px-2.5 text-xs; }
+.use-tab span { @apply flex h-5 w-5 shrink-0 items-center justify-center rounded; background: #0b0e16; }
+.use-tab span svg { width: 74%; }
+.use-tab b { @apply truncate font-medium; }
+.use-tab p { @apply flex-1 rounded-tl border border-b-0 border-r-0 border-border bg-bg; max-height: 3.5rem; }
+.use-app > div { @apply flex aspect-square items-center justify-center; width: min(4.75rem, 80%); border-radius: 24%; background: linear-gradient(160deg, var(--accent), var(--strong) 75%); box-shadow: 0 10px 24px -10px rgb(0 0 0 / 0.5); }
+.use-app svg { width: 62%; max-height: 60%; }
+@media (min-width: 1024px) { .builder { grid-template-columns: minmax(18rem, 21rem) minmax(0, 1fr); gap: 2vw; } .builder-form { @apply justify-between; } }
+@media (hover: hover) { .name-view .panel-bar button:hover { @apply text-fg; } }
+@media (prefers-reduced-motion: no-preference) {
+  .js .pixels:not(.is-on) .name-glow { opacity: 0; }
+  .is-on .name-glow { animation: dot 0.8s ease-out calc(var(--start) + var(--time)) backwards; }
+  .name-own path { transform-box: fill-box; transform-origin: center; animation: own-dot 0.2s var(--ease); }
+}
+@keyframes own-dot { from { opacity: 0; transform: scale(0.4); } }
 .builder-kinds { @apply grid grid-cols-2 gap-2; }
 .builder-kinds button { @apply flex min-h-12 items-center gap-2.5 rounded-md border border-border bg-surface px-3.5 text-left text-sm font-medium; transition: border-color 0.2s, background-color 0.2s, box-shadow 0.2s; }
 .builder-kinds svg { @apply shrink-0 text-muted; transition: color 0.2s; }

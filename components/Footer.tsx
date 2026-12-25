@@ -17,7 +17,7 @@ export function Footer() {
   return (
     <footer className="border-t border-border">
       <div className="container-px flex flex-wrap items-center justify-between gap-x-8 gap-y-4 py-5 text-sm text-muted">
-        <p className="flex flex-wrap items-end gap-x-3 gap-y-2">© {year} <Signature /> {t.footer.rights}</p>
+        <p className="flex flex-wrap items-center gap-x-3 gap-y-1">© {year} <Signature /> {t.footer.rights}</p>
         {/* Na širokem zaslonu je to že v stranskem stolpcu. */}
         <div className="order-last w-full sm:order-none sm:w-auto xl:hidden"><BuildInfo /></div>
         <div className="flex items-center gap-6">

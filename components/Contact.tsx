@@ -90,9 +90,12 @@ export function Contact() {
   }
 
   // Gumbi v ponudbi in obeh orodjih izberejo storitev in dodajo svoj stavek.
-  const fromOutside = useRef(choose);
-  fromOutside.current = choose;
-  useEffect(() => onAsk(({ what, site, note }) => fromOutside.current({ ...ask.brief, what, ...(site && { site }) }, note ?? "")), [ask.brief]);
+  const fromOutside = useRef({ choose, addFiles });
+  fromOutside.current = { choose, addFiles };
+  useEffect(() => onAsk(({ what, site, note, file }) => {
+    fromOutside.current.choose({ ...ask.brief, what, ...(site && { site }) }, note ?? "");
+    if (file) void fromOutside.current.addFiles([file]);
+  }), [ask.brief]);
 
   function set(field: keyof typeof EMPTY, value: string) {
     setForm((f) => ({ ...f, [field]: value }));

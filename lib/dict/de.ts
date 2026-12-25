@@ -69,7 +69,7 @@ export const de: Dict = {
     ],
   },
   builder: {
-    pixels: { title: "Dein Name in Pixeln", desc: "Gib einen Namen ein, und der Stift, der mein Logo zeichnet, zeichnet auch deinen.", again: "Neu zeichnen", save: "PNG sichern" },
+    pixels: { title: "Dein Name in Pixeln", desc: "Gib einen Namen ein, wähle Form und Farbe. Klick ins Raster und füge dein eigenes Zeichen hinzu.", again: "Neu zeichnen", save: "Als", clear: "Mein Zeichen löschen", shape: "Form der Punkte", shapes: { square: "Quadrat", circle: "Kreis", diamond: "Raute" }, attach: "Zur Anfrage hinzufügen", note: "Im Anhang ist mein Name in Pixeln" },
     title: "Entwirf deine Website",
     desc: "Gib einen Namen ein, wähle eine Farbe und sieh, wie deine Website aussehen könnte.",
     name: "Name der Firma", end: "de", sample: "Deine Firma",

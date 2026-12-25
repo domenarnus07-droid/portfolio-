@@ -69,7 +69,7 @@ export const hr: Dict = {
     ],
   },
   builder: {
-    pixels: { title: "Tvoje ime u točkicama", desc: "Upiši ime i ista olovka koja crta moj logotip nacrtat će i tvoje.", again: "Nacrtaj opet", save: "Spremi PNG" },
+    pixels: { title: "Tvoje ime u točkicama", desc: "Upiši ime, odaberi oblik i boju. Klikni u mrežu i dodaj svoj znak.", again: "Nacrtaj opet", save: "Spremi", clear: "Obriši moj znak", shape: "Oblik točkica", shapes: { square: "Kvadrat", circle: "Krug", diamond: "Romb" }, attach: "Dodaj u upit", note: "Prilažem ime u točkicama" },
     title: "Složi svoju stranicu",
     desc: "Upiši ime, odaberi boju i pogledaj kako bi izgledala tvoja stranica.",
     name: "Ime tvrtke", end: "hr", sample: "Tvoja tvrtka",

@@ -96,7 +96,7 @@ export function trace(dots: Dot[]) {
   };
 }
 
-// Ime razlomi na vrstice, pri katerih so pike v okvirju 2 : 1 največje.
+// Ime razlomi na vrstice, pri katerih so pike v okvirju 3 : 1 največje.
 export function fit(text: string) {
   const words = text.trim().split(/\s+/).filter((w) => letters(w).length);
   let best: ReturnType<typeof draw> | null = null, size = Infinity;
@@ -104,8 +104,8 @@ export function fit(text: string) {
     const lines = words.reduce<string[]>((all, w, i) => (i && !(cuts & (1 << (i - 1))) ? [...all.slice(0, -1), `${all[all.length - 1]} ${w}`] : [...all, w]), []);
     if (!lines.length) break;
     const made = draw(lines);
-    const need = Math.max(made.width + 8, 2 * (made.height + 6));
+    const need = Math.max(Math.ceil((made.width + 6) / 3), made.height + 5);
     if (need < size) [best, size] = [made, need];
   }
-  return best && { ...best, box: size + (size % 2) };
+  return best && { ...best, box: { width: size * 3, height: size } };
 }

@@ -3,16 +3,20 @@
 
 // "Sestavi si stran": izbire na levi, predogled na računalniku in telefonu na desni.
 // Gumb odnese zamisel v kontaktni obrazec, povezava pa jo odpre pri nekom drugem.
-import { useEffect, useState, type CSSProperties, type ReactNode } from "react";
+import dynamic from "next/dynamic";
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { useI18n } from "@/lib/i18n";
 import { ideaHash, readIdea } from "@/lib/idea";
 import { COLORS, FONTS, KINDS, NAME_MAX, START, TONES, address, type Design } from "@/lib/mock";
+import { useNear } from "@/lib/near";
 import { askFor } from "@/lib/prefill";
 import { Section } from "./Section";
 import { MockWindow } from "./MockWindow";
 import { PixelName } from "./PixelName";
-import { SiteMock } from "./SiteMock";
 import { Check, Link, Moon, Sun } from "./icons";
+
+// Predogled z risbami se naloži šele, ko se razdelek približa zaslonu.
+const SiteMock = dynamic(() => import("./SiteMock").then((m) => m.SiteMock), { ssr: false });
 
 const ICONS: Record<Design["kind"], ReactNode> = {
   obrt: <><path d="m3.5 11.5 8.5-7.5 8.5 7.5" /><path d="M6 9.5V20h12V9.5" /><path d="M10 20v-5.5h4V20" /></>,
@@ -34,7 +38,8 @@ export function SiteBuilder() {
   const name = design.name.trim() || b.sample;
   const dark = design.tone === "dark";
   const accent = COLORS[design.color][dark ? 1 : 0];
-  const mock = <SiteMock design={design} text={b.kinds[design.kind]} name={name} />;
+  const view = useRef<HTMLDivElement>(null);
+  const mock = useNear(view) && <SiteMock design={design} text={b.kinds[design.kind]} name={name} />;
 
   useEffect(() => {
     const open = () => {
@@ -83,6 +88,18 @@ export function SiteBuilder() {
     </div>
   );
 
+  const swatches = (id: string) => (
+    <div role="group" aria-labelledby={id}>
+      <span id={id} className="label">{b.ask.color}</span>
+      <div className="swatches">
+        {(Object.keys(COLORS) as Design["color"][]).map((c) => (
+          <button key={c} type="button" aria-label={b.colors[c]} title={b.colors[c]} aria-pressed={design.color === c}
+            style={{ "--swatch": COLORS[c][dark ? 1 : 0], "--swatch-on": dark ? "#11151b" : "#fff" } as CSSProperties} onClick={() => set({ color: c })}><Check /></button>
+        ))}
+      </div>
+    </div>
+  );
+
   const send = () => askFor({
     what: design.kind === "trgovina" ? "trgovina" : "stran",
     note: `${b.message}: ${[name, b.kinds[design.kind].label, b.colors[design.color], b.tones[design.tone], b.fonts[design.font]].map((x, i) => (i > (lang === "de" ? 1 : 0) ? x.toLowerCase() : x)).join(", ")}.`,
@@ -98,15 +115,7 @@ export function SiteBuilder() {
               value={design.name} onChange={(e) => set({ name: e.target.value })} />
           </div>
           {choice("kind", KINDS, (v) => <>{kindIcon(v)} {b.kinds[v].label}</>, "builder-kinds")}
-          <div role="group" aria-labelledby="d-color">
-            <span id="d-color" className="label">{b.ask.color}</span>
-            <div className="swatches">
-              {(Object.keys(COLORS) as Design["color"][]).map((c) => (
-                <button key={c} type="button" aria-label={b.colors[c]} title={b.colors[c]} aria-pressed={design.color === c}
-                  style={{ "--swatch": COLORS[c][dark ? 1 : 0], "--swatch-on": dark ? "#11151b" : "#fff" } as CSSProperties} onClick={() => set({ color: c })}><Check /></button>
-              ))}
-            </div>
-          </div>
+          {swatches("d-color")}
           {choice("tone", TONES, (v) => <>{v === "dark" ? <Moon /> : <Sun />} {b.tones[v]}</>, "segment")}
           {choice("font", FONTS, (v) => <><span className={`font-sample is-${v}`} aria-hidden="true">Aa</span> {b.fonts[v]}</>, "segment")}
           <div className="builder-send">
@@ -116,7 +125,7 @@ export function SiteBuilder() {
           <p className="text-sm text-muted lg:hidden">{b.note}</p>
         </div>
 
-        <div className="builder-view" style={{ "--accent": accent, "--strong": COLORS[design.color][0], "--glow": COLORS[design.color][1] } as CSSProperties}>
+        <div ref={view} className="builder-view" style={{ "--accent": accent, "--strong": COLORS[design.color][0], "--glow": COLORS[design.color][1] } as CSSProperties}>
           <div className="builder-stage" role="group" aria-label={`${b.preview}: ${name}`}>
             <MockWindow address={address(name, b.end)} label={b.stretch}>{mock}</MockWindow>
             <div className="builder-phone">{mock}</div>
@@ -130,7 +139,7 @@ export function SiteBuilder() {
           </div>
         </div>
       </div>
-      <PixelName value={design.name} sample={b.sample} color={COLORS[design.color][1]} onChange={(name) => set({ name })} />
+      <PixelName value={design.name} sample={b.sample} color={design.color} swatches={swatches("p-color")} onChange={(name) => set({ name })} />
     </Section>
   );
 }

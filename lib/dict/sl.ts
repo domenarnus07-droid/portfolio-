@@ -68,7 +68,7 @@ export const sl = {
     ],
   },
   builder: {
-    pixels: { title: "Tvoje ime v pikah", desc: "Vpiši ime in isto pisalo, ki riše moj logotip, nariše še tvoje.", again: "Nariši znova", save: "Shrani PNG" },
+    pixels: { title: "Tvoje ime v pikah", desc: "Vpiši ime, izberi obliko in barvo. Klikni v mrežo in dodaj svoj znak.", again: "Nariši znova", save: "Shrani", clear: "Pobriši moj znak", shape: "Oblika pik", shapes: { square: "Kvadrat", circle: "Krog", diamond: "Romb" }, attach: "Dodaj k povpraševanju", note: "Prilagam ime v pikah" },
     title: "Sestavi si stran",
     desc: "Vpiši ime, izberi barvo in poglej, kako bi bila videti tvoja stran.",
     name: "Ime podjetja", end: "si", sample: "Tvoje podjetje",

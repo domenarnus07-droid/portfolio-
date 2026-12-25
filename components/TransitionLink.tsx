@@ -37,5 +37,5 @@ export function TransitionLink({ href: path, morph, onClick, ...rest }: Props) {
     go(href);
   }
 
-  return <a href={href} onClick={handle} onPointerEnter={prepare} onFocus={prepare} {...rest} />;
+  return <a href={href} draggable={false} onClick={handle} onPointerEnter={prepare} onFocus={prepare} {...rest} />;
 }
