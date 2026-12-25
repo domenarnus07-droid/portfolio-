@@ -171,7 +171,7 @@ export const de: Dict = {
   },
   changes: { title: "Letzte Änderungen", desc: "Die letzten Commits aus meinen öffentlichen GitHub-Repositorys." },
   build: { loaded: "Geladen in", weight: "Seitengröße", parts: { html: "HTML", code: "Code", font: "Schrift", image: "Bilder" } },
-  footer: { rights: "Alle Rechte vorbehalten.", source: "Code dieser Website", top: "Nach oben" },
+  footer: { author: "autor", rights: "Alle Rechte vorbehalten.", source: "Code dieser Website", top: "Nach oben" },
   privacy: {
     title: "Datenschutz", updated: "Gültig ab 24. Dezember 2026",
     intro: "Diese Website verwendet keine Cookies, keine Werbung und kein Tracking. Hier steht, was mit den Daten passiert, die du eingibst.",

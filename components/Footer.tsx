@@ -4,7 +4,7 @@
 import { useSyncExternalStore } from "react";
 import { useI18n } from "@/lib/i18n";
 import { BuildInfo } from "./BuildInfo";
-import { Signature } from "./Signature";
+import { CodeLine } from "./CodeLine";
 import { TransitionLink } from "./TransitionLink";
 import { Up } from "./icons";
 
@@ -17,7 +17,7 @@ export function Footer() {
   return (
     <footer className="border-t border-border">
       <div className="container-px flex flex-wrap items-center justify-between gap-x-8 gap-y-4 py-5 text-sm text-muted">
-        <p className="flex flex-wrap items-center gap-x-3 gap-y-2">© {year} <Signature /> {t.footer.rights}</p>
+        <CodeLine year={year} />
         {/* Na širokem zaslonu je to že v stranskem stolpcu. */}
         <div className="order-last w-full sm:order-none sm:w-auto xl:hidden"><BuildInfo /></div>
         <div className="flex items-center gap-6">

@@ -171,7 +171,7 @@ export const hr: Dict = {
   },
   changes: { title: "Zadnje promjene", desc: "Zadnji commiti iz mojih javnih repozitorija na GitHubu." },
   build: { loaded: "Učitano za", weight: "Težina", parts: { html: "HTML", code: "Kod", font: "Font", image: "Slike" } },
-  footer: { rights: "Sva prava pridržana.", source: "Kod ove stranice", top: "Na vrh" },
+  footer: { author: "autor", rights: "Sva prava pridržana.", source: "Kod ove stranice", top: "Na vrh" },
   privacy: {
     title: "Privatnost", updated: "Vrijedi od 24. prosinca 2026.",
     intro: "Stranica ne koristi kolačiće, oglase ni praćenje. Ovdje piše što se događa s podacima koje upišeš.",

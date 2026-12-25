@@ -170,7 +170,7 @@ export const sl = {
   },
   changes: { title: "Zadnje spremembe", desc: "Zadnji commiti iz mojih javnih repozitorijev na GitHubu." },
   build: { loaded: "Naloženo v", weight: "Teža strani", parts: { html: "HTML", code: "Koda", font: "Pisava", image: "Slike" } },
-  footer: { rights: "Vse pravice pridržane.", source: "Koda te strani", top: "Na vrh" },
+  footer: { author: "avtor", rights: "Vse pravice pridržane.", source: "Koda te strani", top: "Na vrh" },
   privacy: {
     title: "Zasebnost", updated: "Velja od 24. decembra 2026",
     intro: "Stran ne uporablja piškotkov, oglasov in sledenja. Tukaj piše, kaj se zgodi s podatki, ki jih vpišeš.",

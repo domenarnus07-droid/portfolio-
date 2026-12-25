@@ -9,13 +9,11 @@ const fly = (i: number) => {
   return { "--dx": `${(Math.cos(angle) * far).toFixed(1)}px`, "--dy": `${(Math.sin(angle) * far).toFixed(1)}px` };
 };
 
-export function PenTip({ path, scale = 1, style }: { path: string; scale?: number; style?: CSSProperties }) {
+function PenTip({ path }: { path: string }) {
   return (
-    <g className="pen" style={{ offsetPath: `path("${path}")`, ...style }}>
-      <g transform={scale === 1 ? undefined : `scale(${scale})`}>
-        <path d="M0 0 .5-1.5 3.9-4.9 4.9-3.9 1.5-.5Z" />
-        <circle r=".55" />
-      </g>
+    <g className="pen" style={{ offsetPath: `path("${path}")` }}>
+      <path d="M0 0 .5-1.5 3.9-4.9 4.9-3.9 1.5-.5Z" />
+      <circle r=".55" />
     </g>
   );
 }
