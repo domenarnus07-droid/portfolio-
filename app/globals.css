@@ -175,16 +175,26 @@ html:not(.dark) .logo-2 { fill: color-mix(in srgb, rgb(var(--color-primary)) 80%
 .dots > * { transform-box: fill-box; transform-origin: center; }
 .pen { opacity: 0; offset-rotate: 0deg; fill: rgb(var(--color-fg)); }
 .pen circle { fill: rgb(var(--color-primary)); }
-.signature { @apply inline-block shrink-0; --start: 0.2s; --time: 2.8s; }
-.signature svg { @apply block overflow-visible; width: 7.75rem; aspect-ratio: 214.4 / 41.9; }
-.signature svg > path { fill: none; stroke: rgb(var(--color-fg)); stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.signature { @apply inline-flex shrink-0 items-center gap-2; --start: 0.2s; --time: 3.2s; }
+.signature svg { @apply -my-1 block overflow-visible; width: 10.5rem; aspect-ratio: 494 / 82; }
+.signature b { @apply font-mono text-xl font-normal leading-none; color: var(--tok-key); }
+/* Brez JavaScripta je v znački ime z navadnimi črkami. */
+html:not(.js) .signature svg { display: none; }
+html:not(.js) .signature .sr-only { @apply not-sr-only order-1 text-fg; }
+html:not(.js) .signature b:last-child { order: 2; }
+html:not(.js) .signature b:first-of-type { order: 0; }
+.signature .ink { fill: rgb(var(--color-fg)); stroke: rgb(var(--color-fg)); stroke-width: 0.7; }
+.signature mask path { fill: none; stroke: #fff; stroke-width: 13; stroke-linecap: round; stroke-linejoin: round; }
 .logo { --start: 0.2s; --time: 1.7s; }
 @media (prefers-reduced-motion: no-preference) {
   .js .pixels:not(.is-on) .dots > * { opacity: 0; }
   .is-on .dots > * { animation: dot 0.16s ease-out calc(var(--start) + var(--at) * var(--time)) backwards; }
-  .js .signature:not(.is-on) path { opacity: 0; }
-  .signature.is-on svg > path { stroke-dasharray: 1 2; animation: sign calc(var(--part) * var(--time)) linear calc(var(--start) + var(--at) * var(--time)) backwards; }
-  .signature.is-on .pen { animation: pen calc(var(--part) * var(--time)) linear calc(var(--start) + var(--at) * var(--time)); }
+  .js .signature.is-waits .ink { opacity: 0; }
+  /* Zaklepaj se natipka, ko je ime napisano. */
+  .signature b:last-child { transition: opacity 0.1s; }
+  .js .signature:not(.is-done) b:last-child { opacity: 0; }
+  .signature mask path { stroke-dasharray: 1 2; animation: sign calc(var(--part) * var(--time)) linear calc(var(--start) + var(--at) * var(--time)) backwards; }
+  .signature .pen { animation: pen calc(var(--part) * var(--time)) linear calc(var(--start) + var(--at) * var(--time)); }
   .pixels.is-on .pen { animation: pen var(--time) linear var(--start) both, pen-off 0.25s ease-out calc(var(--start) + var(--time)) forwards; }
   /* Pisalo počaka, da se stran naloži (najdlje 2 s, app/shell.tsx), sicer bi se zatikalo. */
   .pen-waits .logo :is(rect, .pen) { animation-play-state: paused; }
