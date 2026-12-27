@@ -15,8 +15,9 @@ import { TransitionLink } from "./TransitionLink";
 import { XRay } from "./XRay";
 import { External, GitHub, Left } from "./icons";
 
-// Naloži se samo na strani tega projekta.
+// Naložita se samo na strani svojega projekta.
 const QrMaker = dynamic(() => import("./QrMaker").then((m) => m.QrMaker));
+const ShoeStory = dynamic(() => import("./ShoeStory").then((m) => m.ShoeStory));
 
 export function ProjectStory({ id }: { id: ProjectId }) {
   const { t } = useI18n();
@@ -74,6 +75,8 @@ export function ProjectStory({ id }: { id: ProjectId }) {
       </div>
 
       {id === "elektro-novateh" && <div className="mt-16" data-reveal><BeforeAfter wide /></div>}
+
+      {id === "domen-core" && <ShoeStory />}
 
       <section className="layers-part mt-16" aria-labelledby="layers-title">
         <h2 id="layers-title" className="heading text-h2">{t.layers.title}</h2>

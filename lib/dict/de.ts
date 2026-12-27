@@ -129,6 +129,17 @@ export const de: Dict = {
       code: "Was im Hintergrund dafür sorgt, dass die Website läuft.",
     },
   },
+  shoe: {
+    title: "Wie ein 3D-Sneaker entsteht",
+    desc: "Zieh den Regler und verfolge den Weg. Den Sneaker kannst du auch drehen.",
+    slider: "Vom Gitter zum fertigen Sneaker", label: "Domen-Core-Sneaker in 3D, drehbar mit der Maus oder den Pfeiltasten links und rechts",
+    steps: { mesh: "Gitter", model: "Modell", final: "Sneaker" },
+    about: {
+      mesh: "Dreiecke legen die Form fest.",
+      model: "62.408 Dreiecke glätten sie, noch ohne Farben.",
+      final: "Farben, Nähte und Licht. So dreht er sich im Shop.",
+    },
+  },
   terminal: {
     title: "Tippst du lieber?",
     welcome: "Gib einen Befehl ein oder wähle unten einen aus.",

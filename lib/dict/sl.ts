@@ -128,6 +128,17 @@ export const sl = {
       code: "Kar v ozadju skrbi, da stran deluje.",
     },
   },
+  shoe: {
+    title: "Kako nastane 3D superga",
+    desc: "Povleci drsnik in poglej njeno pot. Supergo lahko tudi zavrtiš.",
+    slider: "Pot od mreže do končne superge", label: "Superga Domen Core v prostoru, zavrtiš jo z miško ali s puščicama levo in desno",
+    steps: { mesh: "Mreža", model: "Model", final: "Superga" },
+    about: {
+      mesh: "Trikotniki določijo obliko.",
+      model: "62.408 trikotnikov jo zgladi, barv še ni.",
+      final: "Barve, šivi in svetloba. Taka se vrti v trgovini.",
+    },
+  },
   terminal: {
     title: "Raje tipkaš?",
     welcome: "Vpiši ukaz ali izberi enega spodaj.",

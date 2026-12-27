@@ -129,6 +129,17 @@ export const en: Dict = {
       code: "What works in the background to make the page run.",
     },
   },
+  shoe: {
+    title: "How a 3D sneaker is made",
+    desc: "Drag the slider and follow its path. You can spin the sneaker too.",
+    slider: "From wireframe to finished sneaker", label: "Domen Core sneaker in 3D, spin it with the mouse or the left and right arrow keys",
+    steps: { mesh: "Mesh", model: "Model", final: "Sneaker" },
+    about: {
+      mesh: "Triangles set the shape.",
+      model: "62,408 triangles smooth it out, no colours yet.",
+      final: "Colours, stitching and light. This is how it spins in the shop.",
+    },
+  },
   terminal: {
     title: "Prefer typing?",
     welcome: "Type a command or pick one below.",

@@ -129,6 +129,17 @@ export const hr: Dict = {
       code: "Ono što se u pozadini brine da stranica radi.",
     },
   },
+  shoe: {
+    title: "Kako nastaje 3D tenisica",
+    desc: "Povuci klizač i pogledaj njezin put. Tenisicu možeš i okretati.",
+    slider: "Put od mreže do gotove tenisice", label: "Tenisica Domen Core u prostoru, okreni je mišem ili strelicama lijevo i desno",
+    steps: { mesh: "Mreža", model: "Model", final: "Tenisica" },
+    about: {
+      mesh: "Trokuti određuju oblik.",
+      model: "62.408 trokuta je zaglađuje, boja još nema.",
+      final: "Boje, šavovi i svjetlo. Takva se vrti u trgovini.",
+    },
+  },
   terminal: {
     title: "Radije tipkaš?",
     welcome: "Upiši naredbu ili odaberi jednu ispod.",

@@ -409,6 +409,22 @@ html:not(.dark) .logo-2 { fill: color-mix(in srgb, rgb(var(--color-primary)) 80%
 .ba input { @apply absolute inset-0 m-0 h-full w-full opacity-0; cursor: ew-resize; touch-action: pan-y; }
 .ba:has(input:focus-visible) .ba-handle { outline: 3px solid rgb(var(--color-primary)); outline-offset: 2px; }
 
+/* ---------- Kako nastane 3D superga (components/ShoeStory.tsx) ---------- */
+.shoe-stage { @apply relative mt-4 overflow-hidden rounded-lg; height: clamp(15rem, 31vw, 27rem); cursor: grab; touch-action: pan-y; }
+.shoe-stage:active { cursor: grabbing; }
+.shoe-stage canvas { @apply absolute inset-0 h-full w-full; opacity: 0; transition: opacity 0.5s; }
+.shoe-stage[data-on] canvas { opacity: 1; }
+.shoe-steps { @apply mx-auto max-w-2xl; }
+.shoe-steps input { @apply block h-8 w-full; accent-color: rgb(var(--color-primary)); cursor: ew-resize; touch-action: pan-y; }
+.shoe-names { @apply grid grid-cols-3; }
+.shoe-names button { @apply min-h-11 text-lg font-medium text-muted; transition: color 0.15s; }
+.shoe-names button:first-child { @apply text-left; }
+.shoe-names button:last-child { @apply text-right; }
+.shoe-names button[aria-pressed="true"] { @apply font-semibold text-fg; }
+@media (hover: hover) { .shoe-names button:hover { @apply text-fg; } }
+.shoe-text { @apply text-center text-muted; min-height: 1.6em; }
+@media (max-width: 639px) { .shoe-text { min-height: 3.1em; } }
+
 /* ---------- Stran v plasteh (components/Layers.tsx) ---------- */
 .layers { @apply grid overflow-hidden rounded-lg border border-border bg-raised; }
 html:not(.js) .layers-part { display: none; }
