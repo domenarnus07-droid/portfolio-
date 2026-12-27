@@ -208,21 +208,21 @@ export const sl = {
       captions: ["Odprta hiša s težavami in storitvami", "Drsnik pokaže napeljavo za steno", "Zemljevid območja dela", "Kontakt v temni temi"],
     },
     "domen-core": {
-      short: "Spletna trgovina s čevlji: računi, košarica, naročila, skrbniška plošča in klepet v živo. Moja maturitetna naloga.",
+      short: "Spletna trgovina s supergami v 3D: računi, košarica, naročila, skrbniška plošča in klepet v živo. Začela se je kot moja maturitetna naloga.",
       problem: "Za maturitetno nalogo sem hotel narediti trgovino, ki deluje od začetka do konca: z računi, zalogo po številkah in naročili, ne samo z lepo prvo stranjo.",
       did: [
         "Uporabnik se registrira, uredi profil, ponastavi geslo in vidi svoja pretekla naročila.",
-        "V trgovini išče, filtrira po znamki, številki in ceni ter shranjuje želje.",
+        "V trgovini išče, filtrira po znamki, številki in ceni, supergo pa zavrti v 3D in si jo ogleda na asfaltu, parketu ali travi.",
         "Košarica pozna kupone, zaloga pa se vodi za vsako številko posebej.",
         "Skrbniška plošča ureja izdelke in naročila, klepet v živo teče prek Socket.io.",
       ],
-      result: "Naloga je bila oddana marca 2026. Trgovina je učni projekt, zato v njej ne prodajam pravih čevljev.",
+      result: "Naloga je bila oddana marca 2026. Decembra 2026 sem trgovino na novo oblikoval. Ostaja učni projekt, zato v njej ne prodajam pravih čevljev.",
       facts: [
         { value: "7", label: "ločenih sklopov strežnika, od prijave do naročil" },
-        { value: "4", label: "znamke v katalogu" },
+        { value: "22", label: "modelov superg v 3D" },
         { value: "2026", label: "maturitetna naloga" },
       ],
-      captions: ["Katalog s filtri", "Stran izdelka"],
+      captions: ["Superge v steklenih vitrinah", "Superga v 3D na izbrani podlagi", "Superga po meri: vsak del v svoji barvi", "Pot paketa na zemljevidu Slovenije"],
     },
     "qr-generator": {
       short: "Orodje, s katerim Elektro Novateh sam naredi QR kode in izkaznice ter jih pripravi za tisk.",

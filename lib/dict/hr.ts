@@ -209,21 +209,21 @@ export const hr: Dict = {
       captions: ["Otvorena kuća s problemima i uslugama", "Klizač pokazuje instalaciju u zidu", "Karta područja rada", "Kontakt u tamnoj temi"],
     },
     "domen-core": {
-      short: "Web trgovina obućom: računi, košarica, narudžbe, administracija i chat uživo. Moj maturalni rad.",
+      short: "Web trgovina tenisicama u 3D-u: računi, košarica, narudžbe, administracija i chat uživo. Počela je kao moj maturalni rad.",
       problem: "Za maturalni rad htio sam napraviti trgovinu koja radi od početka do kraja: s računima, zalihom po veličinama i narudžbama, a ne samo s lijepom naslovnicom.",
       did: [
         "Korisnik se registrira, uredi profil, promijeni lozinku i vidi prošle narudžbe.",
-        "U trgovini traži, filtrira po marki, veličini i cijeni te sprema želje.",
+        "U trgovini traži, filtrira po marki, veličini i cijeni, a tenisicu okreće u 3D-u na asfaltu, parketu ili travi.",
         "Košarica prima kupone, a zaliha se vodi za svaku veličinu posebno.",
         "Administracija uređuje proizvode i narudžbe, a chat uživo radi preko Socket.io.",
       ],
-      result: "Rad je predan u ožujku 2026. Trgovina je projekt za učenje, pa se u njoj ne prodaje prava obuća.",
+      result: "Rad je predan u ožujku 2026. U prosincu 2026. trgovinu sam iznova oblikovao. I dalje je projekt za učenje, pa se u njoj ne prodaje prava obuća.",
       facts: [
         { value: "7", label: "odvojenih dijelova poslužitelja, od prijave do narudžbi" },
-        { value: "4", label: "marke u katalogu" },
+        { value: "22", label: "modela tenisica u 3D-u" },
         { value: "2026.", label: "maturalni rad" },
       ],
-      captions: ["Katalog s filtrima", "Stranica proizvoda"],
+      captions: ["Tenisice u staklenim vitrinama", "Tenisica u 3D-u na odabranoj podlozi", "Tenisica po mjeri: svaki dio u svojoj boji", "Put paketa na karti Slovenije"],
     },
     "qr-generator": {
       short: "Alat kojim Elektro Novateh sam izrađuje QR kodove i iskaznice te ih priprema za tisak.",

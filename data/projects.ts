@@ -42,8 +42,8 @@ export const projects: Project[] = [
     cover: img("domen-core", "cover"),
     wide: img("domen-core", "cover"),
     phone: img("domen-core", "telefon"),
-    long: { src: img("domen-core", "dolga"), w: 1000, h: 1595 },
-    gallery: ["trgovina", "izdelek"].map((n) => img("domen-core", n)),
+    long: { src: img("domen-core", "dolga"), w: 1000, h: 2426 },
+    gallery: ["trgovina", "izdelek", "superga", "zemljevid"].map((n) => img("domen-core", n)),
   },
   {
     id: "studyos",

@@ -209,21 +209,21 @@ export const en: Dict = {
       captions: ["The open house with problems and services", "The slider shows wiring inside a wall", "Map of the service area", "Contact in the dark theme"],
     },
     "domen-core": {
-      short: "An online shoe store with accounts, cart, orders, an admin panel and live chat. My final school project.",
+      short: "An online sneaker store in 3D with accounts, cart, orders, an admin panel and live chat. It started as my final school project.",
       problem: "For my final school project I wanted a store that works from start to finish: accounts, stock per size and orders, not only a nice front page.",
       did: [
         "Users sign up, edit their profile, reset their password and see past orders.",
-        "In the store they search, filter by brand, size and price, and save favourites.",
+        "In the store they search, filter by brand, size and price, and turn each sneaker in 3D on asphalt, parquet or grass.",
         "The cart accepts coupons, and stock is kept separately for every size.",
         "The admin panel manages products and orders, and live chat runs on Socket.io.",
       ],
-      result: "I handed the project in in March 2026. The store is a learning project, so no real shoes are sold there.",
+      result: "I handed the project in in March 2026 and redesigned the store in December 2026. It is still a learning project, so no real shoes are sold there.",
       facts: [
         { value: "7", label: "separate server modules, from login to orders" },
-        { value: "4", label: "brands in the catalogue" },
+        { value: "22", label: "sneaker models in 3D" },
         { value: "2026", label: "final school project" },
       ],
-      captions: ["Catalogue with filters", "Product page"],
+      captions: ["Sneakers in glass display cases", "A sneaker in 3D on a chosen surface", "Your own sneaker: a colour for every part", "The parcel's route on a map of Slovenia"],
     },
     "qr-generator": {
       short: "A tool that lets Elektro Novateh make its own QR codes and ID cards and prepare them for print.",

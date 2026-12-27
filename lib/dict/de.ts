@@ -209,21 +209,21 @@ export const de: Dict = {
       captions: ["Das offene Haus mit Problemen und Leistungen", "Der Regler zeigt die Leitungen in der Wand", "Karte des Einsatzgebiets", "Kontakt im dunklen Design"],
     },
     "domen-core": {
-      short: "Ein Onlineshop für Schuhe mit Konten, Warenkorb, Bestellungen, Verwaltungsbereich und Live-Chat. Meine Abschlussarbeit (Matura).",
+      short: "Ein Onlineshop für Sneaker in 3D mit Konten, Warenkorb, Bestellungen, Verwaltungsbereich und Live-Chat. Angefangen hat er als meine Abschlussarbeit (Matura).",
       problem: "Für meine Abschlussarbeit wollte ich einen Shop bauen, der von Anfang bis Ende funktioniert: mit Konten, Bestand je Größe und Bestellungen, nicht nur mit einer schönen Startseite.",
       did: [
         "Nutzer registrieren sich, bearbeiten ihr Profil, setzen das Passwort zurück und sehen frühere Bestellungen.",
-        "Im Shop suchen sie, filtern nach Marke, Größe und Preis und merken sich Favoriten.",
+        "Im Shop suchen sie, filtern nach Marke, Größe und Preis und drehen jeden Sneaker in 3D auf Asphalt, Parkett oder Gras.",
         "Der Warenkorb nimmt Gutscheine an, und der Bestand wird für jede Größe einzeln geführt.",
         "Im Verwaltungsbereich werden Produkte und Bestellungen gepflegt, der Live-Chat läuft über Socket.io.",
       ],
-      result: "Die Arbeit habe ich im März 2026 abgegeben. Der Shop ist ein Lernprojekt, echte Schuhe werden dort nicht verkauft.",
+      result: "Die Arbeit habe ich im März 2026 abgegeben und den Shop im Dezember 2026 neu gestaltet. Er bleibt ein Lernprojekt, echte Schuhe werden dort nicht verkauft.",
       facts: [
         { value: "7", label: "getrennte Servermodule, von der Anmeldung bis zu den Bestellungen" },
-        { value: "4", label: "Marken im Katalog" },
+        { value: "22", label: "Sneaker-Modelle in 3D" },
         { value: "2026", label: "Abschlussarbeit (Matura)" },
       ],
-      captions: ["Katalog mit Filtern", "Produktseite"],
+      captions: ["Sneaker in Glasvitrinen", "Ein Sneaker in 3D auf gewähltem Untergrund", "Eigener Sneaker: jedes Teil in seiner Farbe", "Der Weg des Pakets auf der Karte Sloweniens"],
     },
     "qr-generator": {
       short: "Ein Werkzeug, mit dem Elektro Novateh QR-Codes und Ausweise selbst erstellt und für den Druck vorbereitet.",

@@ -20,21 +20,22 @@ export const xray: Record<ProjectId, string[]> = {
   flex-wrap: wrap;`,
   ],
   "domen-core": [
-    `.nav-actions{
+    `.app-nav-right, .nav-actions {
   display: flex;
   align-items: center;
-  gap: 10px;
-  flex-wrap: nowrap;
+  gap: 4px;
 }`,
-    `const stockLabel = stock <= 0
-  ? 'Razprodano'
-  : stock <= 2
-    ? \`Samo še \${stock} kosa\``,
-    `.page-shop .product-image-link{
-  display: block;
-  overflow: hidden;
-  border-radius: 14px;
-}`,
+    `.skatla-telo {
+  --sir: 78cqw;
+  --vis: 27cqw;
+  --glo: 40cqw;
+  position: absolute;
+  left: 50%;`,
+    `const mojaStevilka = {
+  get() {
+    return localStorage
+      .getItem(KLJUC_STEVILKE) || '';
+  },`,
   ],
   studyos: [
     `.nav-element {
