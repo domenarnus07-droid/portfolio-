@@ -30,8 +30,8 @@ export const projects: Project[] = [
     cover: img("elektro-novateh", "cover"),
     wide: img("elektro-novateh", "cover"),
     phone: img("elektro-novateh", "telefon"),
-    long: { src: img("elektro-novateh", "dolga"), w: 1000, h: 4600 },
-    gallery: ["hisa", "za-steno", "zemljevid", "kontakt"].map((n) => img("elektro-novateh", n)),
+    long: { src: img("elektro-novateh", "dolga"), w: 1000, h: 3823 },
+    gallery: ["hisa", "zemljevid", "kontakt"].map((n) => img("elektro-novateh", n)),
   },
   {
     id: "domen-core",
@@ -54,8 +54,8 @@ export const projects: Project[] = [
     cover: img("studyos", "cover"),
     wide: img("studyos", "cover"),
     phone: img("studyos", "telefon"),
-    long: { src: img("studyos", "dolga"), w: 1000, h: 1319 },
-    gallery: ["urnik", "naloge", "zapiski"].map((n) => img("studyos", n)),
+    long: { src: img("studyos", "dolga"), w: 1000, h: 1634 },
+    gallery: ["urnik", "ocene", "naloge", "zapiski"].map((n) => img("studyos", n)),
   },
   {
     id: "qr-generator",

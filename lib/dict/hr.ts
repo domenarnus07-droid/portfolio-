@@ -207,7 +207,7 @@ export const hr: Dict = {
       problem: "Tvrtka Elektro Novateh iz Destrnika trebala je stranicu na kojoj klijent brzo vidi čime se tvrtka bavi i pošalje upit. Prva je verzija usluge samo nabrojila. Nije pokazala što električar u kući radi.",
       did: [
         "Nacrtao sam kuću koja se otvara po sobama. Posjetitelj u njoj traži problem, od osigurača do punionice za auto.",
-        "Dodao sam klizač koji pokazuje instalaciju u zidu, kartu područja rada i obrazac koji prima i fotografije.",
+        "Dodao sam kartu područja rada i obrazac koji prima i fotografije.",
         "Za tvrtku sam napravio administraciju s kalendarom termina, PDF računima i prijavom u dva koraka.",
         "Stranica je na slovenskom, engleskom, hrvatskom i njemačkom te ima svijetlu i tamnu temu.",
       ],
@@ -217,7 +217,7 @@ export const hr: Dict = {
         { value: "4", label: "jezika: slovenski, engleski, hrvatski, njemački" },
         { value: "0", label: "kolačića za praćenje" },
       ],
-      captions: ["Otvorena kuća s problemima i uslugama", "Klizač pokazuje instalaciju u zidu", "Karta područja rada", "Kontakt u tamnoj temi"],
+      captions: ["Otvorena kuća s problemima i uslugama", "Karta područja rada", "Kontakt u tamnoj temi"],
     },
     "domen-core": {
       short: "Web trgovina tenisicama u 3D-u: računi, košarica, narudžbe, administracija i chat uživo. Počela je kao moj maturalni rad.",
@@ -256,18 +256,18 @@ export const hr: Dict = {
       short: "Radni prostor za studente: bilješke, raspored, zadaci, ispiti i kartice za učenje u jednoj aplikaciji.",
       problem: "Bilješke, raspored, zadaci i rokovi često su svaki u svojoj aplikaciji. Htio sam ih imati na jednom mjestu.",
       did: [
-        "Sve je u jednoj aplikaciji, od rasporeda i ocjena do mentalnih mapa i štoperice za učenje.",
+        "Sve je u jednoj aplikaciji, od ocjena do mentalnih mapa, a raspored dolazi sam iz sustava Wise Timetable.",
         "Dokumente PDF, Word, Excel i PowerPoint pretvara u bilješke.",
         "Kartice za učenje vraćaju se baš kad ih počneš zaboravljati.",
         "Radi i bez prijave i bez veze, a podaci ostaju na uređaju.",
       ],
       result: "Aplikacija radi u pregledniku i može se instalirati na računalo ili mobitel. Na snimkama su ogledni podaci.",
       facts: [
-        { value: "16", label: "stranica u aplikaciji" },
+        { value: "17", label: "stranica u aplikaciji" },
         { value: "4", label: "vrste dokumenata za uvoz" },
         { value: "0", label: "obveznih prijava" },
       ],
-      captions: ["Tjedni raspored", "Zadaci s rokovima", "Bilješke u Markdownu"],
+      captions: ["Tjedni raspored", "Ocjene i izračun za ispit", "Zadaci s rokovima", "Bilješke u Markdownu"],
     },
   },
 };

@@ -207,7 +207,7 @@ export const en: Dict = {
       problem: "Elektro Novateh, a company from Destrnik, needed a site where customers quickly see what it does and send an enquiry. The first version only listed the services. It didn't show what an electrician does in a house.",
       did: [
         "I drew a house that opens room by room. Visitors look for their problem inside, from a blown fuse to a car charger.",
-        "I added a slider that shows the wiring inside a wall, a map of the service area and a form that accepts photos.",
+        "I added a map of the service area and a form that accepts photos.",
         "For the company I made an admin area with an appointment calendar, PDF invoices and two-step login.",
         "The site is in Slovenian, English, Croatian and German, with a light and a dark theme.",
       ],
@@ -217,7 +217,7 @@ export const en: Dict = {
         { value: "4", label: "languages: Slovenian, English, Croatian, German" },
         { value: "0", label: "tracking cookies" },
       ],
-      captions: ["The open house with problems and services", "The slider shows wiring inside a wall", "Map of the service area", "Contact in the dark theme"],
+      captions: ["The open house with problems and services", "Map of the service area", "Contact in the dark theme"],
     },
     "domen-core": {
       short: "An online sneaker store in 3D with accounts, cart, orders, an admin panel and live chat. It started as my final school project.",
@@ -256,18 +256,18 @@ export const en: Dict = {
       short: "A workspace for students: notes, timetable, tasks, exams and flashcards in one app.",
       problem: "Notes, timetable, tasks and deadlines often live in separate apps. I wanted them in one place.",
       did: [
-        "Everything is in one app, from the timetable and grades to mind maps and a study timer.",
+        "Everything is in one app, from grades to mind maps, and the timetable comes straight from Wise Timetable.",
         "It turns PDF, Word, Excel and PowerPoint documents into notes.",
         "Flashcards come back just when you start to forget them.",
         "It also works without an account and offline, and the data stays on the device.",
       ],
       result: "The app runs in the browser and can be installed on a computer or phone. The screenshots show sample data.",
       facts: [
-        { value: "16", label: "pages in the app" },
+        { value: "17", label: "pages in the app" },
         { value: "4", label: "document types to import" },
         { value: "0", label: "required accounts" },
       ],
-      captions: ["Weekly timetable", "Tasks with deadlines", "Notes in Markdown"],
+      captions: ["Weekly timetable", "Grades and what the exam needs", "Tasks with deadlines", "Notes in Markdown"],
     },
   },
 };

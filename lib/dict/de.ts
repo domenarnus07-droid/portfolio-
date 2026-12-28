@@ -207,7 +207,7 @@ export const de: Dict = {
       problem: "Der Betrieb Elektro Novateh aus Destrnik brauchte eine Website, auf der Kunden schnell sehen, was er macht, und eine Anfrage senden können. Die erste Version zählte die Leistungen nur auf. Sie zeigte nicht, was ein Elektriker im Haus macht.",
       did: [
         "Ich habe ein Haus gezeichnet, das sich Raum für Raum öffnet. Besucher suchen darin ihr Problem, von der Sicherung bis zur Ladestation fürs Auto.",
-        "Dazu kamen ein Regler, der die Leitungen in der Wand zeigt, eine Karte des Einsatzgebiets und ein Formular, das auch Fotos annimmt.",
+        "Dazu kamen eine Karte des Einsatzgebiets und ein Formular, das auch Fotos annimmt.",
         "Für den Betrieb habe ich einen Verwaltungsbereich mit Terminkalender, PDF-Rechnungen und Anmeldung in zwei Schritten gebaut.",
         "Die Website gibt es auf Slowenisch, Englisch, Kroatisch und Deutsch, mit hellem und dunklem Design.",
       ],
@@ -217,7 +217,7 @@ export const de: Dict = {
         { value: "4", label: "Sprachen: Slowenisch, Englisch, Kroatisch, Deutsch" },
         { value: "0", label: "Tracking-Cookies" },
       ],
-      captions: ["Das offene Haus mit Problemen und Leistungen", "Der Regler zeigt die Leitungen in der Wand", "Karte des Einsatzgebiets", "Kontakt im dunklen Design"],
+      captions: ["Das offene Haus mit Problemen und Leistungen", "Karte des Einsatzgebiets", "Kontakt im dunklen Design"],
     },
     "domen-core": {
       short: "Ein Onlineshop für Sneaker in 3D mit Konten, Warenkorb, Bestellungen, Verwaltungsbereich und Live-Chat. Angefangen hat er als meine Abschlussarbeit (Matura).",
@@ -256,18 +256,18 @@ export const de: Dict = {
       short: "Ein Arbeitsplatz für Studierende: Notizen, Stundenplan, Aufgaben, Prüfungen und Karteikarten in einer App.",
       problem: "Notizen, Stundenplan, Aufgaben und Fristen liegen im Studium oft in getrennten Apps. Ich wollte sie an einem Ort haben.",
       did: [
-        "Alles ist in einer App, vom Stundenplan und den Noten bis zu Mindmaps und einem Lerntimer.",
+        "Alles ist in einer App, von den Noten bis zu Mindmaps, und der Stundenplan kommt direkt aus Wise Timetable.",
         "Dokumente aus PDF, Word, Excel und PowerPoint werden zu Notizen.",
         "Karteikarten kommen genau dann wieder, wenn du sie zu vergessen beginnst.",
         "Die App funktioniert auch ohne Konto und offline, und die Daten bleiben auf dem Gerät.",
       ],
       result: "Die App läuft im Browser und lässt sich auf Computer oder Handy installieren. Die Screenshots zeigen Beispieldaten.",
       facts: [
-        { value: "16", label: "Seiten in der App" },
+        { value: "17", label: "Seiten in der App" },
         { value: "4", label: "Dokumentarten für den Import" },
         { value: "0", label: "nötige Konten" },
       ],
-      captions: ["Wochenplan", "Aufgaben mit Fristen", "Notizen in Markdown"],
+      captions: ["Wochenplan", "Noten und Rechner für die Prüfung", "Aufgaben mit Fristen", "Notizen in Markdown"],
     },
   },
 };

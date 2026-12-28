@@ -206,7 +206,7 @@ export const sl = {
       problem: "Podjetje Elektro Novateh iz Destrnika je potrebovalo stran, na kateri stranka hitro vidi, kaj podjetje dela, in odda povpraševanje. Prva različica je storitve samo naštela. Ni pa pokazala, kaj elektrikar v hiši naredi.",
       did: [
         "Narisal sem hišo, ki se odpre po sobah. Obiskovalec v njej poišče težavo, od varovalke do polnilnice za avto.",
-        "Dodal sem drsnik, ki pokaže napeljavo za steno, zemljevid območja dela in obrazec, ki sprejme tudi fotografije.",
+        "Dodal sem zemljevid območja dela in obrazec, ki sprejme tudi fotografije.",
         "Za podjetje sem naredil skrbniški del s koledarjem terminov, računi v PDF in prijavo v dveh korakih.",
         "Stran je v slovenščini, angleščini, hrvaščini in nemščini ter ima svetlo in temno temo.",
       ],
@@ -216,7 +216,7 @@ export const sl = {
         { value: "4", label: "jeziki: slovenski, angleški, hrvaški, nemški" },
         { value: "0", label: "sledilnih piškotkov" },
       ],
-      captions: ["Odprta hiša s težavami in storitvami", "Drsnik pokaže napeljavo za steno", "Zemljevid območja dela", "Kontakt v temni temi"],
+      captions: ["Odprta hiša s težavami in storitvami", "Zemljevid območja dela", "Kontakt v temni temi"],
     },
     "domen-core": {
       short: "Spletna trgovina s supergami v 3D: računi, košarica, naročila, skrbniška plošča in klepet v živo. Začela se je kot moja maturitetna naloga.",
@@ -255,18 +255,18 @@ export const sl = {
       short: "Delovni prostor za študente: zapiski, urnik, naloge, izpiti in kartice za učenje v eni aplikaciji.",
       problem: "Zapiski, urnik, naloge in roki so pri študiju pogosto vsak v svoji aplikaciji. Hotel sem jih imeti na enem mestu.",
       did: [
-        "Vse je v eni aplikaciji, od urnika in ocen do miselnih vzorcev in štoparice za učenje.",
+        "Vse je v eni aplikaciji, od ocen do miselnih vzorcev, urnik pa pride sam iz sistema Wise Timetable.",
         "Dokumente PDF, Word, Excel in PowerPoint spremeni v zapiske.",
         "Kartice za učenje se vrnejo ravno takrat, ko jih začneš pozabljati.",
         "Deluje tudi brez prijave in brez povezave, podatki pa ostanejo v napravi.",
       ],
       result: "Aplikacija teče v brskalniku in se lahko namesti na računalnik ali telefon. Na posnetkih so vzorčni podatki.",
       facts: [
-        { value: "16", label: "strani v aplikaciji" },
+        { value: "17", label: "strani v aplikaciji" },
         { value: "4", label: "vrste dokumentov za uvoz" },
         { value: "0", label: "obveznih prijav" },
       ],
-      captions: ["Tedenski urnik", "Naloge z roki", "Zapiski v Markdownu"],
+      captions: ["Tedenski urnik", "Ocene in izračun za izpit", "Naloge z roki", "Zapiski v Markdownu"],
     },
   },
 };
