@@ -16,6 +16,7 @@ export function useTilt(area: RefObject<HTMLElement | null>, target: RefObject<H
     const now = { ...REST };
     let goal = REST;
     let frame = 0;
+    let lastScroll = scrollY;
 
     function step() {
       now.x += (goal.x - now.x) * 0.08;
@@ -28,7 +29,11 @@ export function useTilt(area: RefObject<HTMLElement | null>, target: RefObject<H
       if (!frame) frame = requestAnimationFrame(step);
     };
     const move = (e: PointerEvent) => {
-      if (e.pointerType !== "mouse") return;
+      // Med drsenjem brskalnik sam javlja premike miške; takrat zaslona mirujeta.
+      if (e.pointerType !== "mouse" || scrollY !== lastScroll) {
+        lastScroll = scrollY;
+        return;
+      }
       turn({
         x: REST.x - (e.clientY / innerHeight - 0.5) * 2 * RANGE.x,
         y: REST.y + (e.clientX / innerWidth - 0.5) * 2 * RANGE.y,

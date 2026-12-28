@@ -26,16 +26,15 @@ export function Hero() {
   const [auto, setAuto] = useState(false);
   const [paused, setPaused] = useState(false);
   const [visible, setVisible] = useState(true);
-  // Ostale slike se naložijo šele po prvi, da ne upočasnijo odpiranja.
-  const [ready, setReady] = useState(false);
+  // Slike ostalih projektov se naložijo sproti, vsaka tik preden pride na vrsto.
+  const [loaded, setLoaded] = useState([0]);
+  const load = (i: number) => setLoaded((all) => (all.includes(i) ? all : [...all, i]));
 
   useEffect(() => {
     setAuto(!reducedMotion());
-    const timer = setTimeout(() => setReady(true), 3500);
     const observer = new IntersectionObserver(([e]) => setVisible(e.isIntersecting), { threshold: 0.3 });
     if (ref.current) observer.observe(ref.current);
     return () => {
-      clearTimeout(timer);
       observer.disconnect();
     };
   }, []);
@@ -43,22 +42,28 @@ export function Hero() {
   const running = auto && visible && !paused;
   useEffect(() => {
     if (!running) return;
-    const timer = setTimeout(() => setActive((i) => (i + 1) % projects.length), STEP);
-    return () => clearTimeout(timer);
+    const next = (active + 1) % projects.length;
+    const early = setTimeout(load, STEP - 1500, next);
+    const timer = setTimeout(setActive, STEP, next);
+    return () => {
+      clearTimeout(early);
+      clearTimeout(timer);
+    };
   }, [running, active]);
 
   function choose(i: number) {
     setAuto(false);
-    setReady(true);
+    load(i);
     setActive(i);
   }
 
   const current = projects[active];
-  const shown = projects.filter((_, i) => i === 0 || ready || i === active);
+  const shown = projects.filter((_, i) => loaded.includes(i));
 
   return (
     <section id="home" ref={ref} className="hero">
       <AfterLoad part="snow" />
+      <AfterLoad part="pen" />
       <div className="hero-text">
         <p {...build(1)} className="flex w-fit items-center gap-2 text-sm text-muted">
           <span className="h-2 w-2 rounded-full bg-ok" />
@@ -81,14 +86,14 @@ export function Hero() {
           <div ref={devices} className="devices" role="img" aria-label={`${current.title}, ${t.hero.onScreen}`}>
             <div {...build(9, "Laptop")} className="device laptop"><div className="screen">
               {shown.map((p) => (
-                <Img key={p.id} src={p.cover} alt="" priority={p.id === projects[0].id}
+                <Img key={p.id} src={p.cover} alt="" now priority={p.id === projects[0].id}
                   sizes="(max-width: 1023px) 70vw, (max-width: 1279px) 40vw, 34vw"
                   className={`device-shot ${p.id === current.id ? "is-on" : ""}`} />
               ))}
             </div><span className="laptop-base" /></div>
             <div {...build(11, "Phone")} className="device phone"><div className="screen">
               {shown.map((p) => (
-                <Img key={p.id} src={p.phone} alt="" kind="phone" priority={p.id === projects[0].id}
+                <Img key={p.id} src={p.phone} alt="" kind="phone" now priority={p.id === projects[0].id}
                   sizes="(max-width: 1023px) 16vw, 9vw"
                   className={`device-shot ${p.id === current.id ? "is-on" : ""}`} />
               ))}

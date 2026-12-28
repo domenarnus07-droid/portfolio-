@@ -1,9 +1,9 @@
 // © 2026 Domen Arnuš. Vse pravice pridržane.
 // Podatki za "Dirka nalaganja". Čas je teža strani, deljena s hitrostjo povezave.
-// Moja stran: vse, kar brskalnik prenese ob prvem obisku brez drsenja, izmerjeno 23. 12. 2026
-// (460 kB na telefonu in računalniku). Ob večji spremembi strani jo je treba izmeriti znova.
+// Moja stran: vse, kar brskalnik prenese ob prvem obisku brez drsenja, izmerjeno 25. 12. 2026
+// (478 kB na telefonu in računalniku). Ob večji spremembi strani jo je treba izmeriti znova.
 // Povprečna: srednja vrednost prvih strani po HTTP Archive, julij 2025.
-export const MINE = 460;
+export const MINE = 478;
 export const AVERAGE = { desktop: 2862, phone: 2559 };
 export const SOURCE = "https://almanac.httparchive.org/en/2025/page-weight";
 export const SPEEDS = { weak: 3, mobile: 10, home: 50 } as const; // Mb/s

@@ -4,6 +4,8 @@
 // Igrica v terminalu. Tipke: puščice ali WASD, na telefonu poteg s prstom, Esc konča.
 import { useEffect, useRef, useState, type CSSProperties, type PointerEvent } from "react";
 import { useI18n } from "@/lib/i18n";
+import { dateLocale } from "@/lib/langs";
+import { saveSnake, snakeBest } from "@/lib/snakeBest";
 import { reducedMotion } from "@/lib/viewTransition";
 
 const H = 14;
@@ -22,10 +24,15 @@ function newFood(snake: Cell[], W: number): Cell {
   }
 }
 
+// Korak v ms: z vsako točko je kača za dvajsetino hitrejša, a še vedno vodljiva.
+const SLOW = 160, FAST = 62;
+const pace = (score: number) => Math.max(FAST, SLOW * 0.95 ** score);
+
 const START: Cell[] = [[6, 7], [5, 7], [4, 7]];
 
-export default function Snake({ onEnd }: { onEnd: (score: number) => void }) {
-  const { t } = useI18n();
+export default function Snake({ onEnd }: { onEnd: (score: number, record: boolean) => void }) {
+  const { t, lang } = useI18n();
+  const [best] = useState(snakeBest);
   const board = useRef<HTMLDivElement>(null);
   const [W] = useState(() => (matchMedia("(max-width: 639px)").matches ? 15 : 20)); // na telefonu je polje ožje
   const [game, setGame] = useState<Game>({ snake: START, food: [11, 7], score: 0 });
@@ -34,8 +41,12 @@ export default function Snake({ onEnd }: { onEnd: (score: number) => void }) {
   const heading = useRef<Cell>([1, 0]);
   const running = useRef(false); // kača počaka na prvo tipko ali poteg
   const touch = useRef<Cell | null>(null);
-  const end = useRef(onEnd);
-  end.current = onEnd;
+  const end = useRef(finish);
+  end.current = finish;
+
+  function finish(score: number) {
+    onEnd(score, saveSnake(score));
+  }
 
   function turn(next: Cell) {
     const last = moves.current[moves.current.length - 1] ?? heading.current;
@@ -62,8 +73,8 @@ export default function Snake({ onEnd }: { onEnd: (score: number) => void }) {
         now.current = { snake: next, food: ate ? newFood(next, W) : food, score: score + (ate ? 1 : 0) };
         setGame(now.current);
       }
-      timer = setTimeout(step, Math.max(75, 150 - now.current.score * 4));
-    }, 150);
+      timer = setTimeout(step, pace(now.current.score));
+    }, SLOW);
     return () => clearTimeout(timer);
   }, [W]);
 
@@ -79,10 +90,12 @@ export default function Snake({ onEnd }: { onEnd: (score: number) => void }) {
   return (
     <div className="snake">
       <p className="snake-info"><span>{t.terminal.score}: <b>{game.score}</b></span>
-        <button type="button" className="term-link" onClick={() => onEnd(game.score)}>{t.terminal.stop}</button></p>
+        <span className="hidden sm:inline">{t.terminal.speed}: <b>{(SLOW / pace(game.score)).toLocaleString(dateLocale(lang), { minimumFractionDigits: 1, maximumFractionDigits: 1 })}×</b></span>
+        <span>{t.terminal.best}: <b>{Math.max(best, game.score)}</b></span>
+        <button type="button" className="term-link" onClick={() => finish(game.score)}>{t.terminal.stop}</button></p>
       <div ref={board} tabIndex={0} role="application" aria-label={t.terminal.snakeKeys} className="snake-board" style={{ "--cols": W } as CSSProperties}
         onKeyDown={(e) => {
-          if (e.key === "Escape") return onEnd(game.score);
+          if (e.key === "Escape") return finish(game.score);
           const next = TURNS[e.key.toLowerCase()];
           if (!next || e.ctrlKey || e.metaKey) return;
           e.preventDefault();

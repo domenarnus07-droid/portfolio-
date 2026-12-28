@@ -11,7 +11,7 @@ import { reducedMotion } from "@/lib/viewTransition";
 
 type Dot = { x: number; y: number; id?: string };
 type Branch = { d: string; at: number };
-type Graph = { w: number; h: number; x: number; top: number; dots: Dot[]; branches: Branch[] };
+type Graph = { h: number; x: number; lane: number; top: number; dots: Dot[]; branches: Branch[] };
 
 const SECTIONS = ["home", "services", "builder", "check", "race", "about", "changes", "contact"];
 
@@ -54,7 +54,7 @@ function measure(root: HTMLElement): Graph | null {
     dots.push({ x: wide ? lane : x, y });
     if (wide) branches.push({ d: side(x, lane, from, r.bottom - 40), at: from });
   }
-  return { w: box.width, h: box.height, x, top: dots[0].y, dots, branches };
+  return { h: box.height, x, lane, top: dots[0].y, dots, branches };
 }
 
 export function GitLine() {
@@ -147,7 +147,7 @@ export function GitLine() {
           <span className="git-main" style={{ left: graph.x - 1, top: graph.top }} />
           <span className="git-main git-lit" style={{ left: graph.x - 1, top: graph.top }} />
           <span className="git-light" style={{ left: graph.x }} />
-          <svg width={graph.w} height={graph.h} fill="none">
+          <svg width={graph.lane + 2} height={graph.h} fill="none">
             {graph.branches.map((b) => (
               <g key={b.d}>
                 <path d={b.d} />

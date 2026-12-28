@@ -36,8 +36,8 @@ export function ProjectTile({ project }: { project: Project }) {
   const imageId = `card-${project.id}`;
 
   return (
-    <article ref={ref} className="tile" data-reveal>
-      <div>
+    <article ref={ref} className="tile">
+      <div data-reveal>
         <h3 className="heading text-h3">
           <TransitionLink href={href} morph={imageId}>{project.title}</TransitionLink>
         </h3>

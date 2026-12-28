@@ -18,7 +18,7 @@ function siteUrl() {
 }
 
 // Kdor stran odpre v terminalu (curl), dobi vizitko iz app/vizitka.
-const terminal = [{ type: "header", key: "user-agent", value: "(?:curl|HTTPie|xh)/.*" }];
+const terminal = [{ type: "header", key: "user-agent", value: ".*(?:curl|HTTPie|xh|PowerShell)/.*" }];
 
 // Brskalnik naloži in zažene samo tisto, kar pride s te strani. Vgrajene skripte
 // ("unsafe-inline") rabi Next.js, ker so strani pripravljene vnaprej.
@@ -59,7 +59,7 @@ const nextConfig = {
         { source: "/", has: terminal, destination: "/vizitka/sl" },
         { source: "/:lang(en|hr|de)", has: terminal, destination: "/vizitka/:lang" },
       ],
-      afterFiles: ["/", "/projekti/:id", "/zasebnost"].map((source) => ({ source, destination: `/sl${source === "/" ? "" : source}` })),
+      afterFiles: ["/", "/projekti/:id", "/zasebnost", "/brez-povezave"].map((source) => ({ source, destination: `/sl${source === "/" ? "" : source}` })),
     };
   },
   async headers() {

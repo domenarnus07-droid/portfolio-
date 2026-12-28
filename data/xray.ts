@@ -20,39 +20,38 @@ export const xray: Record<ProjectId, string[]> = {
   flex-wrap: wrap;`,
   ],
   "domen-core": [
-    `.nav-actions{
+    `.app-nav-right, .nav-actions {
   display: flex;
   align-items: center;
-  gap: 10px;
-  flex-wrap: nowrap;
+  gap: 4px;
 }`,
-    `const stockLabel = stock <= 0
-  ? 'Razprodano'
-  : stock <= 2
-    ? \`Samo še \${stock} kosa\``,
-    `.page-shop .product-image-link{
-  display: block;
-  overflow: hidden;
-  border-radius: 14px;
-}`,
+    `.skatla-telo {
+  --sir: 78cqw;
+  --vis: 27cqw;
+  --glo: 40cqw;
+  position: absolute;
+  left: 50%;`,
+    `const mojaStevilka = {
+  get() {
+    return localStorage
+      .getItem(KLJUC_STEVILKE) || '';
+  },`,
   ],
   studyos: [
-    `.nav-element {
-  display: flex;
+    `.glava-vrsta {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
   align-items: center;
-  gap: 9px;
-  padding: 9px 10px;`,
-    `.stat-kartica {
-  background: var(--ozadje1);
-  border: 1.5px solid var(--rob);
-  border-radius: 16px;
-  padding: 22px 20px 18px;`,
-    `function onDrop(kolId) {
-  if (!vleceni) return
-  onPremakni(vleceni, kolId)
-  setNadKolono(null)
-  setVleceni(null)
-}`,
+  height: var(--glava);`,
+    `const roki = useMemo(() => [
+  ...naloge.filter(n => n.rok),
+  ...izpiti.filter(i => i.datum),
+].filter(r => r.n <= 14)
+  .sort((a, b) => a.n - b.n))`,
+    `treba: meja => ostane
+  ? Math.max(0, (meja - zbrano)
+      / ostane * 100)
+  : meja <= zbrano ? 0 : Infinity`,
   ],
   "qr-generator": [
     `.glava {

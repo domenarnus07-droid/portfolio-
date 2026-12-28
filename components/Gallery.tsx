@@ -86,7 +86,7 @@ export function Gallery({ images, captions }: { images: string[]; captions: stri
         onCancel={(e) => { e.preventDefault(); close(); }} onClick={(e) => e.target === e.currentTarget && close()}>
         {active !== null && (
           <figure>
-            <Img key={active} src={images[active]} alt={captions[active]} width={1600} height={1000} sizes="95vw" className="h-auto w-full rounded-lg"
+            <Img key={active} src={images[active]} alt={captions[active]} width={1600} height={1000} now sizes="95vw" className="h-auto w-full rounded-lg"
               style={small ? { background: `url("${small}") center / contain no-repeat` } : undefined} />
             <figcaption className="mt-3 flex items-center justify-between gap-4">
               <span>{captions[active]}</span>

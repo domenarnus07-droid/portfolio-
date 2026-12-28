@@ -4,6 +4,7 @@
 // Povezava z mehkim prehodom med stranmi. "morph" da sliki v povezavi ime,
 // da se ob kliku poveča v naslovno sliko projekta. Stran se pripravi vnaprej,
 // ko gre miška na povezavo ali se je dotakne prst.
+import { pageSizes } from "@/lib/imageWidths";
 import { useRouter } from "next/navigation";
 import type { AnchorHTMLAttributes, MouseEvent } from "react";
 import { useI18n } from "@/lib/i18n";
@@ -21,7 +22,7 @@ export function TransitionLink({ href: path, morph, onClick, ...rest }: Props) {
     router.prefetch(href);
     // Velika različica slike, da je na novi strani že pripravljena.
     const source = morph && document.getElementById(morph)?.querySelector("img");
-    if (source) Object.assign(new Image(), { sizes: "92vw", srcset: source.srcset });
+    if (source) Object.assign(new Image(), { sizes: pageSizes, srcset: source.srcset });
   };
 
   function handle(e: MouseEvent<HTMLAnchorElement>) {
@@ -37,5 +38,5 @@ export function TransitionLink({ href: path, morph, onClick, ...rest }: Props) {
     go(href);
   }
 
-  return <a href={href} onClick={handle} onPointerEnter={prepare} onFocus={prepare} {...rest} />;
+  return <a href={href} draggable={false} onClick={handle} onPointerEnter={prepare} onFocus={prepare} {...rest} />;
 }

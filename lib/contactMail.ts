@@ -1,12 +1,16 @@
 // © 2026 Domen Arnuš. Vse pravice pridržane.
 // E-pošta, ki jo Domen dobi ob sporočilu iz obrazca. Poštni programi ne poznajo
 // sodobnega CSS, zato je postavitev v tabelah, slog pa v vsaki oznaki posebej.
-import { LOGO } from "./banner";
+import { glyph } from "./pixels";
 import { BRIEF_KEYS, type Brief } from "./brief";
+import { calendarFile, callWhen, googleCalendar, type Call } from "./call";
+import { dicts } from "./dict";
 import { sl } from "./dict/sl";
+import { dateLocale, type Lang } from "./langs";
 import { siteConfig } from "./siteConfig";
 
-type Message = { name: string; email: string; message: string; brief?: Brief; date?: Date };
+type Attachment = { filename: string; content: string };
+type Message = { name: string; email: string; message: string; brief?: Brief; call?: Call; lang?: Lang; files?: Attachment[]; date?: Date };
 
 // Izbire iz obrazca, vedno v slovenščini, tudi če je obiskovalec pisal v drugem jeziku.
 const LABELS = { what: "Potrebuje", when: "Rok", site: "Ima stran" };
@@ -30,9 +34,9 @@ const row = (label: string, value: string) => `
 
 // Logotip iz celic tabele: slik poštni programi pogosto ne pokažejo.
 const DOTS = ["#94c1fd", "#6eacfc", "#5b86ff"];
-const logo = `<table role="presentation" aria-label="DA" cellpadding="0" cellspacing="0" style="border-collapse:collapse;">${LOGO.map((dots, y) => `<tr>${[...dots].map((d) => `<td width="4" height="4" style="width:4px;height:4px;padding:0;font-size:0;line-height:0;${d === "#" ? `background:${DOTS[y >> 1]};` : ""}"></td>`).join("")}</tr>`).join("")}</table>`;
+const logo = `<table role="presentation" aria-label="DA" cellpadding="0" cellspacing="0" style="border-collapse:collapse;">${glyph("D").map((row, i) => `${row}.${glyph("A")[i]}`).map((dots, y) => `<tr>${[...dots].map((d) => `<td width="4" height="4" style="width:4px;height:4px;padding:0;font-size:0;line-height:0;${d === "#" ? `background:${DOTS[y >> 1]};` : ""}"></td>`).join("")}</tr>`).join("")}</table>`;
 
-export function contactMail({ name, email, message, brief = {}, date = new Date() }: Message) {
+export function contactMail({ name, email, message, brief = {}, call, lang = "sl", files = [], date = new Date() }: Message) {
   const who = name.trim().replace(/\s+/g, " ");
   const address = email.trim();
   const body = message.trim();
@@ -40,9 +44,17 @@ export function contactMail({ name, email, message, brief = {}, date = new Date(
   const site = siteConfig.url.replace("https://", "");
   const picks = choices(brief);
   const what = picks.find((p) => p.key === "what")?.value.toLowerCase();
+  // Predlagan klic: vabilo za Domnov koledar in odgovor, ki termin potrdi v jeziku stranke.
+  const event = call && { call, title: `Klic: ${who}`, details: `${call.phone}\n${address}\n\n${body}` };
+  const confirm = call && dicts[lang].contact.call.confirm.replace("{when}", callWhen(call, dateLocale(lang))).replace("{phone}", call.phone);
+  const attachments = [...files, ...(event ? [{ filename: "klic.ics", content: Buffer.from(calendarFile(event)).toString("base64") }] : [])];
+  const extra = [
+    ...(call ? [["Klic", callWhen(call, "sl-SI")], ["Telefon", call.phone]] : []),
+    ...(files.length ? [["Priponke", files.map((f) => f.filename).join(", ")]] : []),
+  ];
   const subject = what ? `Povpraševanje: ${who}, ${what}` : `Novo sporočilo: ${who}`;
   const mailto = `mailto:${encodeURIComponent(address).replace("%40", "@")}`;
-  const reply = `${mailto}?subject=${encodeURIComponent("Odgovor na tvoje sporočilo")}`;
+  const reply = `${mailto}?subject=${encodeURIComponent(call ? dicts[lang].contact.call.title : "Odgovor na tvoje sporočilo")}${confirm ? `&body=${encodeURIComponent(confirm)}` : ""}`;
 
   const html = `<!DOCTYPE html>
 <html lang="sl">
@@ -102,15 +114,18 @@ export function contactMail({ name, email, message, brief = {}, date = new Date(
             <table role="presentation" cellpadding="0" cellspacing="0">
               <tr>
                 <td style="background:#1d5cd6;border-radius:6px;">
-                  <a href="${escape(reply)}" style="${SANS}display:inline-block;padding:13px 26px;font-size:15px;line-height:20px;font-weight:600;color:#ffffff;text-decoration:none;">Odgovori</a>
-                </td>
+                  <a href="${escape(reply)}" style="${SANS}display:inline-block;padding:13px 26px;font-size:15px;line-height:20px;font-weight:600;color:#ffffff;text-decoration:none;">${call ? "Potrdi termin" : "Odgovori"}</a>
+                </td>${event ? `
+                <td style="padding-left:22px;">
+                  <a class="a" href="${escape(googleCalendar(event))}" style="${SANS}font-size:15px;line-height:20px;font-weight:600;color:#1d5cd6;text-decoration:none;">Dodaj v koledar</a>
+                </td>` : ""}
               </tr>
             </table>
           </td>
         </tr>
         <tr>
           <td class="pad" style="padding:30px 36px 14px;">
-            <table role="presentation" width="100%" cellpadding="0" cellspacing="0">${picks.map((p) => row(p.label, p.value)).join("")}${row("Ime", escape(who))}${row("E-pošta", `<a class="a" href="${escape(mailto)}" style="color:#1d5cd6;text-decoration:none;">${escape(address)}</a>`)}${row("Poslano", escape(when))}
+            <table role="presentation" width="100%" cellpadding="0" cellspacing="0">${extra.map(([label, value]) => row(label, escape(value))).join("")}${picks.map((p) => row(p.label, p.value)).join("")}${row("Ime", escape(who))}${row("E-pošta", `<a class="a" href="${escape(mailto)}" style="color:#1d5cd6;text-decoration:none;">${escape(address)}</a>`)}${row("Poslano", escape(when))}
             </table>
           </td>
         </tr>
@@ -126,6 +141,6 @@ export function contactMail({ name, email, message, brief = {}, date = new Date(
 </body>
 </html>`;
 
-  const text = `${who} ti piše\n\n${body}\n\n${picks.map((p) => `${p.label}: ${p.value}\n`).join("")}Ime: ${who}\nE-pošta: ${address}\nPoslano: ${when}\n\nObrazec na ${site}`;
-  return { subject, html, text };
+  const text = `${who} ti piše\n\n${body}\n\n${extra.map(([label, value]) => `${label}: ${value}\n`).join("")}${picks.map((p) => `${p.label}: ${p.value}\n`).join("")}Ime: ${who}\nE-pošta: ${address}\nPoslano: ${when}\n\nObrazec na ${site}`;
+  return { subject, html, text, ...(attachments.length && { attachments }) };
 }

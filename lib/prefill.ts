@@ -4,8 +4,9 @@ import type { Brief } from "./brief";
 
 const EVENT = "contact:ask";
 export type What = NonNullable<Brief["what"]>;
-// "note" je stavek, ki gre na začetek sporočila, npr. zamisel iz razdelka "Sestavi si stran".
-export type Ask = { what: What; site?: Brief["site"]; note?: string };
+// "note" je stavek, ki gre na začetek sporočila, npr. zamisel iz razdelka "Sestavi si stran",
+// "file" pa slika, ki se pripne.
+export type Ask = { what: What; site?: Brief["site"]; note?: string; file?: File };
 
 export const askFor = (ask: Ask) => window.dispatchEvent(new CustomEvent<Ask>(EVENT, { detail: ask }));
 

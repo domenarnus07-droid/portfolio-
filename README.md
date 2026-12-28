@@ -2,13 +2,17 @@
 
 Osebna developer portfolio stran (vizitka) z predstavitvijo projektov.
 
-Zgrajeno z **Next.js (App Router)**, **TypeScript** in **Tailwind CSS**. Animacije so v CSS, brez dodatne knjižnice. Pisavi **Mona Sans** in **IBM Plex Mono** sta skrajšani na znake, ki jih stran rabi (`app/fonts`, licenca OFL). Slike gredo skozi `components/Img.tsx`, okras se naloži po prikazu (`components/AfterLoad.tsx`). Kontaktni obrazec pošilja e-pošto prek **Resend**.
+Zgrajeno z **Next.js (App Router)**, **TypeScript** in **Tailwind CSS**. Animacije so v CSS, brez dodatne knjižnice. Pisavi **Mona Sans** in **IBM Plex Mono** sta skrajšani na znake, ki jih stran rabi (`app/fonts`, licenca OFL). Slike gredo skozi `components/Img.tsx` in se pripravijo takoj po odprtju, pred drsenjem (`lib/near.ts`), okras se naloži po prikazu (`components/AfterLoad.tsx`). Kontaktni obrazec pošilja e-pošto prek **Resend**.
 
 ## Funkcije
 - Računalnik in telefon na vrhu, na katerih se menjajo posnetki pravih projektov
 - Elektro Novateh kot glavni projekt z drsnikom prej/zdaj
 - Stran za vsak projekt (`/projekti/<id>`): izhodišče, izziv, rešitev, posnetki
 - Navigacija kot drevo datotek, terminal
+- Črke iz pik (`lib/pixels.ts`) riše pisalo: logotip in ime podjetja, ki ga obiskovalec preoblikuje, dopolni in shrani (`components/PixelName.tsx`, `lib/nameArt.ts`); ročni podpis v nogi je v `lib/signature.ts`; ob prehodu med stranmi se logotip razleti (`lib/logoFly.ts`)
+- Brez povezave se odpre igra s kačo (`app/sw.js`, `/brez-povezave`)
+- Obrazec sprejme do 3 priponke (`lib/files.ts`) in predlog termina za klic; ure, dnevi in trajanje so v `lib/call.ts`
+- Vizitka za tisk in podpis za e-pošto: `node scripts/card.js <naslov strani> <mapa>`
 - Prava koda strani v ozadju vrha (`components/CodeField.tsx`), tema se zamenja vrstico za vrstico (`lib/viewTransition.ts`)
 - Stran se ob prvem odprtju zgradi iz obrisov (`lib/build.ts`), git veja kaže, kje si (`components/GitLine.tsx`)
 - Animacije, ki se enkrat sprožijo same (drsnik, telefon, terminal, commiti), gredo skozi `lib/useSeen.ts`
@@ -24,7 +28,7 @@ Zgrajeno z **Next.js (App Router)**, **TypeScript** in **Tailwind CSS**. Animaci
 - Slovenščina na `/`, angleščina na `/en`, hrvaščina na `/hr`, nemščina na `/de` (`lib/langs.ts`, `lib/seo.ts`); temni in svetli način
 - Zamisel iz "Sestavi si stran" kot povezava za stranko (`lib/idea.ts`)
 - Poročilo PDF iz "Preveri svojo stran", narejeno v brskalniku brez knjižnice (`lib/report/`); gumb je zaenkrat zakomentiran v `components/SiteCheck.tsx`
-- Vizitka v terminalu: `curl -L <naslov strani>` (`app/vizitka`, preusmeritev v `next.config.js`)
+- Vizitka v terminalu: `curl -L <naslov strani>`, v Windows `curl.exe -L` (`app/vizitka`, preusmeritev v `next.config.js`)
 - Spoštuje nastavitev za omejeno gibanje in deluje na telefonu
 - SEO: opisi, sitemap, strukturirani podatki, slike za deljenje
 

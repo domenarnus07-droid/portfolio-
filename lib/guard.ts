@@ -19,12 +19,12 @@ export class Refused extends Error {
   }
 }
 
-export async function readRequest(request: Request): Promise<Record<string, unknown>> {
+export async function readRequest(request: Request, max = MAX_BODY): Promise<Record<string, unknown>> {
   if (!fromThisSite(request)) throw new Refused(403);
   if (!request.headers.get("content-type")?.startsWith("application/json")) throw new Refused(415);
-  if (Number(request.headers.get("content-length")) > MAX_BODY) throw new Refused(413);
+  if (Number(request.headers.get("content-length")) > max) throw new Refused(413);
   const body = await request.text();
-  if (body.length > MAX_BODY) throw new Refused(413);
+  if (body.length > max) throw new Refused(413);
   try {
     const data: unknown = JSON.parse(body);
     if (data && typeof data === "object" && !Array.isArray(data)) return data as Record<string, unknown>;
